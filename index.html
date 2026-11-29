@@ -25,14 +25,25 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* #2 Micro-Glassmorphism & Subtle SaaS Grid Background */
+        /* FC Barcelona Background + Dark Overlay for Readability */
         body {
             background-color: #020617;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 55%),
-                linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
-            background-size: 100% 100%, 28px 28px, 28px 28px;
+            background-image:
+                linear-gradient(to bottom, rgba(2, 6, 23, 0.72), rgba(2, 6, 23, 0.88)),
+                url('https://wallpapercave.com/wp/wp4849777.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+                background-position: center top;
+                background-size: cover;
+                background-color: #020617;
+            }
         }
         .emerald-glow { box-shadow: 0 0 35px rgba(16, 185, 129, 0.22); }
         .amber-glow { box-shadow: 0 0 32px rgba(245, 158, 11, 0.24); }
@@ -2753,133 +2764,119 @@
             const es = getExactScorePrediction(item);
             document.getElementById('multiMarketContent').innerHTML = `
                 <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/50 space-y-3">
-                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-2">
-                        <span class="font-bold text-white text-sm">#${item.id} ${item.match} (${item.category})</span>
-                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">${m22.skip_status}</span>
+                    <div class="border-b border-slate-800 pb-2"><div class="text-[11px] text-slate-400 font-mono">${item.category}</div><div class="font-extrabold text-white text-sm mt-0.5">#${item.id} ${item.match}</div></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="bg-emerald-950/60 border border-emerald-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-emerald-300 font-bold block">1. AKURAT #1 (${item.safe_prob_1})</span><strong class="text-white text-sm">${item.safe_pick_1}</strong></div>
+                        <div class="bg-cyan-950/60 border border-cyan-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-cyan-300 font-bold block">2. AKURAT #2 (${item.safe_prob_2})</span><strong class="text-white text-sm">${item.safe_pick_2}</strong></div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-emerald-500/40"><span class="text-[10px] font-mono text-emerald-400 block">🥇 OPSI #1 PALING AKURAT:</span><strong class="text-slate-100">${item.safe_pick_1} (${item.safe_prob_1})</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-cyan-500/40"><span class="text-[10px] font-mono text-cyan-400 block">🥈 OPSI #2 PALING AKURAT:</span><strong class="text-slate-100">${item.safe_pick_2} (${item.safe_prob_2})</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-amber-500/40"><span class="text-[10px] font-mono text-amber-400 block">⚽ EXACT SCORE POISSON:</span><strong class="text-slate-100">Utama: ${es.bestScore} (${es.bestPct}) | Alt: ${es.altScore1}, ${es.altScore2}</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-cyan-500/40"><span class="text-[10px] font-mono text-cyan-400 block">🚩 CORNER MARKET:</span><strong class="text-slate-100">${m22.corner}</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-yellow-500/40"><span class="text-[10px] font-mono text-yellow-400 block">🟨 BOOKINGS / CARDS:</span><strong class="text-slate-100">${m22.cards}</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-sky-500/40"><span class="text-[10px] font-mono text-sky-400 block">⏱️ 1ST HALF (HT):</span><strong class="text-slate-100">${m22.first_half}</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-indigo-500/40"><span class="text-[10px] font-mono text-indigo-400 block">🛡️ ASIAN HANDICAP:</span><strong class="text-slate-100">${m22.hdp_shield}</strong></div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-purple-500/40"><span class="text-[10px] font-mono text-purple-400 block">📊 GOAL BRACKET:</span><strong class="text-slate-100">${m22.goal_bracket}</strong></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-cyan-400 block">🚩 CORNER MARKET:</span><strong class="text-slate-100">${m22.corner}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-yellow-400 block">🟨 CARDS MARKET:</span><strong class="text-slate-100">${m22.cards}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-sky-400 block">⏱️ FIRST HALF (1H):</span><strong class="text-slate-100">${m22.first_half}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-emerald-400 block">🛡️ ASIAN HANDICAP SHIELD:</span><strong class="text-slate-100">${m22.hdp_shield}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-purple-400 block">📊 GOAL BRACKET:</span><strong class="text-slate-100">${m22.goal_bracket}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] font-mono text-amber-300 block">🎯 EXACT SCORE xG:</span><strong class="text-emerald-300">${es.bestScore} (${es.bestPct})</strong> • <span class="text-slate-400">Alt: ${es.altScore1}, ${es.altScore2}</span></div>
                     </div>
-                    <div class="bg-amber-950/30 border border-amber-500/40 p-3 rounded-lg">
-                        <span class="text-[10px] font-mono text-amber-300 font-bold uppercase block mb-1">💡 ${m22.underrated_tag}</span>
-                        <p class="text-slate-200 leading-relaxed">${m22.underrated_note}</p>
-                    </div>
+                    <div class="bg-amber-950/30 border border-amber-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-amber-300 font-bold block">💎 UNDERRATED ANGLE: ${m22.underrated_tag}</span><p class="text-slate-200 mt-1">${m22.underrated_note}</p></div>
+                    <div class="bg-slate-900 border border-slate-700 p-2.5 rounded-lg text-[11px] font-mono text-slate-300">${m22.skip_status}</div>
                 </div>
             `;
             openModal('multiMarketModal');
         }
 
         function openCornerCardBoardModal() {
-            const topCorners = matchesData.filter(m => !m.market_22.corner.includes('SKIP')).slice(0, 8);
-            const topCards = matchesData.filter(m => m.market_22.cards.includes('4.5') || m.market_22.cards.includes('2.5')).slice(0, 8);
-            document.getElementById('cornerCardBoardContent').innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="bg-slate-950 p-3.5 rounded-xl border border-cyan-500/40 space-y-2">
-                        <strong class="text-cyan-300 block border-b border-slate-800 pb-1">🚩 Laga Layak Corner (High Volume):</strong>
-                        ${topCorners.map(m => `<div class="bg-slate-900 p-2 rounded border border-slate-800"><strong class="text-white block">#${m.id} ${m.match}</strong><span class="text-cyan-400 font-mono">${m.market_22.corner}</span></div>`).join('')}
-                    </div>
-                    <div class="bg-slate-950 p-3.5 rounded-xl border border-yellow-500/40 space-y-2">
-                        <strong class="text-yellow-300 block border-b border-slate-800 pb-1">🟨 Laga Layak Kartu (Derby & Tensi Keras):</strong>
-                        ${topCards.map(m => `<div class="bg-slate-900 p-2 rounded border border-slate-800"><strong class="text-white block">#${m.id} ${m.match}</strong><span class="text-yellow-400 font-mono">${m.market_22.cards}</span></div>`).join('')}
+            document.getElementById('cornerCardBoardContent').innerHTML = matchesData.map(m => `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div><span class="text-[10px] font-mono text-slate-400">#${m.id} • ${m.category}</span><strong class="text-white text-xs block">${m.match}</strong></div>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                        <span class="bg-cyan-950 text-cyan-200 border border-cyan-500/40 px-2.5 py-1 rounded-lg">🚩 ${m.market_22.corner}</span>
+                        <span class="bg-yellow-950 text-yellow-200 border border-yellow-500/40 px-2.5 py-1 rounded-lg">🟨 ${m.market_22.cards}</span>
                     </div>
                 </div>
-            `;
+            `).join('');
             openModal('cornerCardBoardModal');
         }
 
         function openSkipGuardBoardModal() {
-            const skipList = matchesData.filter(m => m.market_22.corner.includes('SKIP'));
-            document.getElementById('skipGuardBoardContent').innerHTML = `
-                <div class="bg-slate-950 p-4 rounded-xl border border-rose-500/40 space-y-2.5">
-                    <strong class="text-rose-300 block">🚫 Daftar Laga yang Wajib SKIP Pasar Corner (Fokus Opsi #1 Data-Calibrated):</strong>
-                    <div class="space-y-2 max-h-96 overflow-y-auto pr-1">
-                        ${(skipList.length ? skipList : matchesData.slice(0, 8)).map(m => `
-                            <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 flex flex-wrap justify-between items-center gap-2">
-                                <div><strong class="text-white">#${m.id} ${m.match}</strong><span class="text-[11px] text-rose-400 block font-mono">Fokus Utama: ${m.safe_pick_1}</span></div>
-                                <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded font-mono font-bold">Ambil: ${m.safe_pick_1}</span>
-                            </div>
-                        `).join('')}
-                    </div>
+            document.getElementById('skipGuardBoardContent').innerHTML = matchesData.map(m => `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="flex justify-between items-center"><strong class="text-white text-xs">#${m.id} ${m.match}</strong><span class="text-[10px] font-mono text-emerald-400">${m.safe_prob_1}</span></div>
+                    <div class="text-[11px] font-mono text-emerald-300">🥇 ${m.safe_pick_1}</div>
+                    <div class="text-[11px] text-slate-400">${m.market_22.skip_status}</div>
                 </div>
-            `;
+            `).join('');
             openModal('skipGuardBoardModal');
         }
 
-        function openXGCModal(matchId) {
-            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
-            document.getElementById('xgcMatchSelect').value = item.id;
-            document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-orange-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-900 p-2.5 rounded">Home xGC: <strong class="text-emerald-400">${item.pro_data.xgc_home}</strong></div><div class="bg-slate-900 p-2.5 rounded">Away xGC: <strong class="text-red-400">${item.pro_data.xgc_away}</strong></div></div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`;
-            openModal('xgcModal');
-        }
-        function openMomentumModal(matchId) {
-            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
-            document.getElementById('momentumMatchSelect').value = item.id;
-            document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-lime-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-lime-300 font-bold">${item.pro_data.momentum_alert}</p></div>`;
-            openModal('momentumModal');
-        }
-        function openValueOddsModal(matchId) {
-            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
-            document.getElementById('valueOddsSelect').value = item.id;
-            document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-fuchsia-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-900 p-2.5 rounded">Market Odds: <strong class="text-slate-200">${item.pro_data.market_odds}</strong></div><div class="bg-slate-900 p-2.5 rounded">AI Fair Odds: <strong class="text-emerald-400">${item.pro_data.ai_fair_odds}</strong></div></div></div>`;
-            openModal('valueOddsModal');
-        }
-        function openMotivationModal(matchId) {
-            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
-            document.getElementById('motivationSelect').value = item.id;
-            document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-pink-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Home: ${item.pro_data.mot_home}/100 | Away: ${item.pro_data.mot_away}/100 — ${item.pro_data.mot_note}</p></div>`;
-            openModal('motivationModal');
-        }
-        function openXPTSModal(matchId) {
-            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
-            document.getElementById('xptsSelect').value = item.id;
-            document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-blue-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Home: ${item.pro_data.xpts_home} | Away: ${item.pro_data.xpts_away}</p></div>`;
-            openModal('xptsModal');
-        }
         function openH2HModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('h2hMatchSelect').value = item.id;
-            document.getElementById('h2hModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">${item.strategy}</p></div>`;
+            document.getElementById('h2hModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300 leading-relaxed">${item.strategy}</p><div class="text-cyan-300 font-mono text-[11px] pt-1">🥇 ${item.safe_pick_1} (${item.safe_prob_1}) • 🥈 ${item.safe_pick_2} (${item.safe_prob_2})</div></div>`;
             openModal('h2hModal');
         }
         function openPublicTrapModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('publicTrapSelect').value = item.id;
-            document.getElementById('publicTrapContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-rose-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Gunakan Opsi #1 (${item.safe_pick_1}) agar terhindar dari jebakan publik.</p></div>`;
+            document.getElementById('publicTrapContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-rose-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Gunakan <strong>${item.safe_pick_1}</strong> (${item.safe_prob_1}) dan hindari pasar yang tidak didukung data statistik laga.</p></div>`;
             openModal('publicTrapModal');
         }
         function openXGTimelineModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('xgTimelineSelect').value = item.id;
-            document.getElementById('xgTimelineContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-teal-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Alur xG: ${item.over_under_flow} (${item.ou_prob})</p></div>`;
+            const es = getExactScorePrediction(item);
+            document.getElementById('xgTimelineContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-teal-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="text-teal-300 font-mono">Proyeksi xG: ${es.homeXG} vs ${es.awayXG} • Skor Terkuat: ${es.bestScore} (${es.bestPct})</div><p class="text-slate-300">${item.half_pattern.htDetail}</p></div>`;
             openModal('xgTimelineModal');
         }
         function openCorrelationModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('correlationSelect').value = item.id;
-            document.getElementById('correlationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-purple-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-emerald-400 font-mono">Kombinasi Korelasi: ${item.safe_pick_1} + ${item.over_personal}</p></div>`;
+            document.getElementById('correlationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-purple-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="text-emerald-300 font-bold">🥇 ${item.safe_pick_1} (${item.safe_prob_1})</div><div class="text-cyan-300 font-bold">🥈 ${item.safe_pick_2} (${item.safe_prob_2})</div></div>`;
             openModal('correlationModal');
         }
         function openTierBoardModal() {
             const sorted = [...matchesData].sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1));
-            document.getElementById('tierBoardContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-2"><strong class="text-amber-300 block">Klasemen Akurasi 27 Pertandingan (Urut dari #1 Paling Akurat):</strong><div class="space-y-1.5 max-h-96 overflow-y-auto pr-1">${sorted.map((m, idx) => `<div class="bg-slate-900 p-2 rounded border border-slate-800 flex justify-between items-center gap-2"><span class="truncate"><strong>${idx + 1}. #${m.id} ${m.match}</strong> — <span class="text-emerald-400 font-mono">${m.safe_pick_1}</span></span><span class="bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded font-mono font-bold shrink-0">${m.safe_prob_1}</span></div>`).join('')}</div></div>`;
+            document.getElementById('tierBoardContent').innerHTML = `<div class="font-extrabold text-amber-300 text-sm mb-2">Klasemen 27 Laga Berdasarkan Akurasi Data</div>` + sorted.map((m, i) => `<div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex justify-between items-center gap-2"><span class="truncate"><strong class="text-amber-400 font-mono">#${i + 1}</strong> ${m.match} → <strong class="text-emerald-300">${m.safe_pick_1}</strong></span><span class="bg-emerald-950 text-emerald-300 font-mono font-bold px-2 py-0.5 rounded shrink-0">${m.safe_prob_1}</span></div>`).join('');
             openModal('tierBoardModal');
         }
+        function openXGCModal(matchId) {
+            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
+            document.getElementById('xgcMatchSelect').value = item.id;
+            document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-orange-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 font-mono"><div class="bg-slate-900 p-2.5 rounded">Home xGC: <strong class="text-orange-400">${item.pro_data.xgc_home}</strong></div><div class="bg-slate-900 p-2.5 rounded">Away xGC: <strong class="text-orange-400">${item.pro_data.xgc_away}</strong></div></div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`;
+            openModal('xgcModal');
+        }
+        function openMomentumModal(matchId) {
+            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
+            document.getElementById('momentumMatchSelect').value = item.id;
+            document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-lime-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="text-lime-300 font-bold">${item.pro_data.momentum_alert}</div><p class="text-slate-300">${item.strategy}</p></div>`;
+            openModal('momentumModal');
+        }
+        function openValueOddsModal(matchId) {
+            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
+            document.getElementById('valueOddsSelect').value = item.id;
+            document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-fuchsia-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="font-mono text-fuchsia-300">Market Odds: ${item.pro_data.market_odds} | AI Fair Odds: ${item.pro_data.ai_fair_odds}</div><div class="text-emerald-300 font-bold">Pilihan Akurat: ${item.safe_pick_1} (${item.safe_prob_1})</div></div>`;
+            openModal('valueOddsModal');
+        }
+        function openMotivationModal(matchId) {
+            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
+            document.getElementById('motivationSelect').value = item.id;
+            document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-pink-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="font-mono text-pink-300">Motivasi Home: ${item.pro_data.mot_home}/100 | Away: ${item.pro_data.mot_away}/100</div><p class="text-slate-300">${item.pro_data.mot_note}</p></div>`;
+            openModal('motivationModal');
+        }
+        function openXPTSModal(matchId) {
+            const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
+            document.getElementById('xptsSelect').value = item.id;
+            document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-blue-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="font-mono text-blue-300">Home: ${item.pro_data.xpts_home} | Away: ${item.pro_data.xpts_away}</div><p class="text-slate-300">${item.strategy}</p></div>`;
+            openModal('xptsModal');
+        }
 
-        // =========================================================================
-        // INIT SYSTEM ON LOAD
-        // =========================================================================
+        // INIT ENGINE
         saveWatchlist();
-        renderBankerCarousel();
-        renderMatches('semua', '');
         populateAllModalSelects();
+        renderBankerCarousel();
+        renderMatches('semua');
         buildExclusiveParlayPackages(false);
+        renderMySlipTab();
+        syncSlipStateUI();
     </script>
 </body>
 </html>
