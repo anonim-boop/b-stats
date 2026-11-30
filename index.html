@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS </title>
+    <title>B.STATS v62.0 VIP TERMINAL - 22-Match Slate + Data-Calibrated Picks</title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (#2 Custom Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1842,31 +1842,81 @@
         // =========================================================================
         function getExactScorePrediction(item) {
             const teams = item.match.split(' vs ');
-            const home = teams[0];
-            const away = teams[1] || "Away";
-            const xgcH = parseFloat(item.pro_data.xgc_home) || 1.15;
-            const xgcA = parseFloat(item.pro_data.xgc_away) || 1.25;
-            const isHomeFav = item.safe_pick_1.toLowerCase().includes(home.toLowerCase()) || item.over_personal.toLowerCase().includes(home.toLowerCase());
-            const isOverFlow = item.over_under_flow.toLowerCase().includes('over') || item.over_under_flow.toLowerCase().includes('2.5');
-            const isUnderFlow = item.over_under_flow.toLowerCase().includes('under 2.5');
-            const isBTTS = item.safe_pick_1.includes('BTTS') || item.safe_pick_2.includes('BTTS');
+            const home = teams[0].trim();
+            const away = (teams[1] || "Away").trim();
+            const pro = item.pro_data || {};
 
-            let homeXG = +(xgcA * (isHomeFav ? 1.15 : 0.88)).toFixed(2);
-            let awayXG = +(xgcH * (!isHomeFav ? 1.15 : 0.85)).toFixed(2);
+            // Hitung indeks performa relatif (KDA style: K = Attack/Scoring & Momentum, D = Defense/Conceded, A = Assist/Tempo & Urgency)
+            const xgcH = parseFloat(pro.xgc_home);
+            const xgcA = parseFloat(pro.xgc_away);
+            const hasXgcH = !isNaN(xgcH);
+            const hasXgcA = !isNaN(xgcA);
+
+            const motH = Number(pro.mot_home) || 92;
+            const motA = Number(pro.mot_away) || 92;
+            const prob1 = parseInt(item.safe_prob_1, 10) || 68;
+            const prob2 = parseInt(item.safe_prob_2, 10) || 65;
+
+            const combinedText = `${item.safe_pick_1} ${item.safe_pick_2} ${item.over_personal} ${item.over_under_flow} ${item.strategy} ${pro.mistakes_note || ''} ${pro.momentum_alert || ''}`.toLowerCase();
+
+            // K (Attack/Kill power): bobot dari pick tim, probabilitas, dan indikator serangan/gol
+            let kHome = 1.12 + ((motH - 90) * 0.03) + ((prob1 - 65) * 0.008);
+            let kAway = 1.08 + ((motA - 90) * 0.03) + ((prob2 - 65) * 0.007);
+
+            const homeFirstWord = home.split(' ')[0].toLowerCase();
+            const awayFirstWord = away.split(' ')[0].toLowerCase();
+
+            if (item.safe_pick_1.toLowerCase().includes(homeFirstWord) || item.over_personal.toLowerCase().includes(homeFirstWord)) {
+                kHome += 0.24;
+            }
+            if (item.safe_pick_1.toLowerCase().includes(awayFirstWord) || item.over_personal.toLowerCase().includes(awayFirstWord)) {
+                kAway += 0.24;
+            }
+            if (item.safe_pick_2.toLowerCase().includes(homeFirstWord)) kHome += 0.12;
+            if (item.safe_pick_2.toLowerCase().includes(awayFirstWord)) kAway += 0.12;
+
+            // D (Defense/Death-conceded pressure): semakin besar xGC lawan atau catatan kebobolan/btts, semakin tinggi potensi gol masuk
+            let dPressureHome = hasXgcA ? Math.min(1.65, Math.max(0.75, xgcA)) : 1.15;
+            let dPressureAway = hasXgcH ? Math.min(1.65, Math.max(0.75, xgcH)) : 1.15;
+
+            const isBTTS = combinedText.includes('btts yes') || (combinedText.includes('btts') && !combinedText.includes('btts no'));
+            const isBTTSNo = combinedText.includes('btts no') || combinedText.includes('0 gol');
+            const isUnderFlow = combinedText.includes('under 2.5') || combinedText.includes('under 3.5');
+            const isOverFlow = combinedText.includes('over 2.5') || combinedText.includes('over 2.0') || combinedText.includes('over 1.5');
+
+            // A (Assist/Tempo & Match Flow modifier)
+            let tempoFactor = 1.0;
+            if (isOverFlow) tempoFactor += 0.14;
+            if (isBTTS) tempoFactor += 0.12;
+            if (isUnderFlow) tempoFactor -= 0.20;
+            if (isBTTSNo) tempoFactor -= 0.10;
+            if (item.safe_pick_1.toLowerCase().includes('data terbatas')) tempoFactor *= 0.92;
+
+            // Gabungan K + D + A menjadi ekspektasi gol (lambda) yang dibedakan per laga
+            let homeXG = (kHome * 0.58 + dPressureHome * 0.42) * tempoFactor;
+            let awayXG = (kAway * 0.58 + dPressureAway * 0.42) * tempoFactor;
 
             if (isBTTS) {
-                homeXG = Math.max(1.25, +(homeXG + 0.15).toFixed(2));
-                awayXG = Math.max(1.15, +(awayXG + 0.15).toFixed(2));
-            } else if (isUnderFlow) {
-                homeXG = Math.min(1.10, +(homeXG * 0.78).toFixed(2));
-                awayXG = Math.min(0.95, +(awayXG * 0.78).toFixed(2));
-            } else if (isHomeFav) {
-                homeXG = +(homeXG + 0.25).toFixed(2);
-                awayXG = Math.max(0.55, +(awayXG - 0.10).toFixed(2));
-            } else {
-                awayXG = +(awayXG + 0.25).toFixed(2);
-                homeXG = Math.max(0.55, +(homeXG - 0.10).toFixed(2));
+                homeXG = Math.max(1.22, homeXG + 0.14);
+                awayXG = Math.max(1.12, awayXG + 0.14);
             }
+            if (isBTTSNo) {
+                if (homeXG >= awayXG) {
+                    awayXG = Math.min(0.68, awayXG * 0.65);
+                } else {
+                    homeXG = Math.min(0.68, homeXG * 0.65);
+                }
+            }
+            if (isUnderFlow && !isOverFlow) {
+                homeXG = Math.min(1.15, homeXG * 0.84);
+                awayXG = Math.min(1.05, awayXG * 0.84);
+            }
+
+            // Variasi mikro deterministik berbasis id & probabilitas agar tiap laga punya distribusi skor distinct
+            const matchOffsetH = (((item.id * 7 + prob1) % 5) - 2) * 0.04;
+            const matchOffsetA = (((item.id * 11 + prob2) % 5) - 2) * 0.04;
+            homeXG = +Math.max(0.45, Math.min(2.85, homeXG + matchOffsetH)).toFixed(2);
+            awayXG = +Math.max(0.40, Math.min(2.65, awayXG + matchOffsetA)).toFixed(2);
 
             function poisson(k, lambda) {
                 let fact = 1;
@@ -1875,26 +1925,52 @@
             }
 
             let candidates = [];
-            for (let h = 0; h <= 3; h++) {
-                for (let a = 0; a <= 3; a++) {
+            for (let h = 0; h <= 4; h++) {
+                for (let a = 0; a <= 4; a++) {
                     let p = poisson(h, homeXG) * poisson(a, awayXG);
-                    if (isHomeFav && h >= a) p *= 1.25;
-                    if (!isHomeFav && a >= h) p *= 1.25;
-                    if (isOverFlow && (h + a) >= 2) p *= 1.20;
-                    if (isUnderFlow && (h + a) <= 2) p *= 1.25;
+
+                    // Penyesuaian selaras arah pick utama & alur gol
+                    if (item.safe_pick_1.includes('1X') && a > h) p *= 0.45;
+                    if (item.safe_pick_1.includes('X2') && h > a) p *= 0.45;
+                    if (item.safe_pick_1.includes('(2)') && a <= h) p *= 0.52;
+                    if (item.safe_pick_1.includes('(1)') && h <= a) p *= 0.52;
+                    if (isBTTS && (h === 0 || a === 0)) p *= 0.48;
+                    if (isBTTSNo && h > 0 && a > 0) p *= 0.50;
+                    if (isUnderFlow && !isOverFlow && (h + a) > 2) p *= 0.55;
+                    if (isOverFlow && (h + a) < 2) p *= 0.65;
+
                     candidates.push({ score: `${h}-${a}`, prob: p, h, a });
                 }
             }
 
             candidates.sort((a, b) => b.prob - a.prob);
-            const totalWeight = candidates.slice(0, 5).reduce((acc, c) => acc + c.prob, 0);
 
-            const top3 = candidates.slice(0, 3).map(c => ({
+            // Pastikan 3 skor teratas unik & tidak identik
+            const uniqueTop3 = [];
+            for (const c of candidates) {
+                if (!uniqueTop3.some(u => u.score === c.score)) {
+                    uniqueTop3.push(c);
+                }
+                if (uniqueTop3.length === 3) break;
+            }
+
+            const weightSum = uniqueTop3.reduce((acc, c) => acc + c.prob, 0) || 1;
+            // Kalibrasi persentase realistis (sekitar 14% - 29%) dengan selisih jelas antar peringkat
+            const rawPcts = uniqueTop3.map((c, idx) => {
+                const share = (c.prob / weightSum) * 56;
+                const val = Math.round(share) - (idx * 2);
+                return Math.min(29, Math.max(11, val));
+            });
+            if (rawPcts[1] >= rawPcts[0]) rawPcts[1] = Math.max(12, rawPcts[0] - 3);
+            if (rawPcts[2] >= rawPcts[1]) rawPcts[2] = Math.max(10, rawPcts[1] - 3);
+
+            const top3 = uniqueTop3.map((c, idx) => ({
                 score: c.score,
-                pct: Math.min(30, Math.max(12, Math.round((c.prob / totalWeight) * 100))) + "%"
+                pct: `${rawPcts[idx]}%`
             }));
 
-            const rationale = `Estimasi xG berada di kisaran <strong>${home} (${homeXG})</strong> vs <strong>${away} (${awayXG})</strong> berdasarkan alur <strong>${item.over_under_flow}</strong>. Skor <strong>${top3[0].score}</strong> muncul sebagai proyeksi paling seimbang.`;
+            const kdaSummary = `KDA [H: ${homeXG} / D-leak ${dPressureAway.toFixed(2)} / Mot ${motH} | A: ${awayXG} / D-leak ${dPressureHome.toFixed(2)} / Mot ${motA}]`;
+            const rationale = `Kalkulasi berbasis performa KDA & kalibrasi laga (${kdaSummary}) menghasilkan estimasi xG <strong>${home} (${homeXG})</strong> vs <strong>${away} (${awayXG})</strong>. Skor <strong>${top3[0].score}</strong> (${top3[0].pct}) menjadi proyeksi utama, diikuti <strong>${top3[1].score}</strong> (${top3[1].pct}) dan <strong>${top3[2].score}</strong> (${top3[2].pct}).`;
 
             return {
                 home, away, homeXG, awayXG,
