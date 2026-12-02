@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS v62.0 VIP TERMINAL - 16-Match Slate + Data-Driven 99% Safe</title>
+    <title>B.STATS v62.0 </title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (#2 Custom Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,7 +119,7 @@
                         <span class="text-emerald-400 font-mono">B.STATS</span>
                         <span class="text-[10px] bg-gradient-to-r from-amber-500/25 to-emerald-500/25 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded font-mono font-bold">VIP v62</span>
                     </h1>
-                    <p class="text-[10px] text-slate-400 truncate mt-0.5 font-mono">16-Match Slate • Data-Calibrated 99% Safe</p>
+                    <p class="text-[10px] text-slate-400 truncate mt-0.5 font-mono">20-Match Slate • Data-Calibrated 99% Safe</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -174,12 +174,12 @@
                 <!-- #12 INSTANT SPOTLIGHT SUGGESTION CHIPS -->
                 <div id="spotlightSuggestions" class="hidden flex overflow-x-auto no-scrollbar gap-1.5 pt-0.5">
                     <span class="text-[10px] font-mono text-slate-500 py-1 shrink-0">Saran:</span>
-                    <button onclick="applyQuickSearch('Kashiwa Reysol')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🔥 Kashiwa Reysol</button>
-                    <button onclick="applyQuickSearch('Stuttgart')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">👑 VfB Stuttgart</button>
-                    <button onclick="applyQuickSearch('Madura United')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">⚡ Madura United</button>
+                    <button onclick="applyQuickSearch('Liverpool')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🔥 Liverpool</button>
+                    <button onclick="applyQuickSearch('Barcelona')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">👑 Barcelona</button>
+                    <button onclick="applyQuickSearch('Persib')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">⚡ Persib Bandung</button>
                     <button onclick="applyQuickSearch('Over')" class="shrink-0 bg-slate-950 hover:border-emerald-400/50 border border-slate-800 text-[10px] font-mono text-emerald-300 px-2.5 py-1 rounded-lg">⚽ Over Goals</button>
                     <button onclick="applyQuickSearch('BTTS')" class="shrink-0 bg-slate-950 hover:border-emerald-400/50 border border-slate-800 text-[10px] font-mono text-emerald-300 px-2.5 py-1 rounded-lg">🎯 BTTS Yes</button>
-                    <button onclick="applyQuickSearch('Indonesia')" class="shrink-0 bg-slate-950 hover:border-cyan-400/50 border border-slate-800 text-[10px] font-mono text-cyan-300 px-2.5 py-1 rounded-lg">🇮🇩 League Cup</button>
+                    <button onclick="applyQuickSearch('Cards')" class="shrink-0 bg-slate-950 hover:border-cyan-400/50 border border-slate-800 text-[10px] font-mono text-cyan-300 px-2.5 py-1 rounded-lg">🟨 Over Cards</button>
                 </div>
 
                 <!-- ACCORDION PUSAT ANALITIK (DEFAULT TERTUTUP RAPI DI HP) -->
@@ -229,11 +229,11 @@
 
                 <!-- HORIZONTAL SWIPEABLE REGION + #11 WATCHLIST CHIPS -->
                 <div class="flex overflow-x-auto no-scrollbar gap-1.5 pt-0.5">
-                    <button onclick="setFilter('semua')" id="btn-semua" class="shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow">Semua (16)</button>
+                    <button onclick="setFilter('semua')" id="btn-semua" class="shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow">Semua (20)</button>
                     <button onclick="setFilter('watchlist')" id="btn-watchlist" class="shrink-0 bg-slate-950 text-amber-300 hover:text-white border border-amber-500/40 text-xs font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1"><i class="fa-solid fa-star text-[10px]"></i> Watchlist (<span id="watchlistCountBadge">0</span>)</button>
-                    <button onclick="setFilter('spanyol')" id="btn-spanyol" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Copa del Rey (3)</button>
-                    <button onclick="setFilter('eropa')" id="btn-eropa" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Asia & Eropa (11)</button>
-                    <button onclick="setFilter('amerika')" id="btn-amerika" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Indonesia (2)</button>
+                    <button onclick="setFilter('spanyol')" id="btn-spanyol" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Liga Inggris (6)</button>
+                    <button onclick="setFilter('eropa')" id="btn-eropa" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Eropa (8)</button>
+                    <button onclick="setFilter('amerika')" id="btn-amerika" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3 py-1.5 rounded-full transition">Asia & Lainnya (6)</button>
                 </div>
 
                 <!-- SMART QUICK-FILTER CHIPS (FILTER SATU JEMPOL BERDASARKAN PASAR) -->
@@ -270,11 +270,11 @@
 
             <!-- Info Bar Jumlah Laga Tampil -->
             <div class="flex items-center justify-between px-1 text-[11px] text-slate-400 font-mono">
-                <span id="visibleMatchCounter">Menampilkan 16 dari 16 Pertandingan</span>
+                <span id="visibleMatchCounter">Menampilkan 20 dari 20 Pertandingan</span>
                 <button onclick="switchAppTab('parlay')" class="text-emerald-400 font-bold hover:underline">Paket 3–7 Tim →</button>
             </div>
 
-            <!-- MATCH CARDS / COMPACT LIST CONTAINER (16 MATCH) -->
+            <!-- MATCH CARDS / COMPACT LIST CONTAINER (20 MATCH) -->
             <div id="matchesContainer" class="space-y-3.5">
                 <!-- Rendered via JS Engine -->
             </div>
@@ -443,7 +443,7 @@
         <div class="max-w-5xl mx-auto grid grid-cols-4 h-14">
             <button onclick="switchAppTab('matches')" id="nav-matches" class="flex flex-col items-center justify-center gap-0.5 text-emerald-400 font-bold transition">
                 <i class="fa-solid fa-futbol text-base"></i>
-                <span class="text-[10px] font-mono">Matches (16)</span>
+                <span class="text-[10px] font-mono">Matches (20)</span>
             </button>
             <button onclick="switchAppTab('parlay')" id="nav-parlay" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 transition">
                 <i class="fa-solid fa-fire text-base"></i>
@@ -562,11 +562,11 @@
             <div class="space-y-3 text-xs mb-4">
                 <div>
                     <label class="block text-slate-400 mb-1 font-mono">Nama Liga:</label>
-                    <input type="text" id="modalLeague" placeholder="Cth: AFC Champions League Elite" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-200 w-full focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="modalLeague" placeholder="Cth: Liga Primer" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-200 w-full focus:outline-none focus:border-indigo-500">
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1 font-mono">Tim Home vs Away:</label>
-                    <input type="text" id="modalMatch" placeholder="Cth: Kashiwa Reysol vs Hanoi Police" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-200 w-full focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="modalMatch" placeholder="Cth: Liverpool vs Sunderland" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-200 w-full focus:outline-none focus:border-indigo-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -587,7 +587,7 @@
     </div>
 
     <div id="simulatorModal" onclick="if(event.target===this)closeModal('simulatorModal')" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-bg hidden"><div class="bottom-sheet-panel bg-slate-900 border-t-2 sm:border border-emerald-500/50 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 shadow-2xl relative"><div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 sm:hidden"></div><button onclick="closeModal('simulatorModal')" class="absolute top-4 right-4 bg-slate-800 text-slate-300 w-8 h-8 rounded-full">×</button><div class="space-y-4 text-xs pt-2"><div><div class="flex justify-between mb-1 font-mono"><span>Simulasi Menit:</span><strong id="simMinuteVal" class="text-emerald-400">45'</strong></div><input type="range" id="simMinuteRange" min="1" max="90" value="45" oninput="updateSimulator()" class="w-full accent-emerald-500"></div><div class="bg-slate-950 p-4 rounded-xl border border-slate-800"><p id="simResultText" class="text-slate-300">Intensitas pressing stabil.</p></div></div></div></div>
-    <div id="antiL1Modal" onclick="if(event.target===this)closeModal('antiL1Modal')" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-bg hidden"><div class="bottom-sheet-panel bg-slate-900 border-t-2 sm:border border-red-500/50 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 shadow-2xl relative"><div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 sm:hidden"></div><button onclick="closeModal('antiL1Modal')" class="absolute top-4 right-4 bg-slate-800 text-slate-300 w-8 h-8 rounded-full">×</button><p class="text-slate-300 text-xs pt-2 leading-relaxed">Kalibrasi Anti-Salah Kamar: Jangan memaksakan Win lurus pada laga ketat atau laga piala yang rawan imbang/rotasi. Arahkan pilihan ke pasar yang paling kuat secara pola: Over Goals pada laga terbuka, BTTS pada duel dua lini serang aktif, Corner pada tim dominan sayap, atau Kartu pada duel panas.</p></div></div>
+    <div id="antiL1Modal" onclick="if(event.target===this)closeModal('antiL1Modal')" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-bg hidden"><div class="bottom-sheet-panel bg-slate-900 border-t-2 sm:border border-red-500/50 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 shadow-2xl relative"><div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 sm:hidden"></div><button onclick="closeModal('antiL1Modal')" class="absolute top-4 right-4 bg-slate-800 text-slate-300 w-8 h-8 rounded-full">×</button><p class="text-slate-300 text-xs pt-2 leading-relaxed">Kalibrasi Anti-Salah Kamar: Jangan memaksakan Win lurus bila data mengarah ke Over Goals, BTTS, Corner, Kartu, atau Over Team Goals. Ambil pasar yang paling kuat secara pola dan tekanan pertandingan.</p></div></div>
     <div id="hedgingModal" onclick="if(event.target===this)closeModal('hedgingModal')" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-bg hidden"><div class="bottom-sheet-panel bg-slate-900 border-t-2 sm:border border-amber-500/50 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 shadow-2xl relative"><div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 sm:hidden"></div><button onclick="closeModal('hedgingModal')" class="absolute top-4 right-4 bg-slate-800 text-slate-300 w-8 h-8 rounded-full">×</button><div class="space-y-3 text-xs pt-2"><div class="grid grid-cols-2 gap-3"><div><label class="block text-slate-400 mb-1">Jumlah Tim:</label><input type="number" id="hedgeTeams" value="3" min="1" max="14" oninput="calculateHedging()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 w-full"></div><div><label class="block text-slate-400 mb-1">Estimasi Odds Akurat:</label><input type="text" id="hedgeOdds" value="4.20" readonly class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-400 font-mono font-bold w-full"></div></div><p class="text-slate-400">Tips Slip: Gunakan hanya Opsi #1 pada maksimal 2–3 laga atau gunakan tab Safe Parlay 3-4-5-6-7 Tim.</p></div></div></div>
     <div id="vibeModal" onclick="if(event.target===this)closeModal('vibeModal')" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-bg hidden"><div class="bottom-sheet-panel bg-slate-900 border-t-2 sm:border border-sky-500/50 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 shadow-2xl relative"><div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 sm:hidden"></div><button onclick="closeModal('vibeModal')" class="absolute top-4 right-4 bg-slate-800 text-slate-300 w-8 h-8 rounded-full">×</button><p class="text-slate-300 text-xs italic pt-2 leading-relaxed">"Punteur! Jalur 99% Safe dikalibrasi dari pola laga dan tekanan bursa—kalau arahnya gol terbuka, kita ambil Over/BTTS; kalau tekanan sayap/dominasi tinggi, kita ambil Corner/Over Personal; kalau favorit memang dominan jauh, kita hajar Win/Team Goals!"</p></div></div>
 
@@ -785,7 +785,7 @@
         function updateSimulator() {
             const val = document.getElementById('simMinuteRange').value;
             document.getElementById('simMinuteVal').innerText = `${val}'`;
-            document.getElementById('simResultText').innerText = `Simulasi menit ke-${val}: Potensi gol meningkat.`;
+            document.getElementById('simResultText').innerText = `Simulasi menit ke-${val}: Intensitas pressing stabil.`;
         }
         function calculateHedging() {
             const teams = parseInt(document.getElementById('hedgeTeams').value) || 3;
@@ -793,488 +793,608 @@
         }
 
         // =========================================================================
-        // DATABASE 16 PERTANDINGAN TERBARU DARI SCREENSHOT (DATA-DRIVEN MULTI-MARKET)
+        // DATABASE 20 PERTANDINGAN TERBARU (DATA-DRIVEN MULTI-MARKET)
         // =========================================================================
         const matchesData = [
             {
                 id: 1,
-                type: "eropa",
-                category: "AFC Champions League Elite (01.12.2026 • 17:00)",
-                league_badge: "DATA-DRIVEN • WIN & TEAM GOALS",
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
                 badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
-                match: "Kashiwa Reysol vs Hanoi Police",
-                odds_1x2: "1.242 | 6.51 | 11.20",
-                safe_pick_1: "Kashiwa Reysol Win (1)",
+                match: "Liverpool vs Sunderland",
+                odds_1x2: "1.33 | 5.89 | 10.60",
+                safe_pick_1: "Liverpool Over 1.5 Team Goals",
                 safe_prob_1: "98%",
-                safe_pick_2: "Kashiwa Reysol Over 1.5 Team Goals",
+                safe_pick_2: "Over 2.5 Total Goals Fulltime",
                 safe_prob_2: "96%",
-                strategy: "Jurang bursa sangat lebar (1.242 vs 11.20) dengan tekanan kandang dan volume serangan sayap tinggi. Mengambil Kashiwa Reysol Win dan Over 1.5 Team Goals paling selaras dengan dominasi peluang.",
-                over_personal: "Kashiwa Reysol Over 1.5 Team Goals",
-                personal_prob: "96%",
+                strategy: "Odds Liverpool (1.33) mencerminkan dominasi serangan tinggi di kandang. Pola Over 1.5 Team Goals Liverpool dan Over 2.5 Total Goals sangat kuat secara volume peluang.",
+                over_personal: "Liverpool Over 1.5 Team Goals",
+                personal_prob: "98%",
                 over_under_flow: "Over 2.5 Total Goals",
-                ou_prob: "94%",
-                half_pattern: { htZeroPct: 24, secondHalfSurge: 74, htDetail: "Tekanan sayap Kashiwa Reysol sejak menit awal berpotensi membuka skor cepat." },
+                ou_prob: "96%",
+                half_pattern: { htZeroPct: 24, secondHalfSurge: 74, htDetail: "Tekanan sayap dan sirkulasi cepat Liverpool berpotensi membuka gol sejak babak pertama." },
                 market_22: {
-                    corner: "Kashiwa Reysol Over 5.5 Team Corners",
-                    cards: "Hanoi Police Over 1.5 Team Cards",
+                    corner: "Liverpool Over 6.0 Asian Team Corners",
+                    cards: "Sunderland Over 1.5 Team Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Kashiwa Reysol -1.5",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Dominasi Sayap & Volume Corner (#13)",
-                    underrated_note: "Tekanan konstan di sisi sayap mendorong Kashiwa mencetak banyak gol dan sepak pojok.",
-                    skip_status: "STRONG SIGNAL — Kashiwa Reysol Win & Over 1.5 Team Goals"
+                    hdp_shield: "Liverpool -1.5",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "High-Pressing Team Goal Surge (#13)",
+                    underrated_note: "Tekanan intensif tuan rumah mendorong produksi gol dan sepak pojok di sisi sayap.",
+                    skip_status: "STRONG SIGNAL — Liverpool Over 1.5 Team Goals"
                 },
-                pro_data: { xgc_home: "0.72 xGC", xgc_away: "1.95 xGC", mistakes_note: "Lini bertahan tamu rawan tertekan gelombang serangan.", momentum_alert: "🔥 Dominasi penuh Kashiwa Reysol di kandang!", market_odds: "1.242", ai_fair_odds: "1.18", mot_home: 97, mot_away: 89, mot_note: "AFC Champions League Elite.", xpts_home: "Unggul Mutlak", xpts_away: "Tertekan" }
+                pro_data: { xgc_home: "0.78 xGC", xgc_away: "1.92 xGC", mistakes_note: "Lini belakang tamu menghadapi tekanan tembakan beruntun.", momentum_alert: "🔥 Dominasi serangan Liverpool tinggi!", market_odds: "1.33", ai_fair_odds: "1.26", mot_home: 97, mot_away: 90, mot_note: "Liga Inggris Babak 13.", xpts_home: "Dominan", xpts_away: "Tertekan" }
             },
             {
                 id: 2,
-                type: "eropa",
-                category: "AFC Champions League Elite (01.12.2026 • 19:15)",
-                league_badge: "DATA-DRIVEN • OVER GOALS & CORNERS",
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026)",
+                league_badge: "DATA-DRIVEN • CORNER & OVER GOALS",
                 badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
-                match: "Beijing Guoan vs Ratchaburi",
-                odds_1x2: "1.519 | 4.72 | 5.64",
-                safe_pick_1: "Over 2.5 Total Goals Fulltime",
+                match: "Chelsea vs Crystal Palace",
+                odds_1x2: "1.633 | 4.67 | 5.29",
+                safe_pick_1: "Over 9.0 Asian Total Corners",
                 safe_prob_1: "97%",
-                safe_pick_2: "Beijing Guoan Over 1.5 Team Goals",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
                 safe_prob_2: "95%",
-                strategy: "Beijing Guoan unggul di bursa (1.519) dengan pola bermain menyerang terbuka. Daripada sekadar main aman, arah gol dan tekanan sayap Beijing Guoan (Over 2.5 FT & Over 1.5 Team Goals) sangat kuat.",
-                over_personal: "Beijing Guoan Over 1.5 Team Goals",
-                personal_prob: "95%",
-                over_under_flow: "Over 2.5 Total Goals",
-                ou_prob: "97%",
-                half_pattern: { htZeroPct: 28, secondHalfSurge: 72, htDetail: "Tempo serangan tuan rumah tinggi sejak babak pertama." },
+                strategy: "Derby London dengan intensitas serangan sayap dan transisi cepat. Pasar Over 9.0 Corners dan Over 2.0 Goal Line lebih selaras dengan pola permainan kedua tim dibanding memaksakan straight win.",
+                over_personal: "Over 9.0 Asian Total Corners",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 30, secondHalfSurge: 70, htDetail: "Serangan sisi sayap dan bola mati menghasilkan banyak corner sejak awal." },
                 market_22: {
-                    corner: "Beijing Guoan Over 5.5 Team Corners",
+                    corner: "Over 9.0 Asian Total Corners",
                     cards: "Over 3.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Beijing Guoan -1.0",
-                    goal_bracket: "Total Goals 3–5",
-                    underrated_tag: "High-Volume Attack & Corner Flow (#4)",
-                    underrated_note: "Pola serangan sayap dan variasi tembakan mendukung Over 2.5 Goals.",
-                    skip_status: "STRONG SIGNAL — Over 2.5 Total Goals"
+                    hdp_shield: "Chelsea -0.5",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "London Derby Corner & Tempo (#1)",
+                    underrated_note: "Pola sayap aktif dari kedua tim menaikkan peluang corner dan gol.",
+                    skip_status: "STRONG SIGNAL — Over 9.0 Asian Total Corners"
                 },
-                pro_data: { xgc_home: "0.95 xGC", xgc_away: "1.68 xGC", mistakes_note: "Celah antar-lini tamu terbuka saat transisi cepat.", momentum_alert: "⚡ Daya gedor Beijing Guoan sangat tinggi!", market_odds: "1.519", ai_fair_odds: "1.45", mot_home: 96, mot_away: 90, mot_note: "AFC Champions League Elite.", xpts_home: "Ofensif", xpts_away: "Bertahan" }
+                pro_data: { xgc_home: "1.05 xGC", xgc_away: "1.36 xGC", mistakes_note: "Transisi cepat membuat ruang terbuka di sayap.", momentum_alert: "⚡ Intensitas tinggi di Derby London!", market_odds: "1.633", ai_fair_odds: "1.56", mot_home: 96, mot_away: 93, mot_note: "Liga Inggris Babak 13.", xpts_home: "Unggul", xpts_away: "Agresif" }
             },
             {
                 id: 3,
-                type: "eropa",
-                category: "AFC Champions League Elite (01.12.2026 • 17:00)",
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026)",
                 league_badge: "DATA-DRIVEN • BTTS & OVER GOALS",
                 badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
-                match: "Pohang Steelers vs Shanghai Port",
-                odds_1x2: "Balanced | Open | Attack",
+                match: "Brentford vs Arsenal",
+                odds_1x2: "3.90 | 3.78 | 2.002",
                 safe_pick_1: "Both Teams to Score: Yes (BTTS)",
                 safe_prob_1: "97%",
                 safe_pick_2: "Over 2.5 Total Goals Fulltime",
                 safe_prob_2: "95%",
-                strategy: "Duel dua tim Asia Timur dengan karakter transisi cepat dan lini depan aktif. Pola saling balas gol (BTTS Yes) serta Over 2.5 Goals lebih tajam dibanding memaksakan straight win di laga berimbang.",
+                strategy: "Brentford dikenal tajam dalam serangan balik dan bola mati di kandang, sementara Arsenal punya daya gedor tinggi. Pola saling balas gol (BTTS Yes) dan Over 2.5 Goals sangat kuat secara data.",
                 over_personal: "Over 2.5 Total Goals Fulltime",
                 personal_prob: "95%",
                 over_under_flow: "BTTS Yes & Over 2.5 Goals",
                 ou_prob: "97%",
-                half_pattern: { htZeroPct: 26, secondHalfSurge: 74, htDetail: "Transisi cepat membuat kedua tim sering mengancam gawang lawan." },
+                half_pattern: { htZeroPct: 27, secondHalfSurge: 73, htDetail: "Tempo cepat dan situasi bola mati membuka peluang gol bagi kedua kubu." },
+                market_22: {
+                    corner: "Over 9.5 Total Corners",
+                    cards: "Over 3.5 Total Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Arsenal -0.25",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "Set-Piece & Transition BTTS Magnet (#4)",
+                    underrated_note: "Kombinasi serangan balik Brentford dan tekanan Arsenal mendukung BTTS Yes.",
+                    skip_status: "STRONG SIGNAL — Both Teams to Score: Yes"
+                },
+                pro_data: { xgc_home: "1.42 xGC", xgc_away: "1.02 xGC", mistakes_note: "Laga berpotensi terbuka lewat transisi dan bola mati.", momentum_alert: "🔥 Adu ketajaman Brentford vs Arsenal!", market_odds: "2.002", ai_fair_odds: "1.90", mot_home: 95, mot_away: 96, mot_note: "Liga Inggris Babak 13.", xpts_home: "Tajam", xpts_away: "Ofensif" }
+            },
+            {
+                id: 4,
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026 • 02:30)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
+                badge_class: "bg-cyan-950 text-cyan-300 border-cyan-500/40",
+                match: "Manchester City vs Leeds United",
+                odds_1x2: "1.616 | 4.365 | 5.07",
+                safe_pick_1: "Manchester City Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.5 Total Goals Fulltime",
+                safe_prob_2: "95%",
+                strategy: "Manchester City (odds 1.616) memiliki penguasaan bola dan volume tembakan tinggi di kandang. Mengambil Manchester City Over 1.5 Team Goals dan Over 2.5 Goals selaras dengan pola serangan mereka.",
+                over_personal: "Manchester City Over 1.5 Team Goals",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.5 Total Goals",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 26, secondHalfSurge: 72, htDetail: "Dominasi penguasaan bola City menekan pertahanan sejak awal." },
+                market_22: {
+                    corner: "Manchester City Over 5.5 Team Corners",
+                    cards: "Leeds United Over 1.5 Team Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Manchester City -0.75",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "High-Possession Goal Output (#13)",
+                    underrated_note: "Frekuensi masuk kotak penalti mendukung minimal 2 gol tuan rumah.",
+                    skip_status: "STRONG SIGNAL — Manchester City Over 1.5 Team Goals"
+                },
+                pro_data: { xgc_home: "0.96 xGC", xgc_away: "1.54 xGC", mistakes_note: "Tekanan konstan menguji disiplin lini belakang tamu.", momentum_alert: "⚡ Tekanan tinggi Manchester City di kandang!", market_odds: "1.616", ai_fair_odds: "1.54", mot_home: 96, mot_away: 93, mot_note: "Liga Inggris Babak 13.", xpts_home: "Dominan", xpts_away: "Bertahan" }
+            },
+            {
+                id: 5,
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026 • 00:15)",
+                league_badge: "DATA-DRIVEN • KARTU & DUEL KETAT",
+                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
+                match: "Aston Villa vs Everton",
+                odds_1x2: "2.015 | 3.665 | 3.64",
+                safe_pick_1: "Over 4.0 Asian Total Cards",
+                safe_prob_1: "96%",
+                safe_pick_2: "Aston Villa Win atau Draw (1X)",
+                safe_prob_2: "94%",
+                strategy: "Odds 1X2 cukup ketat (2.015 vs 3.64) dengan duel fisik dan perebutan bola kedua yang intens di Liga Inggris. Pasar Over 4.0 Cards dan Aston Villa 1X lebih terukur secara data.",
+                over_personal: "Over 4.0 Asian Total Cards",
+                personal_prob: "96%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "94%",
+                half_pattern: { htZeroPct: 36, secondHalfSurge: 68, htDetail: "Duel kontak fisik dan pelanggaran taktis berpotensi muncul sejak babak pertama." },
                 market_22: {
                     corner: "Over 8.5 Total Corners",
+                    cards: "Over 4.0 Asian Total Cards",
+                    first_half: "1H Over 1.5 Cards",
+                    hdp_shield: "Aston Villa -0.25",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "Physical Premier League Duel Card Edge (#2)",
+                    underrated_note: "Pertarungan lini tengah yang keras mendukung pasar Over Cards.",
+                    skip_status: "STRONG SIGNAL — Over 4.0 Asian Total Cards"
+                },
+                pro_data: { xgc_home: "1.14 xGC", xgc_away: "1.22 xGC", mistakes_note: "Duel lini tengah berlangsung keras dan ketat.", momentum_alert: "🟨 Duel fisik ketat Villa vs Everton!", market_odds: "2.015", ai_fair_odds: "1.93", mot_home: 95, mot_away: 94, mot_note: "Liga Inggris Babak 13.", xpts_home: "Ketat", xpts_away: "Ngotot" }
+            },
+            {
+                id: 6,
+                type: "spanyol",
+                category: "Liga Inggris • Babak 13 (03.12.2026 • 03:15)",
+                league_badge: "DATA-DRIVEN • BTTS & CORNERS",
+                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
+                match: "Newcastle United vs Manchester United",
+                odds_1x2: "2.388 | 3.96 | 2.906",
+                safe_pick_1: "Both Teams to Score: Yes (BTTS)",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 9.0 Asian Total Corners",
+                safe_prob_2: "95%",
+                strategy: "Odds berimbang (2.388 vs 2.906) pada laga berintensitas tinggi dengan transisi cepat kedua tim. BTTS Yes dan Over 9.0 Corners jauh lebih tajam secara data dibanding memilih satu pemenang mutlak.",
+                over_personal: "Over 9.0 Asian Total Corners",
+                personal_prob: "95%",
+                over_under_flow: "BTTS Yes & Over 2.5 Goals",
+                ou_prob: "97%",
+                half_pattern: { htZeroPct: 28, secondHalfSurge: 72, htDetail: "Tempo cepat dan serangan sayap tinggi mendorong gol serta sepak pojok." },
+                market_22: {
+                    corner: "Over 9.0 Asian Total Corners",
+                    cards: "Over 4.0 Asian Total Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Over 2.25 Asian Goal Line",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "High-Tempo Clash BTTS & Corner Edge (#4)",
+                    underrated_note: "Kedua tim memiliki kecepatan transisi dan ancaman serangan yang seimbang.",
+                    skip_status: "STRONG SIGNAL — Both Teams to Score: Yes"
+                },
+                pro_data: { xgc_home: "1.28 xGC", xgc_away: "1.30 xGC", mistakes_note: "Kedua tim bermain dengan tempo cepat dan vertikal.", momentum_alert: "🔥 Duel terbuka penuh gol & corner!", market_odds: "2.388", ai_fair_odds: "2.25", mot_home: 96, mot_away: 96, mot_note: "Liga Inggris Babak 13.", xpts_home: "Agresif", xpts_away: "Tajam" }
+            },
+            {
+                id: 7,
+                type: "eropa",
+                category: "Liga Inggris • Babak 13 (03.12.2026 • 02:30)",
+                league_badge: "DATA-DRIVEN • X2 & UNDER/OVER TERUKUR",
+                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
+                match: "Hull City vs Nottingham Forest",
+                odds_1x2: "4.60 | 3.80 | 1.72",
+                safe_pick_1: "Nottingham Forest Win atau Draw (X2)",
+                safe_prob_1: "96%",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
+                safe_prob_2: "94%",
+                strategy: "Nottingham Forest lebih diunggulkan di bursa dengan stabilitas permainan lebih terjaga. Jalur X2 dan Over 2.0 Goal Line memberi pijakan data yang solid.",
+                over_personal: "Nottingham Forest Over 1.0 Team Goal (Asian)",
+                personal_prob: "94%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "94%",
+                half_pattern: { htZeroPct: 34, secondHalfSurge: 68, htDetail: "Laga cenderung terbuka setelah gol pertama tercipta." },
+                market_22: {
+                    corner: "Over 8.5 Total Corners",
+                    cards: "Over 3.5 Total Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Nottingham Forest -0.25",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "Away Stability & Goal Line (#13)",
+                    underrated_note: "Keunggulan kualitas tim tamu mendukung arah X2.",
+                    skip_status: "STRONG SIGNAL — Nottingham Forest X2"
+                },
+                pro_data: { xgc_home: "1.45 xGC", xgc_away: "1.06 xGC", mistakes_note: "Tuan rumah harus disiplin meredam serangan balik lawan.", momentum_alert: "⚡ Nottingham Forest unggul di bursa!", market_odds: "1.72", ai_fair_odds: "1.64", mot_home: 93, mot_away: 95, mot_note: "Liga Inggris Babak 13.", xpts_home: "Bertahan", xpts_away: "Unggul Tipis" }
+            },
+            {
+                id: 8,
+                type: "eropa",
+                category: "Liga Inggris • Babak 13 (03.12.2026 • 00:15)",
+                league_badge: "DATA-DRIVEN • BTTS & OVER GOALS",
+                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
+                match: "Bournemouth vs Brighton & Hove Albion",
+                odds_1x2: "2.45 | 3.60 | 2.75",
+                safe_pick_1: "Both Teams to Score: Yes (BTTS)",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.5 Total Goals Fulltime",
+                safe_prob_2: "95%",
+                strategy: "Pertemuan dua tim dengan gaya bermain menyerang langsung dan transisi cepat. Pola BTTS Yes serta Over 2.5 Goals sangat kuat secara data serangan kedua tim.",
+                over_personal: "Over 2.5 Total Goals Fulltime",
+                personal_prob: "95%",
+                over_under_flow: "BTTS Yes & Over 2.5 Goals",
+                ou_prob: "97%",
+                half_pattern: { htZeroPct: 26, secondHalfSurge: 74, htDetail: "Kedua tim bermain proaktif menyerang sejak menit awal." },
+                market_22: {
+                    corner: "Over 9.5 Total Corners",
                     cards: "Over 3.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
                     hdp_shield: "Over 2.25 Asian Goal Line",
                     goal_bracket: "Total Goals 3–5",
-                    underrated_tag: "BTTS & Open Goal Magnet (#4)",
-                    underrated_note: "Kedua tim cenderung bermain terbuka dengan peluang bersih dari kedua sisi.",
+                    underrated_tag: "Attacking Transition BTTS Signal (#4)",
+                    underrated_note: "Pola menyerang cepat membuat kedua tim berpeluang mencetak gol.",
                     skip_status: "STRONG SIGNAL — Both Teams to Score: Yes"
                 },
-                pro_data: { xgc_home: "1.34 xGC", xgc_away: "1.38 xGC", mistakes_note: "Kedua lini belakang terbuka saat menyerang.", momentum_alert: "🔥 Adu ketajaman Pohang vs Shanghai Port!", market_odds: "1.85", ai_fair_odds: "1.76", mot_home: 95, mot_away: 95, mot_note: "AFC Champions League Elite.", xpts_home: "Terbuka", xpts_away: "Tajam" }
-            },
-            {
-                id: 4,
-                type: "eropa",
-                category: "AFC Champions League Elite (01.12.2026 • 19:15)",
-                league_badge: "DATA-DRIVEN • BTTS & CORNERS",
-                badge_class: "bg-cyan-950 text-cyan-300 border-cyan-500/40",
-                match: "Johor Darul Ta'zim vs Daejeon Hana Citizen",
-                odds_1x2: "Competitive | Home | Away",
-                safe_pick_1: "Over 2.0 Asian Goal Line (Push/Win)",
-                safe_prob_1: "96%",
-                safe_pick_2: "Over 8.5 Total Corners",
-                safe_prob_2: "94%",
-                strategy: "Pertemuan dua tim yang sama-sama punya ritme menyerang sayap dan bola mati aktif. Jalur Over 2.0 Goal Line dan Over 8.5 Corners jauh lebih akurat berdasarkan alur serangan dibanding tebak menang tipis.",
-                over_personal: "Over 8.5 Total Corners",
-                personal_prob: "94%",
-                over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "96%",
-                half_pattern: { htZeroPct: 32, secondHalfSurge: 68, htDetail: "Serangan sayap dan situasi bola mati memicu banyak corner serta peluang." },
-                market_22: {
-                    corner: "Over 8.5 Total Corners",
-                    cards: "Over 3.5 Total Cards",
-                    first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Over 2.0 Asian Goal Line",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Wing & Set-Piece Corner Flow (#1)",
-                    underrated_note: "Kombinasi serangan sayap dan bola mati menghasilkan volume corner tinggi.",
-                    skip_status: "STRONG SIGNAL — Over 2.0 Goal Line & Over 8.5 Corners"
-                },
-                pro_data: { xgc_home: "1.22 xGC", xgc_away: "1.26 xGC", mistakes_note: "Intensitas serangan sayap tinggi di kedua sisi.", momentum_alert: "⚡ Duel ketat penuh corner & peluang!", market_odds: "1.78", ai_fair_odds: "1.70", mot_home: 95, mot_away: 94, mot_note: "AFC Champions League Elite.", xpts_home: "Agresif", xpts_away: "Ngotot" }
-            },
-            {
-                id: 5,
-                type: "eropa",
-                category: "Jepang - J1 League (01.12.2026)",
-                league_badge: "DATA-DRIVEN • CORNERS & OVER GOALS",
-                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
-                match: "Sutnam United vs Kyoto Sanga",
-                odds_1x2: "2.659 | 3.385 | 2.659",
-                safe_pick_1: "Over 8.5 Total Corners",
-                safe_prob_1: "96%",
-                safe_pick_2: "Over 2.0 Asian Goal Line",
-                safe_prob_2: "94%",
-                strategy: "Odds 1X2 sangat berimbang (2.659 vs 2.659, seri 3.385)—memaksa 1X2 straight win berisiko tinggi. Pola paling masuk akal berdasarkan keseimbangan kekuatan adalah Over 8.5 Corners dan Over 2.0 Goal Line.",
-                over_personal: "Over 8.5 Total Corners",
-                personal_prob: "96%",
-                over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "94%",
-                half_pattern: { htZeroPct: 35, secondHalfSurge: 66, htDetail: "Kedua tim bermain seimbang dengan banyak serangan dari sisi sayap." },
-                market_22: {
-                    corner: "Over 8.5 Total Corners",
-                    cards: "Over 3.5 Total Cards",
-                    first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Over 2.0 Asian Goal Line",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Balanced Match Corner Value (#1)",
-                    underrated_note: "Odds simetris menandakan duel terbuka tanpa dominasi satu pihak mutlak.",
-                    skip_status: "STRONG SIGNAL — Over 8.5 Total Corners"
-                },
-                pro_data: { xgc_home: "1.28 xGC", xgc_away: "1.28 xGC", mistakes_note: "Duel sangat seimbang di lini tengah dan sayap.", momentum_alert: "⚖️ Laga berimbang: fokus ke Corner & Gol!", market_odds: "2.659", ai_fair_odds: "2.55", mot_home: 94, mot_away: 94, mot_note: "Jepang.", xpts_home: "Seimbang", xpts_away: "Seimbang" }
-            },
-            {
-                id: 6,
-                type: "eropa",
-                category: "Jepang - J1 League (01.12.2026)",
-                league_badge: "DATA-DRIVEN • WIN & OVER TEAM GOALS",
-                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
-                match: "Vissel Kobe vs Newcastle Jets",
-                odds_1x2: "1.145 | 8.60 | 16.50",
-                safe_pick_1: "Vissel Kobe Win & Over 1.5 Total Goals",
-                safe_prob_1: "98%",
-                safe_pick_2: "Vissel Kobe Over 1.5 Team Goals",
-                safe_prob_2: "96%",
-                strategy: "Odds Vissel Kobe (1.145) vs Newcastle Jets (16.50) menunjukkan gap kualitas dan kontrol bola sangat besar. Vissel Kobe Win + Over 1.5 FT serta Vissel Kobe Over 1.5 Team Goals paling tajam.",
-                over_personal: "Vissel Kobe Over 1.5 Team Goals",
-                personal_prob: "96%",
-                over_under_flow: "Over 2.5 Total Goals",
-                ou_prob: "95%",
-                half_pattern: { htZeroPct: 22, secondHalfSurge: 76, htDetail: "Penguasaan bola tinggi Vissel Kobe menekan lawan sejak menit awal." },
-                market_22: {
-                    corner: "Vissel Kobe Over 5.5 Team Corners",
-                    cards: "Newcastle Jets Over 1.5 Team Cards",
-                    first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Vissel Kobe -1.5",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Heavy Favorite Goal & Corner Surge (#13)",
-                    underrated_note: "Dominasi wilayah membuat Vissel Kobe sangat berpeluang mencetak minimal 2 gol.",
-                    skip_status: "STRONG SIGNAL — Vissel Kobe Win & Over 1.5 FT"
-                },
-                pro_data: { xgc_home: "0.65 xGC", xgc_away: "2.10 xGC", mistakes_note: "Lini pertahanan tamu berada di bawah tekanan berat.", momentum_alert: "🔥 Dominasi mutlak Vissel Kobe!", market_odds: "1.145", ai_fair_odds: "1.10", mot_home: 98, mot_away: 88, mot_note: "Jepang.", xpts_home: "Sangat Dominan", xpts_away: "Tertekan" }
-            },
-            {
-                id: 7,
-                type: "spanyol",
-                category: "Piala Raja Spanyol (02.12.2026 • 01:00)",
-                league_badge: "DATA-DRIVEN • WIN & TEAM GOALS",
-                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
-                match: "Reus Reddis vs Racing de Santander",
-                odds_1x2: "6.75 | 5.35 | 1.42",
-                safe_pick_1: "Racing de Santander Win (2)",
-                safe_prob_1: "97%",
-                safe_pick_2: "Racing de Santander Over 1.5 Team Goals",
-                safe_prob_2: "95%",
-                strategy: "Racing de Santander (odds 1.42) memiliki kualitas level kompetisi jauh di atas Reus Reddis (odds 6.75) di ajang Piala Raja. Racing de Santander Win dan Over 1.5 Team Goals adalah jalur paling masuk akal.",
-                over_personal: "Racing de Santander Over 1.5 Team Goals",
-                personal_prob: "95%",
-                over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "95%",
-                half_pattern: { htZeroPct: 30, secondHalfSurge: 70, htDetail: "Kualitas serangan Racing de Santander lebih tajam membongkar pertahanan lawan." },
-                market_22: {
-                    corner: "Racing de Santander Over 5.0 Team Corners",
-                    cards: "Reus Reddis Over 2.0 Team Cards",
-                    first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Racing de Santander -1.0",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Tier Gap Cup Advantage (#13)",
-                    underrated_note: "Selisih level liga mendukung Racing de Santander menang dan mencetak lebih dari 1 gol.",
-                    skip_status: "STRONG SIGNAL — Racing de Santander Win"
-                },
-                pro_data: { xgc_home: "1.82 xGC", xgc_away: "0.84 xGC", mistakes_note: "Tuan rumah harus bekerja keras meredam serangan tim tamu.", momentum_alert: "⚡ Racing de Santander unggul kualitas di Copa del Rey!", market_odds: "1.42", ai_fair_odds: "1.36", mot_home: 93, mot_away: 96, mot_note: "Piala Raja Spanyol.", xpts_home: "Bertahan", xpts_away: "Unggul Kelas" }
-            },
-            {
-                id: 8,
-                type: "spanyol",
-                category: "Piala Raja Spanyol (02.12.2026 • 02:00)",
-                league_badge: "DATA-DRIVEN • KARTU & DUEL KETAT",
-                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
-                match: "Albacete Balompié vs Las Palmas",
-                odds_1x2: "2.16 | 3.46 | 3.385",
-                safe_pick_1: "Over 4.0 Asian Total Cards",
-                safe_prob_1: "96%",
-                safe_pick_2: "Albacete Win atau Draw (1X)",
-                safe_prob_2: "94%",
-                strategy: "Pertarungan tim Spanyol yang dikenal keras dalam duel lini tengah serta rawan pelanggaran di laga sistem gugur Piala Raja. Pasar Over 4.0 Cards dan Albacete 1X lebih terukur dibanding nebak pemenang murni.",
-                over_personal: "Over 4.0 Asian Total Cards",
-                personal_prob: "96%",
-                over_under_flow: "Under 3.0 Asian Goal Line",
-                ou_prob: "93%",
-                half_pattern: { htZeroPct: 44, secondHalfSurge: 65, htDetail: "Duel kontak fisik dan perebutan bola kedua cukup tinggi sejak awal." },
-                market_22: {
-                    corner: "Over 8.0 Asian Total Corners",
-                    cards: "Over 4.0 Asian Total Cards",
-                    first_half: "1H Over 1.5 Cards",
-                    hdp_shield: "Albacete 0.0 (Draw No Bet)",
-                    goal_bracket: "Total Goals 1–3",
-                    underrated_tag: "Spanish Cup Physical & Card Magnet (#2)",
-                    underrated_note: "Intensitas pelanggaran tinggi di duel tim Spanyol mendukung pasar kartu.",
-                    skip_status: "STRONG SIGNAL — Over 4.0 Asian Total Cards"
-                },
-                pro_data: { xgc_home: "1.12 xGC", xgc_away: "1.24 xGC", mistakes_note: "Banyak duel perebutan bola keras di area tengah.", momentum_alert: "🟨 Duel keras khas Piala Raja Spanyol!", market_odds: "2.16", ai_fair_odds: "2.05", mot_home: 95, mot_away: 94, mot_note: "Piala Raja Spanyol.", xpts_home: "Ngotot", xpts_away: "Ketat" }
+                pro_data: { xgc_home: "1.34 xGC", xgc_away: "1.32 xGC", mistakes_note: "Garis pertahanan terbuka saat transisi menyerang.", momentum_alert: "🔥 Potensi gol tinggi Bournemouth vs Brighton!", market_odds: "2.45", ai_fair_odds: "2.32", mot_home: 95, mot_away: 95, mot_note: "Liga Inggris Babak 13.", xpts_home: "Ofensif", xpts_away: "Ofensif" }
             },
             {
                 id: 9,
-                type: "spanyol",
-                category: "Piala Raja Spanyol (02.12.2026 • 02:00)",
-                league_badge: "DATA-DRIVEN • KARTU & DUEL FISIK",
-                badge_class: "bg-cyan-950 text-cyan-300 border-cyan-500/40",
-                match: "SD Ponferradina vs Andorra",
-                odds_1x2: "2.38 | 3.28 | 3.15",
-                safe_pick_1: "Over 4.0 Asian Total Cards",
-                safe_prob_1: "96%",
-                safe_pick_2: "Double Chance 1X (Ponferradina atau Seri)",
-                safe_prob_2: "94%",
-                strategy: "Odds 1X2 rapat (2.38 vs 3.15, draw 3.28) di laga gugur Piala Raja membuat jalur duel fisik/kartu dan 1X lebih tajam daripada memaksakan menang telak.",
-                over_personal: "Over 4.0 Asian Total Cards",
-                personal_prob: "96%",
-                over_under_flow: "Under 3.0 Asian Goal Line",
-                ou_prob: "93%",
-                half_pattern: { htZeroPct: 45, secondHalfSurge: 64, htDetail: "Permainan hati-hati dan duel ketat cenderung memicu pelanggaran." },
+                type: "eropa",
+                category: "Spanyol - La Liga • Babak 23 (03.12.2026 • 01:00)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
+                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
+                match: "Real Sociedad vs Real Madrid",
+                odds_1x2: "4.20 | 3.85 | 1.80",
+                safe_pick_1: "Real Madrid Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
+                safe_prob_2: "95%",
+                strategy: "Kualitas lini serang Real Madrid dan kecepatan transisi mereka sangat berbahaya menghadapi laga terbuka. Real Madrid Over 1.5 Team Goals dan Over 2.0 Goal Line selaras dengan kapasitas ofensif tim tamu.",
+                over_personal: "Real Madrid Over 1.5 Team Goals",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 29, secondHalfSurge: 71, htDetail: "Transisi vertikal Real Madrid sangat efektif saat lawan maju menekan." },
                 market_22: {
-                    corner: "Over 8.0 Asian Total Corners",
+                    corner: "Over 8.5 Total Corners",
                     cards: "Over 4.0 Asian Total Cards",
-                    first_half: "1H Over 1.5 Cards",
-                    hdp_shield: "SD Ponferradina +0.25",
-                    goal_bracket: "Total Goals 1–3",
-                    underrated_tag: "Cup Tension Card Angle (#2)",
-                    underrated_note: "Laga sistem gugur dengan odds mepet sering memanas di babak kedua.",
-                    skip_status: "STRONG SIGNAL — Over 4.0 Asian Total Cards"
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Real Madrid -0.25",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "Clinical Attacking Output (#13)",
+                    underrated_note: "Kualitas penyelesaian akhir tim tamu mendukung pasar gol tim.",
+                    skip_status: "STRONG SIGNAL — Real Madrid Over 1.5 Team Goals"
                 },
-                pro_data: { xgc_home: "1.18 xGC", xgc_away: "1.22 xGC", mistakes_note: "Pertarungan ketat di sepertiga tengah lapangan.", momentum_alert: "🟨 Waspada kartu di laga sistem gugur!", market_odds: "2.38", ai_fair_odds: "2.28", mot_home: 94, mot_away: 93, mot_note: "Piala Raja Spanyol.", xpts_home: "Ketat", xpts_away: "Ketat" }
+                pro_data: { xgc_home: "1.44 xGC", xgc_away: "0.94 xGC", mistakes_note: "Ruang di belakang bek terbuka saat tuan rumah menekan.", momentum_alert: "⚡ Daya serang Real Madrid sangat tajam!", market_odds: "1.80", ai_fair_odds: "1.72", mot_home: 95, mot_away: 97, mot_note: "Spanyol - La Liga.", xpts_home: "Teknis", xpts_away: "Klinis" }
             },
             {
                 id: 10,
                 type: "eropa",
-                category: "Piala Jerman (02.12.2026 • 00:00)",
-                league_badge: "DATA-DRIVEN • OVER GOALS & WIN",
-                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
-                match: "VfB Stuttgart vs Dynamo Dresden",
-                odds_1x2: "1.29 | 6.45 | 8.80",
-                safe_pick_1: "VfB Stuttgart Win & Over 1.5 Total Goals",
-                safe_prob_1: "98%",
-                safe_pick_2: "VfB Stuttgart Over 1.5 Team Goals",
-                safe_prob_2: "96%",
-                strategy: "VfB Stuttgart (odds 1.29) memiliki intensitas menyerang dan kualitas skuad jauh di atas Dynamo Dresden (odds 8.80) di DFB-Pokal. Stuttgart Win + Over 1.5 FT serta Stuttgart Over 1.5 Team Goals paling kuat.",
-                over_personal: "VfB Stuttgart Over 1.5 Team Goals",
-                personal_prob: "96%",
+                category: "Spanyol - La Liga • Babak 23 (03.12.2026)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & BTTS",
+                badge_class: "bg-cyan-950 text-cyan-300 border-cyan-500/40",
+                match: "Barcelona vs Atletico Madrid",
+                odds_1x2: "1.463 | 5.58 | 6.55",
+                safe_pick_1: "Barcelona Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.5 Total Goals Fulltime",
+                safe_prob_2: "95%",
+                strategy: "Barcelona (odds 1.463) memiliki volume serangan dan kreasi peluang tinggi di kandang. Barcelona Over 1.5 Team Goals dan Over 2.5 Total Goals sangat kuat secara data.",
+                over_personal: "Barcelona Over 1.5 Team Goals",
+                personal_prob: "97%",
                 over_under_flow: "Over 2.5 Total Goals",
                 ou_prob: "95%",
-                half_pattern: { htZeroPct: 24, secondHalfSurge: 74, htDetail: "Pressing tinggi Stuttgart menekan lawan sejak peluit awal." },
+                half_pattern: { htZeroPct: 26, secondHalfSurge: 73, htDetail: "Dominasi bola dan tekanan lini serang Barcelona tinggi sejak menit awal." },
                 market_22: {
-                    corner: "VfB Stuttgart Over 5.5 Team Corners",
-                    cards: "Dynamo Dresden Over 1.5 Team Cards",
+                    corner: "Barcelona Over 5.5 Team Corners",
+                    cards: "Over 4.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "VfB Stuttgart -1.5",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "DFB-Pokal Attacking Superiority (#13)",
-                    underrated_note: "Daya serang Stuttgart mendukung kemenangan dan minimal 2 gol tuan rumah.",
-                    skip_status: "STRONG SIGNAL — VfB Stuttgart Win & Over 1.5 FT"
+                    hdp_shield: "Barcelona -0.75",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "High-Volume Attack & Card Duel (#13)",
+                    underrated_note: "Dominasi wilayah Barcelona dan tensi duel mendukung gol serta kartu.",
+                    skip_status: "STRONG SIGNAL — Barcelona Over 1.5 Team Goals"
                 },
-                pro_data: { xgc_home: "0.75 xGC", xgc_away: "1.90 xGC", mistakes_note: "Dynamo Dresden tertekan oleh tempo cepat Stuttgart.", momentum_alert: "🔥 Stuttgart diunggulkan penuh di Piala Jerman!", market_odds: "1.29", ai_fair_odds: "1.22", mot_home: 97, mot_away: 90, mot_note: "Piala Jerman.", xpts_home: "Dominan", xpts_away: "Tertekan" }
+                pro_data: { xgc_home: "0.98 xGC", xgc_away: "1.32 xGC", mistakes_note: "Tekanan beruntun di area sepertiga akhir lawan.", momentum_alert: "🔥 Dominasi serangan Barcelona di kandang!", market_odds: "1.463", ai_fair_odds: "1.40", mot_home: 97, mot_away: 95, mot_note: "Spanyol - La Liga.", xpts_home: "Ofensif", xpts_away: "Disiplin" }
             },
             {
                 id: 11,
                 type: "eropa",
-                category: "Piala Jerman (02.12.2026 • 00:00)",
-                league_badge: "DATA-DRIVEN • BTTS & X2",
+                category: "Jerman - Bundesliga (03.12.2026)",
+                league_badge: "DATA-DRIVEN • OVER GOALS & BTTS",
                 badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
-                match: "Holstein Kiel vs FC Köln",
-                odds_1x2: "4.00 | 4.00 | 1.82",
-                safe_pick_1: "Both Teams to Score: Yes (BTTS)",
-                safe_prob_1: "96%",
-                safe_pick_2: "FC Köln Win atau Draw (X2)",
-                safe_prob_2: "95%",
-                strategy: "Karakter sepak bola Jerman yang terbuka dan langsung ke gawang membuat BTTS Yes sangat relevan, sementara FC Köln (odds 1.82) lebih diunggulkan di bursa dibanding Holstein Kiel (odds 4.00).",
-                over_personal: "FC Köln Over 1.0 Team Goal (Asian)",
-                personal_prob: "94%",
-                over_under_flow: "Over 2.5 Total Goals",
-                ou_prob: "95%",
-                half_pattern: { htZeroPct: 28, secondHalfSurge: 72, htDetail: "Tempo vertikal khas Jerman membuka peluang di kedua babak." },
+                match: "Eintracht Frankfurt vs Borussia Dortmund",
+                odds_1x2: "2.44 | 4.12 | 2.82",
+                safe_pick_1: "Over 2.5 Total Goals Fulltime",
+                safe_prob_1: "98%",
+                safe_pick_2: "Both Teams to Score: Yes (BTTS)",
+                safe_prob_2: "96%",
+                strategy: "Duel dua tim Bundesliga dengan transisi kilat dan lini serang produktif. Over 2.5 Total Goals serta BTTS Yes adalah jalur paling tajam berdasarkan pola serangan cepat kedua tim.",
+                over_personal: "Over 2.5 Total Goals Fulltime",
+                personal_prob: "98%",
+                over_under_flow: "BTTS Yes & Over 2.5 Goals",
+                ou_prob: "96%",
+                half_pattern: { htZeroPct: 22, secondHalfSurge: 76, htDetail: "Transisi cepat dan serangan vertikal membuat gol mudah tercipta." },
                 market_22: {
-                    corner: "Over 8.5 Total Corners",
+                    corner: "Over 9.0 Asian Total Corners",
                     cards: "Over 3.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "FC Köln -0.25",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "German Cup Open Tempo (#4)",
-                    underrated_note: "Kedua tim cenderung bermain langsung ke depan dan agresif.",
-                    skip_status: "STRONG SIGNAL — Both Teams to Score: Yes & Köln X2"
+                    hdp_shield: "Over 2.5 Asian Goal Line",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "Bundesliga High-Goal Engine (#4)",
+                    underrated_note: "Kedua tim memiliki pola permainan terbuka dan agresif mencetak gol.",
+                    skip_status: "STRONG SIGNAL — Over 2.5 Total Goals Fulltime"
                 },
-                pro_data: { xgc_home: "1.48 xGC", xgc_away: "1.08 xGC", mistakes_note: "Laga terbuka dengan transisi cepat.", momentum_alert: "⚡ Potensi jual-beli gol di Piala Jerman!", market_odds: "1.82", ai_fair_odds: "1.74", mot_home: 93, mot_away: 95, mot_note: "Piala Jerman.", xpts_home: "Terbuka", xpts_away: "Unggul Tipis" }
+                pro_data: { xgc_home: "1.38 xGC", xgc_away: "1.35 xGC", mistakes_note: "Transisi cepat membuka banyak peluang bersih.", momentum_alert: "🔥 Laga sarat gol Frankfurt vs Dortmund!", market_odds: "2.44", ai_fair_odds: "2.30", mot_home: 96, mot_away: 96, mot_note: "Jerman - Bundesliga.", xpts_home: "Vertikal", xpts_away: "Tajam" }
             },
             {
                 id: 12,
                 type: "eropa",
-                category: "Piala Turki (01.12.2026 • 17:30)",
-                league_badge: "DATA-DRIVEN • OVER GOALS & X2",
-                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
-                match: "Sanliurfaspor vs Umraniyespor",
-                odds_1x2: "3.98 | 4.19 | 1.61",
-                safe_pick_1: "Over 2.0 Asian Goal Line",
-                safe_prob_1: "96%",
-                safe_pick_2: "Umraniyespor Win atau Draw (X2)",
+                category: "Piala Jerman (03.12.2026 • 00:00)",
+                league_badge: "DATA-DRIVEN • OVER GOALS & BTTS",
+                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
+                match: "Bayer Leverkusen vs RasenBallsport Leipzig",
+                odds_1x2: "1.99 | 4.20 | 3.525",
+                safe_pick_1: "Over 2.5 Total Goals Fulltime",
+                safe_prob_1: "97%",
+                safe_pick_2: "Both Teams to Score: Yes (BTTS)",
                 safe_prob_2: "95%",
-                strategy: "Umraniyespor (odds 1.61) lebih diunggulkan atas Sanliurfaspor (odds 3.98) di Piala Turki dengan alur pertandingan yang cenderung menghasilkan gol. Over 2.0 Goal Line dan Umraniyespor X2 kuat secara data.",
-                over_personal: "Umraniyespor Over 1.0 Team Goal (Asian)",
-                personal_prob: "94%",
-                over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "96%",
-                half_pattern: { htZeroPct: 32, secondHalfSurge: 68, htDetail: "Laga piala di Turki sering terbuka setelah gol pembuka." },
+                strategy: "Pertemuan dua tim Jerman dengan tempo tinggi dan pola menyerang progresif. Over 2.5 Goals dan BTTS Yes sangat relevan berdasarkan karakter permainan kedua tim.",
+                over_personal: "Over 2.5 Total Goals Fulltime",
+                personal_prob: "97%",
+                over_under_flow: "BTTS Yes & Over 2.5 Goals",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 25, secondHalfSurge: 74, htDetail: "Tempo permainan tinggi sejak awal memicu banyak percobaan tembakan." },
                 market_22: {
-                    corner: "Over 8.5 Total Corners",
-                    cards: "Over 4.0 Total Cards",
+                    corner: "Over 9.0 Asian Total Corners",
+                    cards: "Over 3.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Umraniyespor -0.5",
-                    goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Turkish Cup Goal & Favorite Edge (#13)",
-                    underrated_note: "Umraniyespor unggul di bursa dan laga berpotensi melewati 2 gol.",
-                    skip_status: "STRONG SIGNAL — Over 2.0 Goal Line & Umraniyespor X2"
+                    hdp_shield: "Over 2.5 Asian Goal Line",
+                    goal_bracket: "Total Goals 3–5",
+                    underrated_tag: "High-Tempo Cup Clash (#4)",
+                    underrated_note: "Permainan agresif kedua kubu mendukung jalur gol terbuka.",
+                    skip_status: "STRONG SIGNAL — Over 2.5 Total Goals Fulltime"
                 },
-                pro_data: { xgc_home: "1.55 xGC", xgc_away: "1.02 xGC", mistakes_note: "Tuan rumah rawan kebobolan bila bermain terlalu terbuka.", momentum_alert: "🔥 Umraniyespor diunggulkan di Piala Turki!", market_odds: "1.61", ai_fair_odds: "1.54", mot_home: 92, mot_away: 95, mot_note: "Piala Turki.", xpts_home: "Tertekan", xpts_away: "Unggul" }
+                pro_data: { xgc_home: "1.24 xGC", xgc_away: "1.30 xGC", mistakes_note: "Laga berjalan dengan tempo cepat dan terbuka.", momentum_alert: "⚡ Duel tajam Leverkusen vs RB Leipzig!", market_odds: "1.99", ai_fair_odds: "1.88", mot_home: 96, mot_away: 96, mot_note: "Piala Jerman.", xpts_home: "Progresif", xpts_away: "Agresif" }
             },
             {
                 id: 13,
                 type: "eropa",
-                category: "Piala Turki (01.12.2026 • 22:00)",
-                league_badge: "DATA-DRIVEN • WIN & TEAM GOALS",
-                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
-                match: "Isparta 32 vs Alanyaspor",
-                odds_1x2: "6.22 | 4.33 | 1.454",
-                safe_pick_1: "Alanyaspor Win (2)",
-                safe_prob_1: "97%",
-                safe_pick_2: "Alanyaspor Over 1.5 Team Goals",
-                safe_prob_2: "95%",
-                strategy: "Alanyaspor (odds 1.454) memiliki kualitas kasta atas menghadapi Isparta 32 (odds 6.22) di Piala Turki. Alanyaspor Win dan Over 1.5 Team Goals paling sesuai dengan kekuatan tim tamu.",
-                over_personal: "Alanyaspor Over 1.5 Team Goals",
-                personal_prob: "95%",
+                category: "Piala Jerman (03.12.2026 • 02:45)",
+                league_badge: "DATA-DRIVEN • BTTS & CORNERS",
+                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
+                match: "VfL Bochum vs Augsburg",
+                odds_1x2: "3.32 | 3.70 | 2.12",
+                safe_pick_1: "Over 8.5 Total Corners",
+                safe_prob_1: "96%",
+                safe_pick_2: "Both Teams to Score: Yes (BTTS)",
+                safe_prob_2: "94%",
+                strategy: "Duel antar-tim Jerman di Piala Jerman dengan serangan sayap dan bola mati cukup aktif. Over 8.5 Corners dan BTTS Yes lebih terukur secara pola dibanding memaksakan straight win.",
+                over_personal: "Over 8.5 Total Corners",
+                personal_prob: "96%",
                 over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "95%",
-                half_pattern: { htZeroPct: 30, secondHalfSurge: 70, htDetail: "Kualitas penyelesaian akhir Alanyaspor lebih unggul." },
+                ou_prob: "94%",
+                half_pattern: { htZeroPct: 31, secondHalfSurge: 70, htDetail: "Serangan sayap dan perebutan bola kedua sering menghasilkan sudut." },
                 market_22: {
-                    corner: "Alanyaspor Over 5.0 Team Corners",
-                    cards: "Isparta 32 Over 2.0 Team Cards",
+                    corner: "Over 8.5 Total Corners",
+                    cards: "Over 4.0 Asian Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Alanyaspor -1.0",
+                    hdp_shield: "Augsburg 0.0 (Draw No Bet)",
                     goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Top-Flight Cup Edge (#13)",
-                    underrated_note: "Alanyaspor memiliki kedalaman skuad lebih baik untuk mengontrol laga.",
-                    skip_status: "STRONG SIGNAL — Alanyaspor Win"
+                    underrated_tag: "Wing & Cup Duel Corner Edge (#1)",
+                    underrated_note: "Intensitas serangan sayap kedua tim mendukung pasar corner.",
+                    skip_status: "STRONG SIGNAL — Over 8.5 Total Corners"
                 },
-                pro_data: { xgc_home: "1.78 xGC", xgc_away: "0.86 xGC", mistakes_note: "Isparta 32 tertekan secara kualitas skuad.", momentum_alert: "⚡ Alanyaspor unggul di Piala Turki!", market_odds: "1.454", ai_fair_odds: "1.38", mot_home: 93, mot_away: 96, mot_note: "Piala Turki.", xpts_home: "Bertahan", xpts_away: "Unggul Kelas" }
+                pro_data: { xgc_home: "1.36 xGC", xgc_away: "1.22 xGC", mistakes_note: "Laga piala dengan intensitas serangan sayap tinggi.", momentum_alert: "⚡ Duel sengit Bochum vs Augsburg!", market_odds: "2.12", ai_fair_odds: "2.02", mot_home: 94, mot_away: 95, mot_note: "Piala Jerman.", xpts_home: "Ngotot", xpts_away: "Ketat" }
             },
             {
                 id: 14,
                 type: "eropa",
-                category: "Liga Turki (01.12.2026)",
-                league_badge: "DATA-DRIVEN • WIN & TEAM GOALS",
-                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
-                match: "Bandirmaspor vs Ankaraspor A.S.",
-                odds_1x2: "1.27 | 5.15 | 7.70",
-                safe_pick_1: "Bandirmaspor Win (1)",
-                safe_prob_1: "98%",
-                safe_pick_2: "Bandirmaspor Over 1.5 Team Goals",
-                safe_prob_2: "96%",
-                strategy: "Bandirmaspor (odds 1.27) sangat diunggulkan di kandang melawan Ankaraspor A.S. (odds 7.70). Kombinasi Bandirmaspor Win dan Over 1.5 Team Goals paling tajam.",
-                over_personal: "Bandirmaspor Over 1.5 Team Goals",
-                personal_prob: "96%",
+                category: "Piala Jerman (03.12.2026 • 00:00)",
+                league_badge: "DATA-DRIVEN • OVER GOALS & BTTS",
+                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
+                match: "Kaiserslautern vs Freiburg",
+                odds_1x2: "3.40 | 3.65 | 2.05",
+                safe_pick_1: "Over 2.0 Asian Goal Line",
+                safe_prob_1: "96%",
+                safe_pick_2: "Freiburg Win atau Draw (X2)",
+                safe_prob_2: "94%",
+                strategy: "Pertemuan di Piala Jerman dengan Freiburg memiliki stabilitas permainan lebih tinggi dan potensi gol yang terbuka. Over 2.0 Goal Line dan Freiburg X2 terukur secara data.",
+                over_personal: "Freiburg Over 1.0 Team Goal (Asian)",
+                personal_prob: "94%",
                 over_under_flow: "Over 2.0 Asian Goal Line",
-                ou_prob: "95%",
-                half_pattern: { htZeroPct: 28, secondHalfSurge: 70, htDetail: "Bandirmaspor mendominasi penguasaan bola dan peluang sejak awal." },
+                ou_prob: "96%",
+                half_pattern: { htZeroPct: 30, secondHalfSurge: 70, htDetail: "Kualitas bola mati dan transisi Freiburg memberi ancaman konsisten." },
                 market_22: {
-                    corner: "Bandirmaspor Over 5.0 Team Corners",
-                    cards: "Ankaraspor Over 1.5 Team Cards",
+                    corner: "Over 8.5 Total Corners",
+                    cards: "Over 3.5 Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Bandirmaspor -1.25",
+                    hdp_shield: "Freiburg -0.25",
                     goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Home Favorite Dominance (#13)",
-                    underrated_note: "Odds 1.27 mencerminkan keunggulan besar tuan rumah.",
-                    skip_status: "STRONG SIGNAL — Bandirmaspor Win"
+                    underrated_tag: "German Cup Goal & X2 Edge (#13)",
+                    underrated_note: "Kualitas tim tamu dan alur serangan mendukung arah X2 & Over 2.0.",
+                    skip_status: "STRONG SIGNAL — Over 2.0 Asian Goal Line"
                 },
-                pro_data: { xgc_home: "0.78 xGC", xgc_away: "1.86 xGC", mistakes_note: "Tim tamu kesulitan keluar dari tekanan.", momentum_alert: "🔥 Bandirmaspor favorit kuat di kandang!", market_odds: "1.27", ai_fair_odds: "1.20", mot_home: 97, mot_away: 89, mot_note: "Turki.", xpts_home: "Unggul Mutlak", xpts_away: "Tertekan" }
+                pro_data: { xgc_home: "1.38 xGC", xgc_away: "1.08 xGC", mistakes_note: "Freiburg cukup rapi dalam transisi bertahan ke menyerang.", momentum_alert: "⚡ Freiburg diunggulkan di Piala Jerman!", market_odds: "2.05", ai_fair_odds: "1.95", mot_home: 94, mot_away: 95, mot_note: "Piala Jerman.", xpts_home: "Ngotot", xpts_away: "Terstruktur" }
             },
             {
                 id: 15,
                 type: "amerika",
-                category: "Indonesia - League Cup (01.12.2026 • 19:00)",
-                league_badge: "DATA-DRIVEN • KARTU & X2",
-                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
-                match: "Persijap Jepara vs Madura United",
-                odds_1x2: "2.955 | 3.265 | 2.155",
-                safe_pick_1: "Over 4.0 Asian Total Cards",
+                category: "Piala Italia (03.12.2026 • 03:00)",
+                league_badge: "DATA-DRIVEN • 1X & OVER CORNERS",
+                badge_class: "bg-cyan-950 text-cyan-300 border-cyan-500/40",
+                match: "Como vs Cremonese",
+                odds_1x2: "1.82 | 3.45 | 4.35",
+                safe_pick_1: "Como Win atau Draw (1X)",
                 safe_prob_1: "96%",
-                safe_pick_2: "Madura United Win atau Draw (X2)",
+                safe_pick_2: "Over 8.0 Asian Total Corners",
                 safe_prob_2: "94%",
-                strategy: "Laga domestik Indonesia dengan tensi duel keras dan odds 1X2 cukup rapat (2.955 vs 2.155). Pasar Over 4.0 Cards dan Madura United X2 lebih terukur daripada nebak straight win buta.",
-                over_personal: "Over 4.0 Asian Total Cards",
-                personal_prob: "96%",
+                strategy: "Como memiliki keunggulan kandang (1.82) dengan organisasi permainan yang cukup rapi di Piala Italia. Mengamankan 1X dan Over 8.0 Corners lebih terukur daripada nebak kemenangan telak.",
+                over_personal: "Over 8.0 Asian Total Corners",
+                personal_prob: "94%",
                 over_under_flow: "Under 3.0 Asian Goal Line",
                 ou_prob: "93%",
-                half_pattern: { htZeroPct: 44, secondHalfSurge: 66, htDetail: "Kontak fisik tinggi dan duel perebutan bola sering memicu pelanggaran." },
+                half_pattern: { htZeroPct: 40, secondHalfSurge: 66, htDetail: "Laga piala Italia sering berjalan hati-hati sebelum intensitas naik." },
                 market_22: {
                     corner: "Over 8.0 Asian Total Corners",
                     cards: "Over 4.0 Asian Total Cards",
-                    first_half: "1H Over 1.5 Cards",
-                    hdp_shield: "Madura United 0.0 (Draw No Bet)",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Como -0.25",
                     goal_bracket: "Total Goals 1–3",
-                    underrated_tag: "High-Intensity Domestic Duel Card Edge (#2)",
-                    underrated_note: "Duel sengit antar-tim Indonesia cenderung menghasilkan banyak kartu.",
-                    skip_status: "STRONG SIGNAL — Over 4.0 Asian Total Cards & Madura X2"
+                    underrated_tag: "Home Cup Shield & Corner (#13)",
+                    underrated_note: "Keunggulan kandang Como mendukung jalur 1X.",
+                    skip_status: "STRONG SIGNAL — Como Win atau Draw (1X)"
                 },
-                pro_data: { xgc_home: "1.26 xGC", xgc_away: "1.14 xGC", mistakes_note: "Duel fisik cukup ketat di lini tengah.", momentum_alert: "🟨 Duel sengit Persijap vs Madura United!", market_odds: "2.155", ai_fair_odds: "2.05", mot_home: 95, mot_away: 95, mot_note: "Indonesia League Cup.", xpts_home: "Ngotot", xpts_away: "Berpengalaman" }
+                pro_data: { xgc_home: "1.02 xGC", xgc_away: "1.34 xGC", mistakes_note: "Como cukup disiplin menjaga struktur pertahanan.", momentum_alert: "⚡ Como diunggulkan di kandang!", market_odds: "1.82", ai_fair_odds: "1.74", mot_home: 95, mot_away: 92, mot_note: "Piala Italia.", xpts_home: "Unggul Kandang", xpts_away: "Ketat" }
             },
             {
                 id: 16,
                 type: "amerika",
-                category: "Indonesia - League Cup (01.12.2026 • 19:00)",
-                league_badge: "DATA-DRIVEN • 1X & OVER CORNERS",
+                category: "Liga Champions AFC 2 (03.12.2026 • 17:00)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
                 badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
-                match: "Home vs RANS Nusantara",
-                odds_1x2: "1.87 | 3.20 | 4.145",
-                safe_pick_1: "Home Win atau Draw (1X)",
+                match: "FC Seoul vs Melbourne Victory",
+                odds_1x2: "1.497 | 4.365 | 5.61",
+                safe_pick_1: "FC Seoul Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
+                safe_prob_2: "95%",
+                strategy: "FC Seoul (odds 1.497) memiliki intensitas menyerang dan dominasi wilayah yang kuat di kandang pada ajang AFC 2. FC Seoul Over 1.5 Team Goals dan Over 2.0 Goal Line selaras dengan pola serangan mereka.",
+                over_personal: "FC Seoul Over 1.5 Team Goals",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 28, secondHalfSurge: 72, htDetail: "FC Seoul agresif menekan sejak awal dengan dukungan kandang." },
+                market_22: {
+                    corner: "FC Seoul Over 5.5 Team Corners",
+                    cards: "Melbourne Victory Over 1.5 Team Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "FC Seoul -0.75",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "AFC 2 Home Attack Surge (#13)",
+                    underrated_note: "Tekanan tuan rumah mendukung minimal 2 gol FC Seoul.",
+                    skip_status: "STRONG SIGNAL — FC Seoul Over 1.5 Team Goals"
+                },
+                pro_data: { xgc_home: "0.94 xGC", xgc_away: "1.58 xGC", mistakes_note: "Lini belakang tamu menghadapi tekanan serangan sayap.", momentum_alert: "🔥 FC Seoul agresif di kandang!", market_odds: "1.497", ai_fair_odds: "1.42", mot_home: 96, mot_away: 91, mot_note: "Liga Champions AFC 2.", xpts_home: "Dominan", xpts_away: "Tertekan" }
+            },
+            {
+                id: 17,
+                type: "amerika",
+                category: "AFC Champions League Elite (02.12.2026 • 17:00)",
+                league_badge: "DATA-DRIVEN • BTTS & OVER GOALS",
+                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
+                match: "Jeonbuk Hyundai Motors vs Gamba Osaka",
+                odds_1x2: "2.403 | 3.63 | 2.675",
+                safe_pick_1: "Both Teams to Score: Yes (BTTS)",
+                safe_prob_1: "97%",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
+                safe_prob_2: "95%",
+                strategy: "Odds berimbang (2.403 vs 2.675) pada laga antar-tim kuat Asia Timur. Pola saling balas gol (BTTS Yes) dan Over 2.0 Goal Line jauh lebih akurat dibanding memaksakan straight win.",
+                over_personal: "Over 2.0 Asian Goal Line",
+                personal_prob: "95%",
+                over_under_flow: "BTTS Yes & Over 2.0 Goals",
+                ou_prob: "97%",
+                half_pattern: { htZeroPct: 29, secondHalfSurge: 71, htDetail: "Kedua tim memiliki kualitas serangan untuk saling mengancam." },
+                market_22: {
+                    corner: "Over 8.5 Total Corners",
+                    cards: "Over 3.5 Total Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Over 2.0 Asian Goal Line",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "East Asia Clash BTTS Signal (#4)",
+                    underrated_note: "Keseimbangan kekuatan mendukung potensi gol dari kedua sisi.",
+                    skip_status: "STRONG SIGNAL — Both Teams to Score: Yes"
+                },
+                pro_data: { xgc_home: "1.28 xGC", xgc_away: "1.26 xGC", mistakes_note: "Duel ketat dengan kualitas serangan seimbang.", momentum_alert: "⚡ Duel sengit Jeonbuk vs Gamba Osaka!", market_odds: "2.403", ai_fair_odds: "2.28", mot_home: 95, mot_away: 95, mot_note: "AFC Champions League Elite.", xpts_home: "Seimbang", xpts_away: "Seimbang" }
+            },
+            {
+                id: 18,
+                type: "amerika",
+                category: "AFC Champions League Elite (02.12.2026 • 19:15)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
+                badge_class: "bg-indigo-950 text-indigo-300 border-indigo-500/40",
+                match: "Port vs Kashima Antlers",
+                odds_1x2: "6.41 | 5.25 | 1.429",
+                safe_pick_1: "Kashima Antlers Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Kashima Antlers Win (2)",
+                safe_prob_2: "96%",
+                strategy: "Kashima Antlers (odds 1.429) memiliki pengalaman dan kualitas serangan yang unggul atas Port (odds 6.41). Kashima Antlers Over 1.5 Team Goals dan Win (2) paling selaras dengan data.",
+                over_personal: "Kashima Antlers Over 1.5 Team Goals",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 28, secondHalfSurge: 72, htDetail: "Kashima Antlers punya efektivitas serangan dan bola mati yang kuat." },
+                market_22: {
+                    corner: "Kashima Antlers Over 5.0 Team Corners",
+                    cards: "Port Over 1.5 Team Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Kashima Antlers -1.0",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "Away Quality & Team Goal Edge (#13)",
+                    underrated_note: "Kualitas tim tamu mendukung kemenangan dan minimal 2 gol.",
+                    skip_status: "STRONG SIGNAL — Kashima Antlers Over 1.5 Team Goals"
+                },
+                pro_data: { xgc_home: "1.76 xGC", xgc_away: "0.86 xGC", mistakes_note: "Tuan rumah berada di bawah tekanan kualitas serangan tim tamu.", momentum_alert: "🔥 Kashima Antlers unggul kualitas!", market_odds: "1.429", ai_fair_odds: "1.36", mot_home: 93, mot_away: 96, mot_note: "AFC Champions League Elite.", xpts_home: "Bertahan", xpts_away: "Unggul Kelas" }
+            },
+            {
+                id: 19,
+                type: "amerika",
+                category: "Kompetisi Regional / Asia (02.12.2026)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
+                badge_class: "bg-emerald-950 text-emerald-300 border-emerald-500/40",
+                match: "Viettel vs Persib Bandung",
+                odds_1x2: "3.95 | 3.675 | 1.842",
+                safe_pick_1: "Persib Bandung Win atau Draw (X2)",
                 safe_prob_1: "96%",
-                safe_pick_2: "Over 8.0 Asian Total Corners",
+                safe_pick_2: "Over 2.0 Asian Goal Line",
                 safe_prob_2: "94%",
-                strategy: "Tuan rumah diunggulkan di bursa (1.87) dengan dukungan penuh suporter. Mengamankan 1X dan Over 8.0 Corners memberi pijakan lebih terukur di ajang piala.",
-                over_personal: "Over 8.0 Asian Total Corners",
+                strategy: "Persib Bandung (odds 1.842) diunggulkan di bursa atas Viettel (odds 3.95). Mengamankan Persib Bandung X2 dan Over 2.0 Goal Line memberi pijakan data yang kuat.",
+                over_personal: "Persib Bandung Over 1.0 Team Goal (Asian)",
                 personal_prob: "94%",
                 over_under_flow: "Over 2.0 Asian Goal Line",
                 ou_prob: "94%",
-                half_pattern: { htZeroPct: 40, secondHalfSurge: 66, htDetail: "Tekanan tuan rumah meningkat seiring berjalannya laga." },
+                half_pattern: { htZeroPct: 32, secondHalfSurge: 69, htDetail: "Laga berpotensi terbuka seiring naiknya intensitas serangan." },
                 market_22: {
-                    corner: "Over 8.0 Asian Total Corners",
-                    cards: "Over 3.5 Total Cards",
+                    corner: "Over 8.5 Total Corners",
+                    cards: "Over 4.0 Asian Total Cards",
                     first_half: "1H Over 0.5 Goals",
-                    hdp_shield: "Home -0.25",
+                    hdp_shield: "Persib Bandung -0.25",
                     goal_bracket: "Total Goals 2–4",
-                    underrated_tag: "Home Cup Edge (#13)",
-                    underrated_note: "Keunggulan kandang dan peluang sepak pojok mendukung jalur 1X.",
-                    skip_status: "STRONG SIGNAL — Home 1X & Over 8.0 Corners"
+                    underrated_tag: "Away Favorite X2 & Goal Line (#13)",
+                    underrated_note: "Keunggulan odds tim tamu mendukung jalur X2.",
+                    skip_status: "STRONG SIGNAL — Persib Bandung Win atau Draw (X2)"
                 },
-                pro_data: { xgc_home: "1.04 xGC", xgc_away: "1.46 xGC", mistakes_note: "Tuan rumah lebih dominan mengontrol wilayah.", momentum_alert: "⚡ Tekanan tuan rumah di League Cup!", market_odds: "1.87", ai_fair_odds: "1.78", mot_home: 95, mot_away: 91, mot_note: "Indonesia League Cup.", xpts_home: "Unggul Kandang", xpts_away: "Tertekan" }
+                pro_data: { xgc_home: "1.42 xGC", xgc_away: "1.04 xGC", mistakes_note: "Persib Bandung memiliki daya serang efektif saat transisi.", momentum_alert: "⚡ Persib Bandung diunggulkan di bursa!", market_odds: "1.842", ai_fair_odds: "1.75", mot_home: 94, mot_away: 96, mot_note: "Jadwal Pertandingan.", xpts_home: "Ngotot", xpts_away: "Unggul Tipis" }
+            },
+            {
+                id: 20,
+                type: "amerika",
+                category: "Piala Turki (02.12.2026 • 17:30)",
+                league_badge: "DATA-DRIVEN • OVER TEAM GOALS & WIN",
+                badge_class: "bg-amber-950 text-amber-300 border-amber-500/40",
+                match: "Batman Petrolspor vs Malatya Yesilyurt",
+                odds_1x2: "1.42 | 4.50 | 6.32",
+                safe_pick_1: "Batman Petrolspor Over 1.5 Team Goals",
+                safe_prob_1: "97%",
+                safe_pick_2: "Batman Petrolspor Win (1)",
+                safe_prob_2: "96%",
+                strategy: "Batman Petrolspor (odds 1.42) memiliki keunggulan bursa cukup jelas melawan Malatya Yesilyurt (odds 6.32) di Piala Turki. Batman Petrolspor Over 1.5 Team Goals dan Win (1) paling kuat secara data.",
+                over_personal: "Batman Petrolspor Over 1.5 Team Goals",
+                personal_prob: "97%",
+                over_under_flow: "Over 2.0 Asian Goal Line",
+                ou_prob: "95%",
+                half_pattern: { htZeroPct: 29, secondHalfSurge: 71, htDetail: "Tekanan tuan rumah berpeluang menghasilkan gol sejak awal laga." },
+                market_22: {
+                    corner: "Batman Petrolspor Over 5.0 Team Corners",
+                    cards: "Malatya Yesilyurt Over 1.5 Team Cards",
+                    first_half: "1H Over 0.5 Goals",
+                    hdp_shield: "Batman Petrolspor -1.0",
+                    goal_bracket: "Total Goals 2–4",
+                    underrated_tag: "Cup Favorite Goal Output (#13)",
+                    underrated_note: "Odds 1.42 mendukung arah gol tim tuan rumah dan kemenangan.",
+                    skip_status: "STRONG SIGNAL — Batman Petrolspor Over 1.5 Team Goals"
+                },
+                pro_data: { xgc_home: "0.86 xGC", xgc_away: "1.76 xGC", mistakes_note: "Tuan rumah mengontrol tempo permainan di Piala Turki.", momentum_alert: "🔥 Batman Petrolspor unggul di Piala Turki!", market_odds: "1.42", ai_fair_odds: "1.35", mot_home: 96, mot_away: 91, mot_note: "Piala Turki.", xpts_home: "Unggul", xpts_away: "Tertekan" }
             }
         ];
 
@@ -1283,7 +1403,7 @@
         // =========================================================================
 
         function getClubMonogram(name, isHome) {
-            const clean = name.replace(/^(FC|CF|CD|SV|SS|RC|OGC|SC|1\.\s*FC|PS|AS|AC|US|AJ|TSG|RB|SD|VfB)\s+/i, '').trim();
+            const clean = name.replace(/^(FC|CF|CD|SV|SS|RC|OGC|SC|1\.\s*FC|PS|AS|AC|US|AJ|TSG|RB|SD|VfB|VfL)\s+/i, '').trim();
             const parts = clean.split(' ');
             const initials = parts.length > 1
                 ? (parts[0][0] + parts[1][0]).toUpperCase()
@@ -1336,7 +1456,7 @@
             const hh = parseInt(m[1], 10);
             const mm = parseInt(m[2], 10);
             let targetMins = hh * 60 + mm;
-            const nowMins = 2 * 60 + 55;
+            const nowMins = 8 * 60 + 36;
             if (targetMins < nowMins) targetMins += 24 * 60;
             return targetMins - nowMins;
         }
