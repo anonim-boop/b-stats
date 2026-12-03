@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS v62.0 VIP TERMINAL - Barca Edition + Calibrated Accurate Slate</title>
+    <title>B.STATS </title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (#2 Custom Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1447,13 +1447,11 @@
             const isHomeFav = item.safe_pick_1.toLowerCase().includes(home.toLowerCase()) || item.over_personal.toLowerCase().includes(home.toLowerCase());
             const isAwayFav = !isHomeFav && (item.safe_pick_1.toLowerCase().includes(away.toLowerCase()) || item.over_personal.toLowerCase().includes(away.toLowerCase()));
 
-            // Proyeksi Serangan Berbahaya & Tembakan (90 menit)
             const homeAtt = Math.min(82, Math.max(36, Math.round(es.homeXG * 24 + xgcA * 9 + (isHomeFav ? 8 : 0))));
             const awayAtt = Math.min(78, Math.max(32, Math.round(es.awayXG * 24 + xgcH * 9 + (isAwayFav ? 8 : 0))));
             const homeShots = Math.max(7, Math.round(es.homeXG * 6.5 + 3));
             const awayShots = Math.max(6, Math.round(es.awayXG * 6.2 + 2));
 
-            // Perkiraan Corner (Total & Per Tim)
             const cornerMatch = item.market_22?.corner || '';
             const lineMatch = cornerMatch.match(/(\d+(?:\.\d+)?)/);
             const baseLine = lineMatch ? parseFloat(lineMatch[1]) : 8.5;
@@ -1463,7 +1461,6 @@
             const awayCorners = Math.max(2.0, +(estCorners - homeCorners).toFixed(1));
             const cornerLinePick = `Over ${baseLine} Corners (Est. ~${estCorners} Sudut)`;
 
-            // Pola Gol Babak 1 (1H) vs Hujan Gol Babak 2 (2H)
             const htZeroPct = item.half_pattern?.htZeroPct ?? 28;
             const secondHalfSurge = item.half_pattern?.secondHalfSurge ?? 72;
             const firstHalfGoalProb = Math.max(45, Math.min(88, 100 - htZeroPct));
@@ -1524,7 +1521,6 @@
                         </span>
                     </div>
 
-                    <!-- 1. PERKIRAAN SERANGAN & TEMBAKAN -->
                     <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
                         <div class="flex items-center justify-between text-[10px] font-mono uppercase text-emerald-400 font-bold">
                             <span><i class="fa-solid fa-fire"></i> Estimasi Serangan Berbahaya (Dangerous Attacks)</span>
@@ -1539,7 +1535,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. PERKIRAAN TENDANGAN SUDUT (CORNERS) -->
                     <div class="bg-slate-900/90 border border-cyan-500/35 rounded-xl p-3 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold"><i class="fa-solid fa-flag"></i> Perkiraan Tendangan Sudut (Corners)</span>
@@ -1561,7 +1556,6 @@
                         </div>
                     </div>
 
-                    <!-- 3. GOL BABAK 1 VS HUJAN GOL BABAK 2 -->
                     <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-[10px] font-mono uppercase text-amber-300 font-bold"><i class="fa-solid fa-clock"></i> Pola Gol Babak 1 vs Babak 2</span>
@@ -1590,6 +1584,59 @@
                 </div>
             `;
             openModal('attackCornerHalfModal');
+        }
+
+        // =========================================================================
+        // ENGINE KHUSUS HT/FT SPLIT: CORNER 1H, GOL/TIDAK 1H, 1H BTTS & SARAN PICK
+        // =========================================================================
+        function getFirstHalfSplitIntel(item) {
+            const ach = getAttackCornerHalfIntel(item);
+            const es = getExactScorePrediction(item);
+            const isBTTSMatch = item.safe_pick_1.includes('BTTS') || item.safe_pick_2.includes('BTTS') || item.over_under_flow.includes('BTTS');
+
+            const firstHalfCornersTotal = +(ach.estCorners * 0.46).toFixed(1);
+            const firstHalfHomeCorners = +(ach.homeCorners * 0.46).toFixed(1);
+            const firstHalfAwayCorners = Math.max(1.0, +(firstHalfCornersTotal - firstHalfHomeCorners).toFixed(1));
+            const firstHalfCornerLine = firstHalfCornersTotal >= 4.4 ? '1H Over 4.0 / 4.5 Corners' : '1H Over 3.5 / 4.0 Corners';
+
+            const has1HGoal = ach.firstHalfGoalProb >= 68;
+            const goal1HVerdict = has1HGoal
+                ? `ADA GOL (1H Over 0.5 Goals — Peluang ~${ach.firstHalfGoalProb}% vs HT 0-0 ${ach.htZeroPct}%)`
+                : `TERUKUR / KETAT (Peluang Gol 1H ~${ach.firstHalfGoalProb}% • HT 0-0 ${ach.htZeroPct}%)`;
+
+            const btts1HPct = isBTTSMatch
+                ? Math.min(58, Math.max(32, Math.round((ach.firstHalfGoalProb * 0.52) + 8)))
+                : Math.min(44, Math.max(18, Math.round(ach.firstHalfGoalProb * 0.36)));
+
+            const btts1HVerdict = btts1HPct >= 42
+                ? `Cukup Terbuka (${btts1HPct}% peluang kedua tim cetak gol di 1H)`
+                : `Rendah–Sedang (${btts1HPct}% peluang 1H BTTS; lebih condong 1 sisi cetak gol atau gol di 2H)`;
+
+            const extraPicks = [];
+            if (has1HGoal) {
+                extraPicks.push(`1H Over 0.5 Goals (~${ach.firstHalfGoalProb}%)`);
+            } else {
+                extraPicks.push(`1H Under 1.5 Goals / Pantau Live Menit 25'-40'`);
+            }
+            extraPicks.push(firstHalfCornerLine);
+            if (btts1HPct >= 42) {
+                extraPicks.push(`1H BTTS Yes (${btts1HPct}%) atau 1H Over 1.0 Goal`);
+            } else {
+                extraPicks.push(`1H BTTS: No (lebih aman ke ${item.market_22.first_half} atau 2H Goal Surge ${ach.secondHalfSurge}%)`);
+            }
+            extraPicks.push(`Skor Proyeksi FT ${es.bestScore} • Utama: ${item.safe_pick_1}`);
+
+            return {
+                firstHalfCornersTotal,
+                firstHalfHomeCorners,
+                firstHalfAwayCorners,
+                firstHalfCornerLine,
+                has1HGoal,
+                goal1HVerdict,
+                btts1HPct,
+                btts1HVerdict,
+                extraPicks
+            };
         }
 
         // =========================================================================
@@ -2680,6 +2727,7 @@
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('tempoSplitSelect').value = item.id;
             const intel = getDeepPreMatchIntel(item);
+            const fh = getFirstHalfSplitIntel(item);
             document.getElementById('tempoSplitContent').innerHTML = `
                 <div class="bg-slate-950 p-4 rounded-xl border border-sky-500/40 space-y-3">
                     <div class="font-bold text-white text-sm border-b border-slate-800 pb-2">${item.match}</div>
@@ -2687,6 +2735,49 @@
                         <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Probabilitas HT 0-0</span><strong class="text-xl text-sky-400 font-mono">${intel.htZeroPct}%</strong></div>
                         <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Lonjakan Gol Babak 2</span><strong class="text-xl text-amber-400 font-mono">${intel.secondHalfSurge}%</strong></div>
                     </div>
+
+                    <div class="bg-slate-900/95 border border-sky-500/35 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono uppercase text-sky-300 font-bold"><i class="fa-solid fa-flag"></i> Prediksi Corner Babak 1 (1H Corners)</span>
+                            <span class="text-xs font-mono font-black text-white">Est. ~${fh.firstHalfCornersTotal} Sudut 1H</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center font-mono">
+                            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">1H Home</span>
+                                <strong class="text-sm text-emerald-300">~${fh.firstHalfHomeCorners}</strong>
+                            </div>
+                            <div class="bg-slate-950 p-2 rounded-lg border border-sky-500/40">
+                                <span class="text-[10px] text-sky-300 block">Line 1H</span>
+                                <strong class="text-[11px] text-white">${fh.firstHalfCornerLine}</strong>
+                            </div>
+                            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">1H Away</span>
+                                <strong class="text-sm text-amber-300">~${fh.firstHalfAwayCorners}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/95 border border-emerald-500/35 rounded-xl p-3 space-y-2">
+                        <span class="text-[10px] font-mono uppercase text-emerald-300 font-bold block"><i class="fa-solid fa-futbol"></i> Prediksi Gol & BTTS Babak 1</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
+                            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">Gol / Tidak di Babak 1:</span>
+                                <strong class="text-xs ${fh.has1HGoal ? 'text-emerald-400' : 'text-amber-300'}">${fh.goal1HVerdict}</strong>
+                            </div>
+                            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">Peluang 1H BTTS (Kedua Tim Gol 1H):</span>
+                                <strong class="text-xs text-cyan-300">${fh.btts1HVerdict}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-950/35 border border-amber-500/40 rounded-xl p-3 space-y-1.5">
+                        <span class="text-[10px] font-mono uppercase text-amber-300 font-bold block"><i class="fa-solid fa-list-check"></i> Saran Pick Tambahan Sesuai Data</span>
+                        <ul class="space-y-1 text-slate-200 list-disc list-inside">
+                            ${fh.extraPicks.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+
                     <div class="bg-sky-950/30 border border-sky-500/40 p-3 rounded-lg text-slate-200">${intel.tempoAdvice}</div>
                 </div>
             `;
@@ -2699,8 +2790,9 @@
             const intel = getDeepPreMatchIntel(item);
             document.getElementById('deadRubberContent').innerHTML = `
                 <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-3">
-                    <div class="flex justify-between items-center border-b border-slate-800 pb-2"><span class="font-bold text-white text-sm">${item.match}</span><span class="text-[11px] font-mono text-amber-300">${intel.urgencyStatus}</span></div>
-                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 text-slate-300">${intel.deadRubberDetail}</div>
+                    <div class="font-bold text-white text-sm border-b border-slate-800 pb-2">${item.match}</div>
+                    <div class="bg-amber-950/40 border border-amber-500/40 p-3 rounded-lg text-amber-200 font-mono font-bold">${intel.urgencyStatus}</div>
+                    <p class="text-slate-300 leading-relaxed">${intel.deadRubberDetail}</p>
                 </div>
             `;
             openModal('deadRubberModal');
@@ -2714,10 +2806,10 @@
                 <div class="bg-slate-950 p-4 rounded-xl border border-emerald-500/40 space-y-3">
                     <div class="font-bold text-white text-sm border-b border-slate-800 pb-2">${item.match}</div>
                     <div class="grid grid-cols-2 gap-2.5 text-center">
-                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Win Rate ${intel.favTeam} Jika 1-0</span><strong class="text-xl text-emerald-400 font-mono">${intel.favFirstGoalWin}%</strong></div>
-                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Comeback Rate ${intel.dogTeam}</span><strong class="text-xl text-rose-400 font-mono">${intel.dogComebackRate}%</strong></div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">${intel.favTeam} Cetak 1st Goal</span><strong class="text-xl text-emerald-400 font-mono">${intel.favFirstGoalWin}%</strong></div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">${intel.dogTeam} Comeback</span><strong class="text-xl text-amber-400 font-mono">${intel.dogComebackRate}%</strong></div>
                     </div>
-                    <div class="bg-emerald-950/30 border border-emerald-500/40 p-3 rounded-lg text-slate-200">${intel.firstGoalAdvice}</div>
+                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 text-slate-300">${intel.firstGoalAdvice}</div>
                 </div>
             `;
             openModal('firstGoalModal');
@@ -2731,10 +2823,10 @@
                 <div class="bg-slate-950 p-4 rounded-xl border border-yellow-500/40 space-y-3">
                     <div class="font-bold text-white text-sm border-b border-slate-800 pb-2">${item.match}</div>
                     <div class="grid grid-cols-2 gap-2.5 text-center">
-                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Konversi Big Chance ${intel.favTeam}</span><strong class="text-xl text-yellow-400 font-mono">${intel.favBigChancePct}%</strong></div>
-                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Konversi Big Chance ${intel.dogTeam}</span><strong class="text-xl text-slate-400 font-mono">${intel.dogBigChancePct}%</strong></div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Konversi ${intel.favTeam}</span><strong class="text-xl text-yellow-400 font-mono">${intel.favBigChancePct}%</strong></div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Konversi ${intel.dogTeam}</span><strong class="text-xl text-slate-300 font-mono">${intel.dogBigChancePct}%</strong></div>
                     </div>
-                    <div class="bg-yellow-950/30 border border-yellow-500/40 p-3 rounded-lg text-slate-200">${intel.bigChanceDetail}</div>
+                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 text-slate-300">${intel.bigChanceDetail}</div>
                 </div>
             `;
             openModal('bigChanceModal');
@@ -2746,125 +2838,121 @@
             const m22 = item.market_22;
             const es = getExactScorePrediction(item);
             document.getElementById('multiMarketContent').innerHTML = `
-                <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/50 space-y-3">
-                    <div class="border-b border-slate-800 pb-2"><div class="text-[11px] text-slate-400 font-mono">${item.category}</div><div class="font-extrabold text-white text-sm mt-0.5">#${item.id} ${item.match}</div></div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        <div class="bg-emerald-950/60 border border-emerald-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-emerald-300 font-bold block">1. AKURAT #1 (${item.safe_prob_1})</span><strong class="text-white text-sm">${item.safe_pick_1}</strong></div>
-                        <div class="bg-cyan-950/60 border border-cyan-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-cyan-300 font-bold block">2. AKURAT #2 (${item.safe_prob_2})</span><strong class="text-white text-sm">${item.safe_pick_2}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-amber-300 block">3. OVER / UNDER FLOW (${item.ou_prob})</span><strong class="text-slate-100">${item.over_under_flow}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-purple-300 block">4. OVER PERSONAL (${item.personal_prob})</span><strong class="text-slate-100">${item.over_personal}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-yellow-300 block">5. EXACT SCORE xG (${es.bestPct})</span><strong class="text-slate-100">Skor ${es.bestScore} (Alt: ${es.altScore1})</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-cyan-300 block">6. CORNER MARKET</span><strong class="text-slate-100">${m22.corner}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-orange-300 block">7. CARDS MARKET</span><strong class="text-slate-100">${m22.cards}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-sky-300 block">8. FIRST HALF (1H)</span><strong class="text-slate-100">${m22.first_half}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-emerald-300 block">9. ASIAN HANDICAP</span><strong class="text-slate-100">${m22.hdp_shield}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-pink-300 block">10. GOAL BRACKET</span><strong class="text-slate-100">${m22.goal_bracket}</strong></div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-2">
+                        <div><div class="text-[10px] font-mono text-slate-400">#${item.id} • ${item.category}</div><div class="font-extrabold text-white text-sm">${item.match}</div></div>
+                        <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono px-2.5 py-1 rounded-lg">${m22.skip_status}</span>
                     </div>
-                    <div class="bg-amber-950/35 border border-amber-500/40 p-3 rounded-lg"><span class="text-[10px] font-mono text-amber-300 font-bold block">11. UNDERRATED EDGE: ${m22.underrated_tag}</span><p class="text-slate-200 mt-0.5">${m22.underrated_note}</p></div>
-                    <div class="bg-slate-900 border border-slate-700 p-3 rounded-lg"><span class="text-[10px] font-mono text-emerald-400 font-bold block">12. VERIFIKASI JALUR TERAKURAT:</span><strong class="text-white text-xs block mt-0.5">${m22.skip_status}</strong></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="bg-emerald-950/50 border border-emerald-500/40 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-emerald-400 block">🥇 REKOMENDASI #1</span><strong class="text-white">${item.safe_pick_1} (${item.safe_prob_1})</strong></div>
+                        <div class="bg-cyan-950/40 border border-cyan-500/40 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-cyan-400 block">🥈 REKOMENDASI #2</span><strong class="text-white">${item.safe_pick_2} (${item.safe_prob_2})</strong></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-amber-400 block">🎯 OVER PERSONAL / SPESIFIK</span><strong class="text-slate-100">${item.over_personal} (${item.personal_prob})</strong></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-lg"><span class="text-[10px] font-mono text-purple-400 block">⚽ ALUR GOL / OVER-UNDER</span><strong class="text-slate-100">${item.over_under_flow} (${item.ou_prob})</strong></div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-cyan-400 font-mono block">CORNERS:</span><strong class="text-slate-200">${m22.corner}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-yellow-400 font-mono block">CARDS:</span><strong class="text-slate-200">${m22.cards}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-sky-400 font-mono block">1ST HALF:</span><strong class="text-slate-200">${m22.first_half}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-emerald-400 font-mono block">ASIAN HDP:</span><strong class="text-slate-200">${m22.hdp_shield}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-orange-400 font-mono block">GOAL BRACKET:</span><strong class="text-slate-200">${m22.goal_bracket}</strong></div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-pink-400 font-mono block">EXACT SCORE:</span><strong class="text-emerald-300">${es.bestScore} (${es.bestPct})</strong></div>
+                    </div>
                 </div>
             `;
             openModal('multiMarketModal');
         }
 
         function openCornerCardBoardModal() {
-            const rows = matchesData.map(m => `
-                <div class="bg-slate-950 border border-slate-800 p-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            document.getElementById('cornerCardBoardContent').innerHTML = matchesData.map(m => `
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div><span class="text-[10px] font-mono text-slate-400">#${m.id} • ${m.category}</span><div class="font-bold text-white">${m.match}</div></div>
-                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
-                        <span class="bg-cyan-950 text-cyan-300 border border-cyan-500/40 px-2 py-1 rounded">🚩 ${m.market_22.corner}</span>
-                        <span class="bg-orange-950 text-orange-300 border border-orange-500/40 px-2 py-1 rounded">🟨 ${m.market_22.cards}</span>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                        <span class="bg-cyan-950 text-cyan-300 border border-cyan-500/40 px-2.5 py-1 rounded-lg">🚩 ${m.market_22.corner}</span>
+                        <span class="bg-yellow-950 text-yellow-300 border border-yellow-500/40 px-2.5 py-1 rounded-lg">🟨 ${m.market_22.cards}</span>
                     </div>
                 </div>
             `).join('');
-            document.getElementById('cornerCardBoardContent').innerHTML = rows;
             openModal('cornerCardBoardModal');
         }
 
         function openSkipGuardBoardModal() {
-            const rows = matchesData.map(m => `
-                <div class="bg-slate-950 border border-slate-800 p-3 rounded-lg space-y-1.5">
-                    <div class="flex justify-between items-center"><span class="font-bold text-white">#${m.id} ${m.match}</span><span class="text-[10px] font-mono text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-500/40">${m.safe_prob_1}</span></div>
-                    <div class="text-xs text-slate-300"><strong class="text-amber-300">Sinyal:</strong> ${m.market_22.skip_status}</div>
+            document.getElementById('skipGuardBoardContent').innerHTML = matchesData.map(m => `
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div><span class="text-[10px] font-mono text-slate-400">#${m.id} • ${m.match}</span><div class="font-bold text-emerald-300 text-xs mt-0.5">${m.market_22.skip_status}</div></div>
+                    <div class="text-[11px] font-mono text-slate-300 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-700">${m.market_22.underrated_tag}</div>
                 </div>
             `).join('');
-            document.getElementById('skipGuardBoardContent').innerHTML = rows;
             openModal('skipGuardBoardModal');
-        }
-
-        function openTierBoardModal() {
-            const topList = [...matchesData].sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1)).slice(0, 10);
-            document.getElementById('tierBoardContent').innerHTML = `<div class="space-y-2">${topList.map((m, idx) => `<div class="bg-slate-950 border border-slate-800 p-3 rounded-lg flex justify-between items-center"><div><strong class="text-white">#${idx + 1} • ${m.match}</strong><div class="text-emerald-400 font-mono text-xs">🥇 ${m.safe_pick_1}</div></div><span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold px-2.5 py-1 rounded">${m.safe_prob_1}</span></div>`).join('')}</div>`;
-            openModal('tierBoardModal');
         }
 
         function openH2HModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('h2hMatchSelect').value = item.id;
-            document.getElementById('h2hModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Akurasi Utama: <strong class="text-emerald-400">${item.safe_pick_1} (${item.safe_prob_1})</strong> • Alternatif: <strong class="text-cyan-300">${item.safe_pick_2} (${item.safe_prob_2})</strong></p></div>`;
+            document.getElementById('h2hModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/30 space-y-2"><div class="font-bold text-cyan-300 text-sm">${item.match}</div><p class="text-slate-300">${item.strategy}</p><div class="text-emerald-400 font-mono text-xs pt-1">Rekomendasi #1: ${item.safe_pick_1} (${item.safe_prob_1})</div></div>`;
             openModal('h2hModal');
         }
         function openPublicTrapModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('publicTrapSelect').value = item.id;
-            document.getElementById('publicTrapContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-rose-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-slate-300">Fokus pada jalur paling akurat: <strong class="text-emerald-400">${item.safe_pick_1}</strong>.</p></div>`;
+            document.getElementById('publicTrapContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-rose-500/30 space-y-2"><div class="font-bold text-rose-300 text-sm">${item.match}</div><div class="bg-rose-950/50 border border-rose-500/40 p-2.5 rounded-lg text-rose-200 font-mono">${item.market_22.skip_status}</div><p class="text-slate-300">${item.market_22.underrated_note}</p></div>`;
             openModal('publicTrapModal');
         }
         function openXGTimelineModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('xgTimelineSelect').value = item.id;
             const es = getExactScorePrediction(item);
-            document.getElementById('xgTimelineContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-teal-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><p class="text-slate-300">Proyeksi xG: <strong class="text-teal-300">${es.homeXG} vs ${es.awayXG}</strong> • Skor Terbaik: <strong class="text-emerald-400">${es.bestScore} (${es.bestPct})</strong></p></div>`;
+            document.getElementById('xgTimelineContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-teal-500/30 space-y-2"><div class="font-bold text-teal-300 text-sm">${item.match}</div><div class="text-xs font-mono text-emerald-300">Proyeksi xG: ${es.homeXG} vs ${es.awayXG} • Skor: ${es.bestScore} (${es.bestPct})</div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`;
             openModal('xgTimelineModal');
         }
         function openCorrelationModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('correlationSelect').value = item.id;
-            document.getElementById('correlationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-purple-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-slate-300">Kombinasi kuat: <strong>${item.safe_pick_1}</strong> dengan alur <strong>${item.over_under_flow}</strong>.</p></div>`;
+            document.getElementById('correlationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-purple-500/30 space-y-2"><div class="font-bold text-purple-300 text-sm">${item.match}</div><div class="bg-purple-950/40 p-2.5 rounded-lg border border-purple-500/30 text-purple-200 font-mono">🥇 ${item.safe_pick_1} + 🥈 ${item.safe_pick_2}</div><p class="text-slate-300">${item.strategy}</p></div>`;
             openModal('correlationModal');
+        }
+        function openTierBoardModal() {
+            const sorted = [...matchesData].sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1));
+            document.getElementById('tierBoardContent').innerHTML = `<div class="font-bold text-amber-300 text-sm mb-2">🏆 Peringkat Akurasi Tertinggi (20 Laga)</div>` + sorted.map((m, i) => `<div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2"><div class="truncate"><span class="font-mono text-amber-400 font-bold mr-1.5">#${i + 1}</span><strong class="text-slate-100">${m.match}</strong><span class="text-emerald-400 font-mono text-[11px] block">→ ${m.safe_pick_1}</span></div><span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold text-xs px-2.5 py-1 rounded-lg shrink-0">${m.safe_prob_1}</span></div>`).join('');
+            openModal('tierBoardModal');
         }
         function openXGCModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('xgcMatchSelect').value = item.id;
-            document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-orange-500/40 space-y-2"><div class="font-bold text-white text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 text-center font-mono"><div class="bg-slate-900 p-2 rounded">Home xGC: <strong class="text-orange-300">${item.pro_data.xgc_home}</strong></div><div class="bg-slate-900 p-2 rounded">Away xGC: <strong class="text-orange-300">${item.pro_data.xgc_away}</strong></div></div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`;
+            document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-orange-500/30 space-y-2"><div class="font-bold text-orange-300 text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 text-center font-mono"><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">xGC Home</span><strong class="text-amber-400 text-sm">${item.pro_data.xgc_home}</strong></div><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">xGC Away</span><strong class="text-orange-400 text-sm">${item.pro_data.xgc_away}</strong></div></div><p class="text-slate-300 pt-1">${item.pro_data.mistakes_note}</p></div>`;
             openModal('xgcModal');
         }
         function openMomentumModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('momentumMatchSelect').value = item.id;
-            document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-lime-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-lime-300 font-bold">${item.pro_data.momentum_alert}</p></div>`;
+            document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-lime-500/30 space-y-2"><div class="font-bold text-lime-300 text-sm">${item.match}</div><div class="bg-lime-950/40 border border-lime-500/30 p-3 rounded-lg text-lime-200 font-bold">${item.pro_data.momentum_alert}</div><p class="text-slate-300">${item.strategy}</p></div>`;
             openModal('momentumModal');
         }
         function openValueOddsModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('valueOddsSelect').value = item.id;
-            document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-fuchsia-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-slate-300">Market Odds: <strong class="text-fuchsia-300">${item.pro_data.market_odds}</strong> | AI Fair Odds: <strong class="text-emerald-400">${item.pro_data.ai_fair_odds}</strong></p></div>`;
+            document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-fuchsia-500/30 space-y-2"><div class="font-bold text-fuchsia-300 text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 text-center font-mono"><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Market Odds</span><strong class="text-slate-200 text-sm">${item.pro_data.market_odds}</strong></div><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">AI Fair Odds</span><strong class="text-emerald-400 text-sm">${item.pro_data.ai_fair_odds}</strong></div></div></div>`;
             openModal('valueOddsModal');
         }
         function openMotivationModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('motivationSelect').value = item.id;
-            document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-pink-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-slate-300">Motivasi Home: <strong class="text-pink-300">${item.pro_data.mot_home}/100</strong> • Away: <strong class="text-pink-300">${item.pro_data.mot_away}/100</strong>. ${item.pro_data.mot_note}</p></div>`;
+            document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-pink-500/30 space-y-2"><div class="font-bold text-pink-300 text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 text-center font-mono"><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Motivasi Home</span><strong class="text-pink-400 text-sm">${item.pro_data.mot_home}/100</strong></div><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Motivasi Away</span><strong class="text-purple-400 text-sm">${item.pro_data.mot_away}/100</strong></div></div><p class="text-slate-300 pt-1">${item.pro_data.mot_note}</p></div>`;
             openModal('motivationModal');
         }
         function openXPTSModal(matchId) {
             const item = matchesData.find(m => m.id === (parseInt(matchId) || 1)) || matchesData[0];
             document.getElementById('xptsSelect').value = item.id;
-            document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-blue-500/40"><div class="font-bold text-white text-sm mb-1">${item.match}</div><p class="text-slate-300">Status Home: <strong class="text-blue-300">${item.pro_data.xpts_home}</strong> • Status Away: <strong class="text-blue-300">${item.pro_data.xpts_away}</strong></p></div>`;
+            document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-blue-500/30 space-y-2"><div class="font-bold text-blue-300 text-sm">${item.match}</div><div class="grid grid-cols-2 gap-2 text-center font-mono"><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Profil Home</span><strong class="text-cyan-300 text-xs">${item.pro_data.xpts_home}</strong></div><div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800"><span class="text-[10px] text-slate-400 block">Profil Away</span><strong class="text-amber-300 text-xs">${item.pro_data.xpts_away}</strong></div></div></div>`;
             openModal('xptsModal');
         }
 
-        // =========================================================================
-        // INITIALIZATION
-        // =========================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            saveWatchlist();
-            renderBankerCarousel();
-            renderMatches('semua', '');
-            populateAllModalSelects();
-            buildExclusiveParlayPackages(false);
-            syncSlipStateUI();
-        });
+        // Initial Boot
+        saveWatchlist();
+        populateAllModalSelects();
+        renderBankerCarousel();
+        renderMatches();
+        buildExclusiveParlayPackages(false);
+        syncSlipStateUI();
     </script>
 </body>
 </html>
