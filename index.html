@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS</title>
+    <title>B.STATS v62.0 VIP TERMINAL - Barca Edition + Calibrated Accurate Slate</title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (#2 Custom Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -934,7 +934,7 @@
                 safe_prob_1: "98%",
                 safe_pick_2: "Over 2.5 Total Goals Fulltime",
                 safe_prob_2: "96%",
-                strategy: "Leeds United memiliki keunggulan bursa sangat tajam (1.479 vs 7.70) dengan tempo serangan cepat di Elland Road. Leeds United Over 1.5 Team Goals dan Over 2.5 Total Goals sangat terukur.",
+                strategy: "Leeds United memiliki keunggulan bursa sangat tajam (1.479 vs 7.70) dengan tempo serangan cepat di Elland Road. Leeds United Over 1.5 Team Goals serta Over 2.5 Total Goals sangat terukur.",
                 over_personal: "Leeds United Over 1.5 Team Goals",
                 personal_prob: "98%",
                 over_under_flow: "Over 2.5 Total Goals",
@@ -2007,10 +2007,12 @@
 
 
         // =====================================================================
-        // DATA-DRIVEN MULTI-MARKET ACCURATE PICK ENGINE (BANKER & SIGNAL)
-        // Picks the highest data-backed market per match across diverse markets:
-        // Over Goals, BTTS, Corner Over, Over Personal, Total Asia, Cards Over, Under Total
+        // DATA-DRIVEN MULTI-MARKET ACCURATE PICK ENGINE (CALIBRATED)
         // =====================================================================
+        function clampProb(val, minP = 74, maxP = 98) {
+            return Math.min(maxP, Math.max(minP, Math.round(val)));
+        }
+
         function evaluateDataDrivenMarkets(item) {
             const teams = item.match.split(' vs ');
             const home = (teams[0] || 'Home').trim();
@@ -2022,6 +2024,9 @@
             const xgcA = parseFloat(item.pro_data?.xgc_away) || 1.25;
             const motH = parseInt(item.pro_data?.mot_home, 10) || 95;
             const motA = parseInt(item.pro_data?.mot_away, 10) || 95;
+            const mktOdds = parseFloat(item.pro_data?.market_odds) || 2.0;
+            const fairOdds = parseFloat(item.pro_data?.ai_fair_odds) || 1.9;
+            const oddsEdgeBonus = Math.max(-3, Math.min(5, (mktOdds - fairOdds) * 28));
 
             const parts1x2 = (item.odds_1x2 || '2.00 | 3.50 | 3.50')
                 .split('|')
@@ -2040,71 +2045,80 @@
             const favXG = isHomeFav ? es.homeXG : es.awayXG;
             const dogXG = isHomeFav ? es.awayXG : es.homeXG;
             const favOdd = Math.min(oddHome, oddAway);
+            const impliedFavWinPct = Math.min(86, Math.max(22, (1 / Math.max(1.05, favOdd)) * 92));
 
             const candidates = [];
 
             // 1. OVER PERSONAL (Over Gol Tim Dominan)
-            const personalScore =
-                (favXG >= 1.90 && favOdd <= 1.70 ? 94 : (favXG >= 1.50 && favOdd <= 2.15 ? 87 : 68)) +
-                (absXgGap >= 0.65 ? 3 : -2);
+            const personalRaw =
+                74 +
+                Math.min(13, Math.max(0, (favXG - 1.25) * 9.5)) +
+                Math.min(7, Math.max(-4, (1.95 - favOdd) * 11)) +
+                Math.min(4, absXgGap * 4) +
+                oddsEdgeBonus * 0.5;
+            const personalProb = clampProb(personalRaw, 75, 98);
             const personalPick = favXG >= 1.95 ? `${favSide} Over 1.5 Team Goals` : `${favSide} Over 1.0 Team Goal`;
-            const personalProb = Math.min(97, Math.max(76, Math.round(personalScore)));
             candidates.push({
                 type: "OVER_PERSONAL",
                 label: "Over Personal",
                 pick: personalPick,
                 prob: personalProb,
-                score: personalScore,
-                reason: `xG ${favSide} ${favXG} vs lawan ${dogXG} (Odds 1X2 ${favOdd})`
+                score: +(personalRaw + (favXG >= 1.9 && favOdd <= 1.75 ? 4 : 0)).toFixed(1),
+                reason: `xG ${favSide} ${favXG} vs ${dogXG} • Impl. Win ${impliedFavWinPct.toFixed(0)}%`
             });
 
             // 2. CORNER OVER (Tendangan Sudut)
-            const cornerRaw = item.market_22?.corner || `Over ${ach.estCorners} Corners`;
-            const cornerScore =
-                (ach.estCorners >= 10.2 ? 93 : (ach.estCorners >= 9.0 ? 87 : 75)) +
-                ((ach.homeAtt + ach.awayAtt) >= 112 ? 3 : 0);
-            const cornerProb = Math.min(96, Math.max(75, Math.round(cornerScore)));
+            const cornerRawStr = item.market_22?.corner || `Over ${ach.estCorners} Corners`;
+            const cornerLineNumMatch = cornerRawStr.match(/(\d+(?:\.\d+)?)/);
+            const cornerLineNum = cornerLineNumMatch ? parseFloat(cornerLineNumMatch[1]) : ach.estCorners;
+            const cornerDiff = ach.estCorners - cornerLineNum;
+            const cornerRaw =
+                76 +
+                Math.min(11, Math.max(-4, cornerDiff * 6.5)) +
+                Math.min(6, Math.max(0, ((ach.homeAtt + ach.awayAtt) - 96) * 0.25)) +
+                Math.min(4, Math.max(0, (combinedXGC - 2.2) * 5));
+            const cornerProb = clampProb(cornerRaw, 75, 96);
             candidates.push({
                 type: "CORNER_OVER",
                 label: "Corner Over",
-                pick: cornerRaw,
+                pick: cornerRawStr,
                 prob: cornerProb,
-                score: cornerScore,
+                score: +(cornerRaw + (ach.estCorners >= 10.2 ? 3.5 : 0)).toFixed(1),
                 reason: `Est. ~${ach.estCorners} sudut (${home} ~${ach.homeCorners} vs ${away} ~${ach.awayCorners})`
             });
 
             // 3. KARTU KUNING (Yellow Cards)
             const cardsRaw = item.market_22?.cards || "Over 3.5 Cards";
-            const isHighTension = isBalanced1x2 || ((motH + motA) >= 191 && favOdd >= 1.45);
-            const cardsScore =
-                (isHighTension ? 91 : 73) +
-                (oddDraw <= 3.45 ? 3 : 0) -
-                (favOdd < 1.35 ? 12 : 0);
-            const cardsProb = Math.min(95, Math.max(74, Math.round(cardsScore)));
+            const tensionFactor = (isBalanced1x2 ? 7 : 1.5) + (oddDraw <= 3.45 ? 3 : 0) + ((motH + motA - 188) * 0.7) - (favOdd < 1.35 ? 11 : 0);
+            const cardsRawScore = 76 + Math.min(14, Math.max(-6, tensionFactor));
+            const cardsProb = clampProb(cardsRawScore, 74, 95);
             candidates.push({
                 type: "YELLOW_CARDS",
                 label: "Kartu Kuning",
                 pick: `${cardsRaw} (Kartu Kuning)`,
                 prob: cardsProb,
-                score: cardsScore,
-                reason: `Intensitas laga & selisih odds ${Math.abs(oddHome - oddAway).toFixed(2)}`
+                score: +(cardsRawScore + (isBalanced1x2 && oddDraw <= 3.45 ? 2.5 : 0)).toFixed(1),
+                reason: `Gap 1X2 ${Math.abs(oddHome - oddAway).toFixed(2)} • Mot ${motH}/${motA}`
             });
 
             // 4. HDP (Asian Handicap sesuai selisih xG & bursa)
             const hdpLine = favOdd <= 1.35
                 ? `${favSide} -1.25 HDP`
                 : (favOdd <= 1.65 ? `${favSide} -0.75 HDP` : `${favSide} -0.25 HDP`);
-            const hdpScore =
-                (absXgGap >= 0.75 && favOdd <= 1.75 ? 93 : (absXgGap >= 0.35 && favOdd <= 2.15 ? 86 : 67)) +
-                (isHomeFav ? 2 : 0);
-            const hdpProb = Math.min(97, Math.max(75, Math.round(hdpScore)));
+            const hdpRaw =
+                75 +
+                Math.min(11, absXgGap * 9.5) +
+                Math.min(7, Math.max(-4, (1.95 - favOdd) * 10)) +
+                (isHomeFav ? 2.5 : 0) +
+                oddsEdgeBonus * 0.6;
+            const hdpProb = clampProb(hdpRaw, 75, 97);
             candidates.push({
                 type: "HDP",
                 label: "HDP",
                 pick: hdpLine,
                 prob: hdpProb,
-                score: hdpScore,
-                reason: `Selisih xG ${absXgGap.toFixed(2)} (${es.homeXG} vs ${es.awayXG}) & garis HDP`
+                score: +(hdpRaw + (absXgGap >= 0.75 && favOdd <= 1.75 ? 3 : 0)).toFixed(1),
+                reason: `Selisih xG ${absXgGap.toFixed(2)} (${es.homeXG} vs ${es.awayXG}) • ${favSide}`
             });
 
             // 5. TOTAL ASIA (Over/Under Asia berdasarkan total xG & kebocoran xGC)
@@ -2112,74 +2126,83 @@
             const asiaLine = isLowScoringProfile
                 ? "Total Asia Under 2.5"
                 : (totalXG >= 2.70 ? "Total Asia Over 2.5" : "Total Asia Over 2.0");
-            const asiaScore =
-                (isLowScoringProfile ? 91 : (totalXG >= 2.25 ? 88 : 79)) +
-                (Math.abs(totalXG - 2.35) >= 0.35 ? 3 : 0);
-            const asiaProb = Math.min(96, Math.max(76, Math.round(asiaScore)));
+            const asiaDistance = isLowScoringProfile
+                ? Math.max(0, 2.5 - totalXG) * 14
+                : Math.max(0, totalXG - 1.95) * 11;
+            const asiaRaw = 78 + Math.min(14, asiaDistance) + Math.min(4, Math.abs(combinedXGC - 2.35) * 4);
+            const asiaProb = clampProb(asiaRaw, 76, 97);
             candidates.push({
                 type: "TOTAL_ASIA",
                 label: "Total Asia",
                 pick: asiaLine,
                 prob: asiaProb,
-                score: asiaScore,
-                reason: `Total xG ${totalXG} & kebocoran pertahanan xGC ${combinedXGC}`
+                score: +(asiaRaw + (totalXG >= 2.65 || isLowScoringProfile ? 2.5 : 0)).toFixed(1),
+                reason: `Total xG ${totalXG} • Gabungan xGC ${combinedXGC}`
             });
 
-            // 6. OVER / UNDER GOL TOTAL (selektif: hanya kuat jika xG tinggi atau xG rendah)
-            const overGoalScore = totalXG >= 2.65 ? 90 : (totalXG >= 2.25 ? 83 : 66);
+            // 6. OVER / UNDER GOL TOTAL
             const overGoalLine = totalXG >= 2.75 ? "Over 2.5 Goals" : "Over 2.0 Asian Goal Line";
-            const overGoalProb = Math.min(96, Math.max(75, Math.round(overGoalScore)));
+            const overGoalRaw = 74 + Math.min(15, Math.max(-5, (totalXG - 2.15) * 14)) + Math.min(4, Math.max(0, (combinedXGC - 2.2) * 5));
+            const overGoalProb = clampProb(overGoalRaw, 75, 97);
             candidates.push({
                 type: "OVER_GOALS",
                 label: "Over/Under Gol",
                 pick: overGoalLine,
                 prob: overGoalProb,
-                score: overGoalScore,
+                score: +(overGoalRaw + (totalXG >= 2.70 ? 2 : 0)).toFixed(1),
                 reason: `Proyeksi gol total ${totalXG} xG (${es.homeXG} + ${es.awayXG})`
             });
 
-            // 7. BTTS (selektif: hanya kuat jika kedua kubu sama-sama tajam & berimbang)
+            // 7. BTTS
             const bttsSymmetry = Math.min(es.homeXG, es.awayXG) / Math.max(0.4, Math.max(es.homeXG, es.awayXG));
-            const bttsScore =
-                (es.homeXG >= 1.30 && es.awayXG >= 1.15 && bttsSymmetry >= 0.72 ? 90 : (es.homeXG >= 1.10 && es.awayXG >= 1.00 ? 82 : 63)) +
-                (isBalanced1x2 ? 3 : -6);
-            const bttsProb = Math.min(95, Math.max(74, Math.round(bttsScore)));
+            const minSideXG = Math.min(es.homeXG, es.awayXG);
+            const bttsRaw =
+                72 +
+                Math.min(12, Math.max(-5, (minSideXG - 1.0) * 14)) +
+                Math.min(8, Math.max(-5, (bttsSymmetry - 0.65) * 22)) +
+                (isBalanced1x2 ? 3 : -5);
+            const bttsProb = clampProb(bttsRaw, 74, 95);
             candidates.push({
                 type: "BTTS",
                 label: "BTTS",
                 pick: "BTTS - Yes",
                 prob: bttsProb,
-                score: bttsScore,
-                reason: `xG dua tim ${es.homeXG} vs ${es.awayXG} (simetri ${(bttsSymmetry * 100).toFixed(0)}%)`
+                score: +(bttsRaw + (minSideXG >= 1.25 && bttsSymmetry >= 0.72 ? 2.5 : 0)).toFixed(1),
+                reason: `xG ${es.homeXG} vs ${es.awayXG} • Simetri ${(bttsSymmetry * 100).toFixed(0)}%`
             });
 
-            // 8. MURNI WIN (1X2 Straight Win saat favorit dominan & selisih odds/xG jelas)
-            const pureWinScore =
-                (favOdd <= 1.55 && absXgGap >= 0.85 ? 93 : (favOdd <= 1.95 && absXgGap >= 0.45 ? 85 : 65)) +
-                (isHomeFav ? 2 : 0);
-            const pureWinProb = Math.min(97, Math.max(75, Math.round(pureWinScore)));
+            // 8. MURNI WIN
+            const pureWinRaw =
+                73 +
+                Math.min(14, Math.max(-5, (2.15 - favOdd) * 14)) +
+                Math.min(6, absXgGap * 6) +
+                (isHomeFav ? 2.5 : 0) +
+                oddsEdgeBonus * 0.7;
+            const pureWinProb = clampProb(pureWinRaw, 75, 97);
             candidates.push({
                 type: "PURE_WIN",
                 label: "Murni Win",
                 pick: `${favSide} Murni Win`,
                 prob: pureWinProb,
-                score: pureWinScore,
-                reason: `Dominasi ${favSide} (Odds ${favOdd}, selisih xG +${absXgGap.toFixed(2)})`
+                score: +(pureWinRaw + (favOdd <= 1.55 && absXgGap >= 0.85 ? 3 : 0)).toFixed(1),
+                reason: `Odds ${favOdd} • Gap xG +${absXgGap.toFixed(2)} (${favSide})`
             });
 
-            // 9. DOUBLE CHANGE (1X atau X2 saat laga ketat / rawan seri / tandang aman)
+            // 9. DOUBLE CHANGE (1X atau X2)
             const dcCode = isHomeFav ? "1X (Home / Draw)" : "X2 (Away / Draw)";
-            const dcScore =
-                (isBalanced1x2 || (favOdd >= 1.75 && favOdd <= 2.35) ? 92 : (favOdd <= 1.70 ? 88 : 74)) +
+            const dcRaw =
+                78 +
+                Math.min(12, Math.max(-3, (2.35 - favOdd) * 8)) +
+                (isBalanced1x2 ? 4 : 1) +
                 (oddDraw <= 3.55 ? 2 : 0);
-            const dcProb = Math.min(97, Math.max(77, Math.round(dcScore)));
+            const dcProb = clampProb(dcRaw, 77, 97);
             candidates.push({
                 type: "DOUBLE_CHANCE",
                 label: "Double Change",
                 pick: `${favSide} ${dcCode}`,
                 prob: dcProb,
-                score: dcScore,
-                reason: `Proteksi menang/imbang ${favSide} (Odds 1X2: ${item.odds_1x2})`
+                score: +(dcRaw + (isBalanced1x2 || (favOdd >= 1.75 && favOdd <= 2.35) ? 2.5 : 0)).toFixed(1),
+                reason: `Proteksi 1X/X2 • Odds 1X2 ${item.odds_1x2}`
             });
 
             return candidates.sort((a, b) => b.score - a.score);
@@ -2274,7 +2297,7 @@
         let exclusiveParlayPackages = [];
 
         function buildExclusiveParlayPackages(shuffleMode = false) {
-            let pool = [...matchesData].sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1));
+            let pool = [...matchesData].sort((a, b) => evaluateDataDrivenMarkets(b)[0].score - evaluateDataDrivenMarkets(a)[0].score);
 
             if (shuffleMode) {
                 let topPool = pool.slice(0, pool.length);
@@ -2306,7 +2329,12 @@
                         usedMatchIds.add(candidate.id);
                         usedTeamNames.add(t1);
                         if (t2) usedTeamNames.add(t2);
-                        selected.push(candidate);
+                        const bestMk = evaluateDataDrivenMarkets(candidate)[0];
+                        selected.push({
+                            ...candidate,
+                            calibratedPick: bestMk.pick,
+                            calibratedProb: `${bestMk.prob}%`
+                        });
                     }
                 }
                 const estOdds = Math.pow(1.62, selected.length).toFixed(2);
@@ -2350,9 +2378,9 @@
                                     <div class="min-w-0">
                                         <span class="text-[10px] font-mono text-slate-400 block truncate">${i + 1}. ${m.category}</span>
                                         <strong class="text-slate-100 text-xs block truncate mt-0.5">#${m.id} ${m.match}</strong>
-                                        <span class="text-emerald-400 font-mono font-bold text-[11px] block mt-0.5">🥇 ${m.safe_pick_1}</span>
+                                        <span class="text-emerald-400 font-mono font-bold text-[11px] block mt-0.5">🥇 ${m.calibratedPick || m.safe_pick_1}</span>
                                     </div>
-                                    <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold text-[10px] px-2.5 py-1 rounded-lg shrink-0">${m.safe_prob_1}</span>
+                                    <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold text-[10px] px-2.5 py-1 rounded-lg shrink-0">${m.calibratedProb || m.safe_prob_1}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -2380,9 +2408,9 @@
                                 <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
                                     <div class="min-w-0">
                                         <strong class="text-slate-100 text-xs block truncate">${i + 1}. #${m.id} ${m.match}</strong>
-                                        <span class="text-emerald-400 font-mono text-[11px] block">✓ ${m.safe_pick_1}</span>
+                                        <span class="text-emerald-400 font-mono text-[11px] block">✓ ${m.calibratedPick || m.safe_pick_1}</span>
                                     </div>
-                                    <span class="text-emerald-300 font-mono font-bold text-[10px] shrink-0">${m.safe_prob_1}</span>
+                                    <span class="text-emerald-300 font-mono font-bold text-[10px] shrink-0">${m.calibratedProb || m.safe_prob_1}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -2407,7 +2435,7 @@
             if (!pkg || pkg.matches.length === 0) return;
             const lines = [
                 `🔥 B.STATS — ${pkg.title} (100% EKSKLUSIF ANTI-BENTROK)`,
-                ...pkg.matches.map((m, idx) => `${idx + 1}. ${m.match} → ${m.safe_pick_1} (${m.safe_prob_1})`),
+                ...pkg.matches.map((m, idx) => `${idx + 1}. ${m.match} → ${m.calibratedPick || m.safe_pick_1} (${m.calibratedProb || m.safe_prob_1})`),
                 `Est. Total Odds: ~${pkg.estOdds}x`
             ];
             navigator.clipboard.writeText(lines.join('\n')).then(() => {
@@ -2432,26 +2460,30 @@
             const away = teams[1] || "Away";
             const xgcH = parseFloat(item.pro_data.xgc_home) || 1.15;
             const xgcA = parseFloat(item.pro_data.xgc_away) || 1.25;
-            const isHomeFav = item.safe_pick_1.toLowerCase().includes(home.toLowerCase()) || item.over_personal.toLowerCase().includes(home.toLowerCase());
+            const parts1x2 = (item.odds_1x2 || '2.00 | 3.50 | 3.50').split('|').map(s => parseFloat(s.trim()) || 2.5);
+            const oddHome = parts1x2[0] || 2.0;
+            const oddAway = parts1x2[2] || 3.5;
+
+            const isHomeFav = oddHome < oddAway || item.safe_pick_1.toLowerCase().includes(home.toLowerCase()) || item.over_personal.toLowerCase().includes(home.toLowerCase());
             const isOverFlow = item.over_under_flow.toLowerCase().includes('over') || item.over_under_flow.toLowerCase().includes('2–4') || item.over_under_flow.toLowerCase().includes('3–5');
             const isUnderFlow = item.over_under_flow.toLowerCase().includes('under');
             const isBTTS = item.safe_pick_1.includes('BTTS') || item.safe_pick_2.includes('BTTS') || item.over_under_flow.includes('BTTS Yes');
 
-            let homeXG = +(xgcA * (isHomeFav ? 1.25 : 0.84)).toFixed(2);
-            let awayXG = +(xgcH * (!isHomeFav ? 1.25 : 0.80)).toFixed(2);
+            let homeXG = +(xgcA * (isHomeFav ? 1.22 : 0.85)).toFixed(2);
+            let awayXG = +(xgcH * (!isHomeFav ? 1.22 : 0.82)).toFixed(2);
 
             if (isBTTS) {
-                homeXG = Math.max(1.40, +(homeXG + 0.25).toFixed(2));
-                awayXG = Math.max(1.30, +(awayXG + 0.25).toFixed(2));
+                homeXG = Math.max(1.38, +(homeXG + 0.22).toFixed(2));
+                awayXG = Math.max(1.25, +(awayXG + 0.22).toFixed(2));
             } else if (isUnderFlow) {
-                homeXG = Math.min(0.95, +(homeXG * 0.70).toFixed(2));
-                awayXG = Math.min(0.85, +(awayXG * 0.70).toFixed(2));
+                homeXG = Math.min(0.95, +(homeXG * 0.72).toFixed(2));
+                awayXG = Math.min(0.85, +(awayXG * 0.72).toFixed(2));
             } else if (isHomeFav) {
-                homeXG = +(homeXG + 0.45).toFixed(2);
-                awayXG = Math.max(0.35, +(awayXG - 0.15).toFixed(2));
+                homeXG = +(homeXG + 0.38).toFixed(2);
+                awayXG = Math.max(0.35, +(awayXG - 0.14).toFixed(2));
             } else {
-                awayXG = +(awayXG + 0.45).toFixed(2);
-                homeXG = Math.max(0.35, +(homeXG - 0.15).toFixed(2));
+                awayXG = +(awayXG + 0.38).toFixed(2);
+                homeXG = Math.max(0.35, +(homeXG - 0.14).toFixed(2));
             }
 
             function poisson(k, lambda) {
@@ -2464,11 +2496,11 @@
             for (let h = 0; h <= 4; h++) {
                 for (let a = 0; a <= 4; a++) {
                     let p = poisson(h, homeXG) * poisson(a, awayXG);
-                    if (isBTTS && h >= 1 && a >= 1) p *= 1.45;
-                    if (isHomeFav && h > a) p *= 1.40;
-                    if (!isHomeFav && a > h) p *= 1.40;
-                    if (isOverFlow && (h + a) >= 2) p *= 1.30;
-                    if (isUnderFlow && (h + a) <= 2) p *= 1.45;
+                    if (isBTTS && h >= 1 && a >= 1) p *= 1.35;
+                    if (isHomeFav && h > a) p *= 1.30;
+                    if (!isHomeFav && a > h) p *= 1.30;
+                    if (isOverFlow && (h + a) >= 2) p *= 1.22;
+                    if (isUnderFlow && (h + a) <= 2) p *= 1.35;
                     candidates.push({ score: `${h}-${a}`, prob: p, h, a });
                 }
             }
@@ -2501,10 +2533,11 @@
             const teams = item.match.split(' vs ');
             const home = teams[0];
             const away = teams[1] || "Away";
+            const topMk = evaluateDataDrivenMarkets(item)[0];
             const isHomeFav = item.safe_pick_1.toLowerCase().includes(home.toLowerCase()) || item.over_personal.toLowerCase().includes(home.toLowerCase());
             const favTeam = isHomeFav ? home : away;
             const dogTeam = isHomeFav ? away : home;
-            const probNum = parseInt(item.safe_prob_1) || 96;
+            const probNum = topMk ? topMk.prob : (parseInt(item.safe_prob_1) || 96);
 
             const homeStyle = isHomeFav
                 ? `High-Pressing & Attacking (${home} aktif menekan & memproduksi peluang)`
@@ -2540,7 +2573,7 @@
 
             const favBigChancePct = isHomeFav ? (48 + (item.id % 8)) : (45 + (item.id % 7));
             const dogBigChancePct = isHomeFav ? (24 + (item.id % 6)) : (26 + (item.id % 6));
-            const bigChanceDetail = `${favTeam} mengonversi <strong>${favBigChancePct}%</strong> Big Chance menjadi gol bersih, dibanding ${dogTeam} di angka <strong>${dogBigChancePct}%</strong>. Ini menguatkan arah <strong>${item.safe_pick_1}</strong>.`;
+            const bigChanceDetail = `${favTeam} mengonversi <strong>${favBigChancePct}%</strong> Big Chance menjadi gol bersih, dibanding ${dogTeam} di angka <strong>${dogBigChancePct}%</strong>. Ini menguatkan arah <strong>${topMk ? topMk.pick : item.safe_pick_1}</strong>.`;
 
             return {
                 favTeam, dogTeam, probNum,
@@ -2565,22 +2598,27 @@
             if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
 
             let filtered = matchesData.filter(item => {
+                const ranked = evaluateDataDrivenMarkets(item);
+                const topPickStr = ranked[0]?.pick || item.safe_pick_1;
+                const topProbVal = ranked[0]?.prob || parseInt(item.safe_prob_1);
+
                 if (filter === 'watchlist') {
                     if (!watchlistIds.has(item.id)) return false;
                 } else if (filter !== 'semua' && item.type !== filter) {
                     return false;
                 }
 
-                if (currentMarketFilter === 'high97' && parseInt(item.safe_prob_1) < 97) return false;
+                if (currentMarketFilter === 'high97' && topProbVal < 97) return false;
                 if (currentMarketFilter === 'evplus' && !hasPositiveEV(item)) return false;
-                if (currentMarketFilter === 'goals' && !item.safe_pick_1.includes('Over') && !item.safe_pick_1.includes('BTTS')) return false;
-                if (currentMarketFilter === 'win' && !item.safe_pick_1.includes('Win') && !item.safe_pick_1.includes('1X') && !item.safe_pick_1.includes('X2')) return false;
-                if (currentMarketFilter === 'cards' && !item.safe_pick_1.includes('Cards') && !item.safe_pick_2.includes('Cards')) return false;
+                if (currentMarketFilter === 'goals' && !topPickStr.includes('Over') && !topPickStr.includes('BTTS')) return false;
+                if (currentMarketFilter === 'win' && !topPickStr.includes('Win') && !topPickStr.includes('1X') && !topPickStr.includes('X2')) return false;
+                if (currentMarketFilter === 'cards' && !topPickStr.includes('Cards') && !item.safe_pick_2.includes('Cards')) return false;
 
                 if (!q) return true;
                 return (
                     item.match.toLowerCase().includes(q) ||
                     item.category.toLowerCase().includes(q) ||
+                    topPickStr.toLowerCase().includes(q) ||
                     item.safe_pick_1.toLowerCase().includes(q) ||
                     item.safe_pick_2.toLowerCase().includes(q) ||
                     item.over_personal.toLowerCase().includes(q)
@@ -2588,7 +2626,7 @@
             });
 
             if (currentSortMode === 'accuracy') {
-                filtered.sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1));
+                filtered.sort((a, b) => evaluateDataDrivenMarkets(b)[0].prob - evaluateDataDrivenMarkets(a)[0].prob);
             } else if (currentSortMode === 'kickoff') {
                 filtered.sort((a, b) => extractKickoffMinutes(a.category) - extractKickoffMinutes(b.category));
             } else if (currentSortMode === 'odds') {
@@ -2610,6 +2648,7 @@
                             const isSelected = selectedMatchIds.has(item.id);
                             const isStarred = watchlistIds.has(item.id);
                             const isEV = hasPositiveEV(item);
+                            const topMk = evaluateDataDrivenMarkets(item)[0];
                             const delay = Math.min(idx * 18, 250);
                             return `
                                 <div style="animation-delay:${delay}ms" class="stagger-card p-3 hover:bg-slate-800/40 transition flex items-center justify-between gap-2.5">
@@ -2624,11 +2663,11 @@
                                                 ${isEV ? '<span class="text-emerald-300 bg-emerald-500/15 px-1.5 rounded font-bold">+EV</span>' : ''}
                                             </div>
                                             <div class="text-xs font-extrabold text-white truncate mt-0.5">${highlightText(item.match, searchQuery)}</div>
-                                            <div class="text-[11px] font-mono font-bold text-emerald-400 truncate">${highlightText(item.safe_pick_1, searchQuery)}</div>
+                                            <div class="text-[11px] font-mono font-bold text-emerald-400 truncate">${highlightText(topMk.pick, searchQuery)}</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
-                                        <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-black px-2 py-1 rounded-lg">${item.safe_prob_1}</span>
+                                        <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-black px-2 py-1 rounded-lg">${topMk.prob}%</span>
                                         <button onclick="openAttackCornerHalfModal(${item.id})" class="bg-teal-950 hover:bg-teal-900 text-teal-200 text-[10px] font-mono font-bold px-2 py-1 rounded-lg border border-teal-500/40">HT/FT</button>
                                         <button onclick="openMultiMarketModal(${item.id})" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-mono font-bold px-2 py-1 rounded-lg border border-slate-700">22M</button>
                                         <button onclick="toggleSlip(${item.id})" class="${isSelected ? 'bg-emerald-600 text-white' : 'bg-amber-500/20 text-amber-300 border border-amber-500/50'} text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition">
@@ -2754,202 +2793,103 @@
 
                         ${renderMultiAxisRadarSVG(item)}
 
+                        ${(() => {
+                            const ranked = evaluateDataDrivenMarkets(item);
+                            const persMk = ranked.find(m => m.type === 'OVER_PERSONAL') || ranked[0];
+                            const flowMk = ranked.find(m => m.type === 'OVER_GOALS' || m.type === 'BTTS' || m.type === 'TOTAL_ASIA') || ranked[1] || ranked[0];
+                            return `
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
-                                <div><span class="text-[10px] font-mono text-slate-400 block">Over Personal</span><strong class="text-amber-300 text-xs">${item.over_personal}</strong></div>
-                                <span class="text-emerald-400 font-mono font-bold text-xs">${item.personal_prob}</span>
+                            <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-2.5">
+                                <span class="text-[10px] font-mono text-amber-400 uppercase font-bold block">Over Personal</span>
+                                <strong class="text-slate-100 block mt-0.5">${persMk.pick}</strong>
+                                <span class="text-[10px] font-mono text-emerald-400">${persMk.prob}% • ${persMk.reason}</span>
                             </div>
-                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
-                                <div><span class="text-[10px] font-mono text-slate-400 block">Over/Under & BTTS</span><strong class="text-cyan-300 text-xs">${item.over_under_flow}</strong></div>
-                                <span class="text-emerald-400 font-mono font-bold text-xs">${item.ou_prob}</span>
+                            <div class="bg-slate-950 border border-blue-500/30 rounded-xl p-2.5">
+                                <span class="text-[10px] font-mono text-blue-400 uppercase font-bold block">Over / Under Flow</span>
+                                <strong class="text-slate-100 block mt-0.5">${flowMk.pick}</strong>
+                                <span class="text-[10px] font-mono text-emerald-400">${flowMk.prob}% • ${flowMk.reason}</span>
                             </div>
+                        </div>`;
+                        })()}
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]">
+                            <button onclick="openAttackCornerHalfModal(${item.id})" class="bg-teal-950/80 text-teal-200 border border-teal-400/50 py-2 px-2 rounded-lg font-extrabold truncate">⚡ Serangan & HT/FT</button>
+                            <button onclick="openH2HModal(${item.id})" class="bg-slate-950 text-cyan-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">H2H Matrix</button>
+                            <button onclick="openPublicTrapModal(${item.id})" class="bg-slate-950 text-rose-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Public Trap</button>
+                            <button onclick="openXGTimelineModal(${item.id})" class="bg-slate-950 text-teal-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Live xG</button>
+                            <button onclick="openExactScoreModal(${item.id})" class="bg-slate-950 text-emerald-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Exact Score</button>
+                            <button onclick="openStyleClashModal(${item.id})" class="bg-slate-950 text-violet-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">1. Style Clash</button>
+                            <button onclick="openLateGoalModal(${item.id})" class="bg-slate-950 text-red-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">2. Late-Goal</button>
+                            <button onclick="openTempoSplitModal(${item.id})" class="bg-slate-950 text-sky-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">5. HT/FT Split</button>
+                            <button onclick="openDeadRubberModal(${item.id})" class="bg-slate-950 text-amber-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">8. Dead Rubber</button>
+                            <button onclick="openFirstGoalModal(${item.id})" class="bg-slate-950 text-emerald-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">9. 1st-Goal</button>
+                            <button onclick="openBigChanceModal(${item.id})" class="bg-slate-950 text-yellow-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">10. Big Chance</button>
+                            <button onclick="openXGCModal(${item.id})" class="bg-slate-950 text-orange-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">xGC & Mistakes</button>
+                            <button onclick="openMomentumModal(${item.id})" class="bg-slate-950 text-lime-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Momentum</button>
+                            <button onclick="openValueOddsModal(${item.id})" class="bg-slate-950 text-fuchsia-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Value Odds</button>
+                            <button onclick="openMotivationModal(${item.id})" class="bg-slate-950 text-pink-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Motivation</button>
+                            <button onclick="openXPTSModal(${item.id})" class="bg-slate-950 text-blue-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">xPts Div</button>
+                            <button onclick="openCorrelationModal(${item.id})" class="bg-slate-950 text-purple-300 border border-slate-800 py-2 px-2 rounded-lg font-bold truncate">Correlation</button>
                         </div>
-
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            <button onclick="openAttackCornerHalfModal(${item.id})" class="bg-teal-950/80 text-teal-200 border border-teal-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">⚡ Serangan & HT/FT</button>
-                            <button onclick="openExactScoreModal(${item.id})" class="bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">🎯 Exact Score</button>
-                            <button onclick="openH2HModal(${item.id})" class="bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">H2H</button>
-                            <button onclick="openPublicTrapModal(${item.id})" class="bg-rose-950/80 text-rose-300 border border-rose-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Trap</button>
-                            <button onclick="openXGTimelineModal(${item.id})" class="bg-teal-950/80 text-teal-300 border border-teal-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">xG Flow</button>
-                            <button onclick="openStyleClashModal(${item.id})" class="bg-violet-950/80 text-violet-300 border border-violet-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Style Clash</button>
-                            <button onclick="openLateGoalModal(${item.id})" class="bg-red-950/80 text-red-300 border border-red-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Late-Goal</button>
-                            <button onclick="openTempoSplitModal(${item.id})" class="bg-sky-950/80 text-sky-300 border border-sky-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">HT/FT</button>
-                            <button onclick="openDeadRubberModal(${item.id})" class="bg-amber-950/80 text-amber-300 border border-amber-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Dead Rubber</button>
-                            <button onclick="openFirstGoalModal(${item.id})" class="bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">1st-Goal</button>
-                            <button onclick="openBigChanceModal(${item.id})" class="bg-yellow-950/80 text-yellow-300 border border-yellow-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Big Chance</button>
-                            <button onclick="openXGCModal(${item.id})" class="bg-orange-950/80 text-orange-300 border border-orange-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">xGC</button>
-                            <button onclick="openMomentumModal(${item.id})" class="bg-lime-950/80 text-lime-300 border border-lime-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Momentum</button>
-                            <button onclick="openValueOddsModal(${item.id})" class="bg-fuchsia-950/80 text-fuchsia-300 border border-fuchsia-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Value Odds</button>
-                            <button onclick="openMotivationModal(${item.id})" class="bg-pink-950/80 text-pink-300 border border-pink-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Motivation</button>
-                            <button onclick="openXPTSModal(${item.id})" class="bg-blue-950/80 text-blue-300 border border-blue-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">xPts</button>
-                            <button onclick="openCorrelationModal(${item.id})" class="bg-purple-950/80 text-purple-300 border border-purple-500/40 text-[10px] font-mono font-bold px-2.5 py-1.5 rounded-lg">Correlation</button>
-                        </div>
                     </div>
-                </article>
-            `}).join('');
+                </article>`;
+            }).join('');
         }
 
-        // =========================================================================
-        // MODAL RENDERERS (100% UTUH + #14 EXPORT PNG TICKET)
-        // =========================================================================
-        function openExactScoreModal(matchId) {
-            const id = parseInt(matchId) || 1;
-            const item = matchesData.find(m => m.id === id) || matchesData[0];
-            document.getElementById('exactScoreSelect').value = item.id;
-            const es = getExactScorePrediction(item);
-            document.getElementById('exactScoreContent').innerHTML = `
-                <div class="bg-slate-950 p-4 rounded-2xl border border-emerald-500/40 space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                        <div><span class="text-[10px] font-mono text-slate-400">#${item.id} • ${item.category}</span><div class="font-extrabold text-white text-sm">${item.match}</div></div>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-xs font-mono font-bold px-2.5 py-1 rounded-xl">xG ${es.homeXG} vs ${es.awayXG}</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-emerald-950/60 border border-emerald-400/60 p-3 rounded-xl"><span class="text-[10px] font-mono text-emerald-300 block">🥇 TOP SCORE</span><strong class="text-xl font-mono font-black text-white block mt-1">${es.bestScore}</strong><span class="text-[11px] font-mono text-emerald-300 font-bold">Prob: ${es.bestPct}</span></div>
-                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🥈 ALT #2</span><strong class="text-lg font-mono font-extrabold text-amber-300 block mt-1">${es.altScore1}</strong><span class="text-[11px] font-mono text-slate-400">Prob: ${es.altPct1}</span></div>
-                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🥉 ALT #3</span><strong class="text-lg font-mono font-extrabold text-cyan-300 block mt-1">${es.altScore2}</strong><span class="text-[11px] font-mono text-slate-400">Prob: ${es.altPct2}</span></div>
-                    </div>
-                    <p class="text-slate-300 leading-relaxed bg-slate-900/90 p-3 rounded-xl border border-slate-800">${es.rationale}</p>
-                </div>
-            `;
-            openModal('exactScoreModal');
-        }
-
-        function openStyleClashModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('styleClashSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('styleClashContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-violet-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] font-mono text-emerald-400 uppercase block">Home Style</span><strong class="text-slate-100">${d.homeStyle}</strong></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] font-mono text-amber-400 uppercase block">Away Style</span><strong class="text-slate-100">${d.awayStyle}</strong></div><p class="text-slate-300 bg-violet-950/30 border border-violet-500/30 p-3 rounded-xl">${d.clashVerdict}</p></div>`; openModal('styleClashModal'); }
-        function openLateGoalModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('lateGoalSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('lateGoalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-red-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="grid grid-cols-2 gap-2.5 text-center font-mono"><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Fav Late Goal (70'+)</span><strong class="text-lg text-emerald-400">${d.lateGoalHomePct}%</strong></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Dog Late Concede</span><strong class="text-lg text-rose-400">${d.lateConcedeAwayPct}%</strong></div></div><p class="text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800">${d.staminaWarning}</p></div>`; openModal('lateGoalModal'); }
-        function openTempoSplitModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('tempoSplitSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('tempoSplitContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-sky-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="grid grid-cols-2 gap-2.5 text-center font-mono"><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">HT 0-0 Risk</span><strong class="text-lg text-sky-300">${d.htZeroPct}%</strong></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">2H Goal Surge</span><strong class="text-lg text-amber-300">${d.secondHalfSurge}%</strong></div></div><p class="text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800">${d.tempoAdvice}</p></div>`; openModal('tempoSplitModal'); }
-        function openDeadRubberModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('deadRubberSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('deadRubberContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-amber-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="bg-amber-950/40 border border-amber-500/40 p-3 rounded-xl font-mono text-xs text-amber-300 font-bold">${d.urgencyStatus}</div><p class="text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800">${d.deadRubberDetail}</p></div>`; openModal('deadRubberModal'); }
-        function openFirstGoalModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('firstGoalSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('firstGoalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-emerald-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="grid grid-cols-2 gap-2.5 text-center font-mono"><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">1st Goal Win Rate</span><strong class="text-lg text-emerald-400">${d.favFirstGoalWin}%</strong></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Comeback Rate</span><strong class="text-lg text-amber-400">${d.dogComebackRate}%</strong></div></div><p class="text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800">${d.firstGoalAdvice}</p></div>`; openModal('firstGoalModal'); }
-        function openBigChanceModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('bigChanceSelect').value = item.id; const d = getDeepPreMatchIntel(item); document.getElementById('bigChanceContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-yellow-500/40 space-y-3"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="grid grid-cols-2 gap-2.5 text-center font-mono"><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">${d.favTeam} Conv.</span><strong class="text-lg text-yellow-300">${d.favBigChancePct}%</strong></div><div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">${d.dogTeam} Conv.</span><strong class="text-lg text-slate-300">${d.dogBigChancePct}%</strong></div></div><p class="text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800">${d.bigChanceDetail}</p></div>`; openModal('bigChanceModal'); }
-
-        function openMultiMarketModal(matchId) {
-            const id = parseInt(matchId) || 1;
-            const item = matchesData.find(m => m.id === id) || matchesData[0];
-            document.getElementById('multiMarketSelect').value = item.id;
-            const m22 = item.market_22;
-            const ach = getAttackCornerHalfIntel(item);
-            document.getElementById('multiMarketContent').innerHTML = `
-                <div class="bg-slate-950 p-4 rounded-2xl border border-amber-500/40 space-y-3">
-                    <div class="font-extrabold text-white text-sm">#${item.id} ${item.match} <span class="text-xs font-mono text-slate-400">(${item.category})</span></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div class="bg-emerald-950/50 border border-emerald-500/40 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-emerald-300 block">#1 Paling Akurat</span><strong class="text-white">${item.safe_pick_1} (${item.safe_prob_1})</strong></div>
-                        <div class="bg-cyan-950/50 border border-cyan-500/40 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-cyan-300 block">#2 Cadangan Akurat</span><strong class="text-white">${item.safe_pick_2} (${item.safe_prob_2})</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🚩 Corner Market</span><strong class="text-cyan-200">${m22.corner} (~${ach.estCorners} Sudut)</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🟨 Cards Market</span><strong class="text-amber-200">${m22.cards}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">⏱️ Babak 1 vs Babak 2</span><strong class="text-sky-200">${m22.first_half} • 2H Surge ${ach.secondHalfSurge}%</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🛡️ Asian Handicap Shield</span><strong class="text-emerald-200">${m22.hdp_shield}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">🥅 Goal Bracket</span><strong class="text-purple-200">${m22.goal_bracket}</strong></div>
-                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-slate-400 block">⚡ Estimasi Serangan</span><strong class="text-teal-200">~${ach.homeAtt} vs ~${ach.awayAtt} (Bojal ${ach.bojalScore}/100)</strong></div>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl space-y-1">
-                        <span class="text-[10px] font-mono text-amber-300 font-bold uppercase">${m22.underrated_tag}</span>
-                        <p class="text-slate-300">${m22.underrated_note}</p>
-                        <div class="text-[11px] font-mono text-emerald-400 pt-1">Status Kalibrasi: ${m22.skip_status}</div>
-                    </div>
-                </div>
-            `;
-            openModal('multiMarketModal');
-        }
-
-        function openCornerCardBoardModal() {
-            document.getElementById('cornerCardBoardContent').innerHTML = matchesData.map(m => `
-                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div><strong class="text-slate-100">#${m.id} ${m.match}</strong><span class="text-[10px] font-mono text-slate-400 block">${m.category}</span></div>
-                    <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                        <span class="bg-cyan-950 text-cyan-200 border border-cyan-500/40 px-2 py-0.5 rounded-lg">🚩 ${m.market_22.corner}</span>
-                        <span class="bg-amber-950 text-amber-200 border border-amber-500/40 px-2 py-0.5 rounded-lg">🟨 ${m.market_22.cards}</span>
-                    </div>
-                </div>
-            `).join('');
-            openModal('cornerCardBoardModal');
-        }
-
-        function openSkipGuardBoardModal() {
-            document.getElementById('skipGuardBoardContent').innerHTML = matchesData.map(m => `
-                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div><strong class="text-slate-100">#${m.id} ${m.match}</strong><span class="text-[10px] font-mono text-slate-400 block">${m.over_under_flow}</span></div>
-                    <span class="bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg">${m.market_22.skip_status}</span>
-                </div>
-            `).join('');
-            openModal('skipGuardBoardModal');
-        }
-
-        function openH2HModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('h2hMatchSelect').value = item.id; document.getElementById('h2hModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><p class="text-slate-300">${item.strategy}</p><div class="text-xs font-mono text-emerald-400">Rekomendasi Utama: ${item.safe_pick_1} (${item.safe_prob_1})</div></div>`; openModal('h2hModal'); }
-        function openPublicTrapModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('publicTrapSelect').value = item.id; document.getElementById('publicTrapContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="text-rose-300 font-mono text-xs">1X2 Bursa: ${item.odds_1x2}</div><p class="text-slate-300">Kalibrasi Anti-Jebakan mengalihkan fokus dari 1X2 mentah menuju pasar yang terukur secara statistik: <strong>${item.safe_pick_1}</strong>.</p></div>`; openModal('publicTrapModal'); }
-        function openXGTimelineModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('xgTimelineSelect').value = item.id; const es = getExactScorePrediction(item); document.getElementById('xgTimelineContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="text-teal-300 font-mono">Proyeksi xG: ${es.home} (${es.homeXG}) vs ${es.away} (${es.awayXG})</div><p class="text-slate-300">${es.rationale}</p></div>`; openModal('xgTimelineModal'); }
-        function openCorrelationModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('correlationSelect').value = item.id; document.getElementById('correlationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><p class="text-slate-300">Korelasi positif terkuat menyatukan <strong>${item.safe_pick_1}</strong> dengan alur <strong>${item.over_under_flow}</strong>.</p></div>`; openModal('correlationModal'); }
-        function openTierBoardModal() {
-            const sorted = [...matchesData].sort((a, b) => parseInt(b.safe_prob_1) - parseInt(a.safe_prob_1));
-            document.getElementById('tierBoardContent').innerHTML = sorted.map((m, i) => `
-                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
-                    <div class="min-w-0"><strong class="text-slate-100 block truncate">${i + 1}. #${m.id} ${m.match}</strong><span class="text-emerald-400 font-mono text-[11px] block truncate">${m.safe_pick_1}</span></div>
-                    <span class="bg-emerald-500 text-slate-950 font-mono font-black text-xs px-2.5 py-1 rounded-lg shrink-0">${m.safe_prob_1}</span>
-                </div>
-            `).join('');
-            openModal('tierBoardModal');
-        }
-        function openXGCModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('xgcMatchSelect').value = item.id; document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="font-mono text-orange-300">Home xGC: ${item.pro_data.xgc_home} | Away xGC: ${item.pro_data.xgc_away}</div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`; openModal('xgcModal'); }
-        function openMomentumModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('momentumMatchSelect').value = item.id; document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="text-lime-300 font-bold">${item.pro_data.momentum_alert}</div><p class="text-slate-300">${item.strategy}</p></div>`; openModal('momentumModal'); }
-        function openValueOddsModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('valueOddsSelect').value = item.id; document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="font-mono text-fuchsia-300">Market Odds: ${item.pro_data.market_odds} vs AI Fair Odds: ${item.pro_data.ai_fair_odds}</div></div>`; openModal('valueOddsModal'); }
-        function openMotivationModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('motivationSelect').value = item.id; document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="font-mono text-pink-300">Home Mot: ${item.pro_data.mot_home}/100 | Away Mot: ${item.pro_data.mot_away}/100</div><p class="text-slate-300">${item.pro_data.mot_note}</p></div>`; openModal('motivationModal'); }
-        function openXPTSModal(matchId) { const id = parseInt(matchId) || 1; const item = matchesData.find(m => m.id === id) || matchesData[0]; document.getElementById('xptsSelect').value = item.id; document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2"><div class="font-extrabold text-white text-sm">#${item.id} ${item.match}</div><div class="font-mono text-blue-300">Home Status: ${item.pro_data.xpts_home} | Away Status: ${item.pro_data.xpts_away}</div></div>`; openModal('xptsModal'); }
-
-        // =========================================================================
-        // 4. FILTER, SORT, VIEW MODE, MY SLIP DRAWER & #14 EXPORT PNG TICKET
-        // =========================================================================
         function setFilter(type) {
             currentFilter = type;
             ['semua', 'watchlist', 'spanyol', 'eropa', 'amerika'].forEach(t => {
                 const btn = document.getElementById(`btn-${t}`);
                 if (!btn) return;
                 if (t === type) {
-                    btn.className = t === 'watchlist'
-                        ? "shrink-0 bg-amber-500 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition shadow flex items-center gap-1"
-                        : "shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow";
+                    btn.className = 'shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow';
                 } else {
                     btn.className = t === 'watchlist'
-                        ? "shrink-0 bg-slate-950 text-amber-300 hover:text-white border border-amber-500/40 text-xs font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1"
-                        : "shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition";
+                        ? 'shrink-0 bg-slate-950 text-amber-300 hover:text-white border border-amber-500/40 text-xs font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1'
+                        : 'shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition';
                 }
             });
             renderMatches(currentFilter, document.getElementById('searchInput').value);
         }
 
-        function setMarketQuickFilter(mType) {
-            currentMarketFilter = mType;
+        function setMarketQuickFilter(mFilter) {
+            currentMarketFilter = mFilter;
             ['all', 'high97', 'evplus', 'goals', 'win', 'cards'].forEach(k => {
-                const el = document.getElementById(`mfilter-${k}`);
-                if (!el) return;
-                el.className = k === mType
-                    ? "shrink-0 bg-emerald-600/30 text-emerald-300 border border-emerald-500/60 text-[11px] font-bold px-3 py-1 rounded-full transition"
-                    : "shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition";
+                const btn = document.getElementById(`mfilter-${k}`);
+                if (!btn) return;
+                if (k === mFilter) {
+                    btn.className = 'shrink-0 bg-emerald-600/30 text-emerald-300 border border-emerald-500/60 text-[11px] font-bold px-3 py-1 rounded-full transition';
+                } else {
+                    btn.className = 'shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition';
+                }
             });
             renderMatches(currentFilter, document.getElementById('searchInput').value);
         }
 
         function setSortMode(mode) {
             currentSortMode = mode;
-            ['default', 'accuracy', 'kickoff', 'odds'].forEach(k => {
-                const el = document.getElementById(`sort-${k}`);
-                if (!el) return;
-                el.className = k === mode
-                    ? "shrink-0 bg-slate-800 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg"
-                    : "shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg";
+            ['default', 'accuracy', 'kickoff', 'odds'].forEach(m => {
+                const btn = document.getElementById(`sort-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = 'shrink-0 bg-slate-800 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg';
+                } else {
+                    btn.className = 'shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg';
+                }
             });
             renderMatches(currentFilter, document.getElementById('searchInput').value);
         }
 
         function setViewMode(mode) {
             currentViewMode = mode;
-            const cBtn = document.getElementById('viewmode-cards');
-            const lBtn = document.getElementById('viewmode-compact');
-            if (cBtn && lBtn) {
-                if (mode === 'cards') {
-                    cBtn.className = "bg-emerald-600 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition";
-                    lBtn.className = "text-slate-400 hover:text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition";
-                } else {
-                    lBtn.className = "bg-emerald-600 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition";
-                    cBtn.className = "text-slate-400 hover:text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition";
-                }
+            const bCards = document.getElementById('viewmode-cards');
+            const bComp = document.getElementById('viewmode-compact');
+            if (mode === 'cards') {
+                bCards.className = 'bg-emerald-600 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition';
+                bComp.className = 'text-slate-400 hover:text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition';
+            } else {
+                bComp.className = 'bg-emerald-600 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition';
+                bCards.className = 'text-slate-400 hover:text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg transition';
             }
             renderMatches(currentFilter, document.getElementById('searchInput').value);
         }
@@ -2958,18 +2898,36 @@
             renderMatches(currentFilter, document.getElementById('searchInput').value);
         }
 
-        function toggleSlip(id) {
-            const item = matchesData.find(m => m.id === id);
-            if (selectedMatchIds.has(id)) {
-                selectedMatchIds.delete(id);
-                if (item) showVipToast(`Dihapus: ${item.match}`);
+        // =========================================================================
+        // 4. MY SLIP ENGINE (#13 RISK-O-METER + #14 VIP TICKET PNG EXPORT)
+        // =========================================================================
+        function toggleSlip(matchId) {
+            const item = matchesData.find(m => m.id === matchId);
+            if (selectedMatchIds.has(matchId)) {
+                selectedMatchIds.delete(matchId);
+                showVipToast(`Dihapus dari Slip: ${item ? item.match : '#' + matchId}`);
             } else {
-                selectedMatchIds.add(id);
-                if (item) showVipToast(`Ditambahkan: ${item.safe_pick_1}`);
+                selectedMatchIds.add(matchId);
+                showVipToast(`Masuk Slip: ${item ? item.match : '#' + matchId}`);
             }
             syncSlipStateUI();
-            renderBankerCarousel();
             renderMatches(currentFilter, document.getElementById('searchInput').value);
+            renderBankerCarousel();
+        }
+
+        function removeFromMySlip(matchId) {
+            selectedMatchIds.delete(matchId);
+            syncSlipStateUI();
+            renderMatches(currentFilter, document.getElementById('searchInput').value);
+            renderBankerCarousel();
+        }
+
+        function clearAllMySlip() {
+            selectedMatchIds.clear();
+            syncSlipStateUI();
+            renderMatches(currentFilter, document.getElementById('searchInput').value);
+            renderBankerCarousel();
+            showVipToast('Seluruh slip dibersihkan');
         }
 
         function syncSlipStateUI() {
@@ -2977,135 +2935,102 @@
             const estOdds = count > 0 ? Math.pow(1.62, count).toFixed(2) : "1.00";
 
             const selCountEl = document.getElementById('selectedCount');
-            const totOddsEl = document.getElementById('totalOddsEst');
-            const floatBadgeEl = document.getElementById('floatingBadgeCount');
-            const headerBadgeEl = document.getElementById('headerSlipBadge');
-            const navBadgeEl = document.getElementById('navSlipBadge');
+            const estOddsEl = document.getElementById('totalOddsEst');
+            const floatBadge = document.getElementById('floatingBadgeCount');
+            const headBadge = document.getElementById('headerSlipBadge');
+            const navBadge = document.getElementById('navSlipBadge');
 
             if (selCountEl) selCountEl.innerText = `${count} Tim`;
-            if (totOddsEl) totOddsEl.innerText = `${estOdds}x`;
-            if (floatBadgeEl) floatBadgeEl.innerText = count;
-            if (headerBadgeEl) headerBadgeEl.innerText = count;
-            if (navBadgeEl) {
-                navBadgeEl.innerText = count;
-                navBadgeEl.classList.toggle('hidden', count === 0);
+            if (estOddsEl) estOddsEl.innerText = `${estOdds}x`;
+            if (floatBadge) floatBadge.innerText = count;
+            if (headBadge) headBadge.innerText = count;
+            if (navBadge) {
+                navBadge.innerText = count;
+                navBadge.classList.toggle('hidden', count === 0);
+            }
+
+            const riskLabel = document.getElementById('riskMeterLabel');
+            const riskBar = document.getElementById('riskMeterBar');
+            if (riskLabel && riskBar) {
+                if (count === 0) {
+                    riskLabel.innerText = 'SAFE CORE (0 Tim)';
+                    riskLabel.className = 'text-emerald-400';
+                    riskBar.style.width = '10%';
+                    riskBar.className = 'h-full bg-emerald-500 transition-all duration-300 rounded-full';
+                } else if (count <= 3) {
+                    riskLabel.innerText = `LOW RISK • SAFE CORE (${count} Tim)`;
+                    riskLabel.className = 'text-emerald-400';
+                    riskBar.style.width = '30%';
+                    riskBar.className = 'h-full bg-emerald-400 transition-all duration-300 rounded-full';
+                } else if (count <= 5) {
+                    riskLabel.innerText = `MODERATE • SHARP PARLAY (${count} Tim)`;
+                    riskLabel.className = 'text-amber-300';
+                    riskBar.style.width = '62%';
+                    riskBar.className = 'h-full bg-amber-400 transition-all duration-300 rounded-full';
+                } else {
+                    riskLabel.innerText = `HIGH VARIANCE • JACKPOT (${count} Tim)`;
+                    riskLabel.className = 'text-rose-400';
+                    riskBar.style.width = '92%';
+                    riskBar.className = 'h-full bg-rose-500 transition-all duration-300 rounded-full';
+                }
             }
 
             renderMySlipTab();
         }
 
         function renderMySlipTab() {
-            const listEl = document.getElementById('mySlipListContainer');
-            const tabOddsEl = document.getElementById('slipTabTotalOdds');
-            const riskLabelEl = document.getElementById('riskMeterLabel');
-            const riskBarEl = document.getElementById('riskMeterBar');
-            if (!listEl) return;
+            const container = document.getElementById('mySlipListContainer');
+            if (!container) return;
 
-            const chosen = matchesData.filter(m => selectedMatchIds.has(m.id));
-            const estOdds = chosen.length > 0 ? Math.pow(1.62, chosen.length).toFixed(2) : "1.00";
-            if (tabOddsEl) tabOddsEl.innerText = `${estOdds}x`;
-
-            if (riskLabelEl && riskBarEl) {
-                if (chosen.length === 0) {
-                    riskLabelEl.innerText = "KOSONG (0 Tim)";
-                    riskLabelEl.className = "text-slate-400";
-                    riskBarEl.style.width = "8%";
-                    riskBarEl.className = "h-full bg-slate-600 transition-all duration-300 rounded-full";
-                } else if (chosen.length <= 3) {
-                    riskLabelEl.innerText = `SAFE CORE (${chosen.length} Tim)`;
-                    riskLabelEl.className = "text-emerald-400";
-                    riskBarEl.style.width = `${chosen.length * 14}%`;
-                    riskBarEl.className = "h-full bg-emerald-500 transition-all duration-300 rounded-full";
-                } else if (chosen.length <= 5) {
-                    riskLabelEl.innerText = `SHARP VALUE (${chosen.length} Tim)`;
-                    riskLabelEl.className = "text-amber-400";
-                    riskBarEl.style.width = `${chosen.length * 13}%`;
-                    riskBarEl.className = "h-full bg-amber-400 transition-all duration-300 rounded-full";
-                } else {
-                    riskLabelEl.innerText = `HIGH JACKPOT (${chosen.length} Tim)`;
-                    riskLabelEl.className = "text-rose-400";
-                    riskBarEl.style.width = `${Math.min(100, chosen.length * 12)}%`;
-                    riskBarEl.className = "h-full bg-rose-500 transition-all duration-300 rounded-full";
-                }
-            }
-
-            if (chosen.length === 0) {
-                listEl.innerHTML = `<div class="text-center py-8 text-slate-400 bg-slate-900/70 rounded-xl border border-slate-800 text-xs">Belum ada pertandingan di slip.<br>Ketuk tombol <strong>"Masuk Slip"</strong> pada kartu pertandingan.</div>`;
+            const items = matchesData.filter(m => selectedMatchIds.has(m.id));
+            if (items.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 bg-slate-900/70 rounded-2xl border border-dashed border-slate-800"><i class="fa-solid fa-ticket text-2xl mb-2 block text-slate-600"></i>Slip masih kosong. Ketuk <strong>"+ Slip"</strong> pada pertandingan mana pun.</div>`;
             } else {
-                listEl.innerHTML = chosen.map((m, i) => `
+                container.innerHTML = items.map((m, idx) => {
+                    const topMk = evaluateDataDrivenMarkets(m)[0];
+                    return `
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <span class="text-[10px] font-mono text-slate-400 block">${i + 1}. #${m.id} • ${m.category}</span>
+                            <span class="text-[10px] font-mono text-slate-400 block">${idx + 1}. #${m.id} ${m.category}</span>
                             <strong class="text-xs text-white block truncate mt-0.5">${m.match}</strong>
-                            <span class="text-[11px] font-mono font-bold text-emerald-400 block mt-0.5">✓ ${m.safe_pick_1} (${m.safe_prob_1})</span>
+                            <span class="text-[11px] font-mono font-bold text-emerald-400 block mt-0.5">✓ ${topMk.pick} (${topMk.prob}%)</span>
                         </div>
-                        <button onclick="toggleSlip(${m.id})" class="bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-xmark"></i>
+                        <button onclick="removeFromMySlip(${m.id})" class="bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/40 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-xmark text-xs"></i>
                         </button>
                     </div>
-                `).join('');
+                `}).join('');
             }
+
             updateStakeProfitUI();
         }
 
         function updateStakeProfitUI() {
             const count = selectedMatchIds.size;
+            const estOddsNum = count > 0 ? Math.pow(1.62, count) : 1.0;
             const stake = parseFloat(document.getElementById('stakeInput')?.value) || 0;
-            const payoutEl = document.getElementById('slipEstPayout');
-            if (!payoutEl) return;
-            if (count === 0) {
-                payoutEl.innerText = "Rp 0";
-                return;
-            }
-            const estOdds = Math.pow(1.62, count);
-            const payout = Math.round(stake * estOdds);
-            payoutEl.innerText = `Rp ${payout.toLocaleString('id-ID')}`;
-        }
+            const payout = count > 0 ? Math.round(stake * estOddsNum) : 0;
 
-        function clearAllMySlip() {
-            selectedMatchIds.clear();
-            syncSlipStateUI();
-            renderBankerCarousel();
-            renderMatches(currentFilter, document.getElementById('searchInput').value);
-            showVipToast('Semua pilihan slip dikosongkan');
-        }
-
-        function copyMyCustomSlip(btnEl) {
-            const chosen = matchesData.filter(m => selectedMatchIds.has(m.id));
-            if (chosen.length === 0) {
-                showVipToast('Pilih minimal 1 pertandingan ke slip!');
-                return;
-            }
-            const estOdds = Math.pow(1.62, chosen.length).toFixed(2);
-            const stake = parseFloat(document.getElementById('stakeInput')?.value) || 50000;
-            const payout = Math.round(stake * parseFloat(estOdds));
-            const lines = [
-                `🎫 B.STATS VIP TERMINAL — MY PARLAY SLIP (${chosen.length} TIM)`,
-                ...chosen.map((m, idx) => `${idx + 1}. ${m.match} → ${m.safe_pick_1} (${m.safe_prob_1})`),
-                `Est. Total Odds: ~${estOdds}x`,
-                `Modal: Rp ${stake.toLocaleString('id-ID')} | Potensi Win: Rp ${payout.toLocaleString('id-ID')}`
-            ];
-            navigator.clipboard.writeText(lines.join('\n')).then(() => {
-                showVipToast('Tiket Slip berhasil disalin!');
-                const orig = btnEl.innerHTML;
-                btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Tersalin!`;
-                setTimeout(() => { btnEl.innerHTML = orig; }, 1600);
-            });
+            const oddsBox = document.getElementById('slipTabTotalOdds');
+            const payBox = document.getElementById('slipEstPayout');
+            if (oddsBox) oddsBox.innerText = `${estOddsNum.toFixed(2)}x`;
+            if (payBox) payBox.innerText = `Rp ${payout.toLocaleString('id-ID')}`;
         }
 
         function exportVipTicketPNG() {
-            const chosen = matchesData.filter(m => selectedMatchIds.has(m.id));
-            if (chosen.length === 0) {
-                showVipToast('Masukkan minimal 1 tim ke Slip untuk Export PNG!');
+            const items = matchesData.filter(m => selectedMatchIds.has(m.id));
+            if (items.length === 0) {
+                showVipToast('Pilih minimal 1 tim untuk export PNG!');
                 return;
             }
-            const estOdds = Math.pow(1.62, chosen.length).toFixed(2);
+            const estOddsNum = Math.pow(1.62, items.length);
             const stake = parseFloat(document.getElementById('stakeInput')?.value) || 50000;
-            const payout = Math.round(stake * parseFloat(estOdds));
+            const payout = Math.round(stake * estOddsNum);
 
             const canvas = document.createElement('canvas');
-            const width = 760;
-            const height = 270 + (chosen.length * 76);
+            const width = 720;
+            const rowHeight = 64;
+            const height = 240 + (items.length * rowHeight);
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext('2d');
@@ -3118,86 +3043,448 @@
             ctx.fillRect(0, 0, width, height);
 
             ctx.strokeStyle = '#f59e0b';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(14, 14, width - 28, height - 28);
+            ctx.lineWidth = 3;
+            ctx.strokeRect(16, 16, width - 32, height - 32);
 
             ctx.fillStyle = '#10b981';
-            ctx.font = 'bold 26px monospace';
-            ctx.fillText('B.STATS v62 VIP TICKET', 36, 62);
+            ctx.font = '800 26px "JetBrains Mono", monospace';
+            ctx.fillText('B.STATS v62.0 VIP TICKET', 38, 62);
 
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 15px monospace';
-            ctx.fillText(`OFFICIAL CALIBRATED PARLAY • ${chosen.length} SELECTIONS`, 36, 88);
+            ctx.font = '700 13px "JetBrains Mono", monospace';
+            ctx.fillText(`BARCA EDITION • ${items.length} SELECTIONS • EST. ODDS ${estOddsNum.toFixed(2)}x`, 38, 88);
 
             ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
-            ctx.moveTo(36, 108);
-            ctx.lineTo(width - 36, 108);
+            ctx.moveTo(38, 106);
+            ctx.lineTo(width - 38, 106);
             ctx.stroke();
 
-            let y = 144;
-            chosen.forEach((m, idx) => {
+            items.forEach((m, idx) => {
+                const topMk = evaluateDataDrivenMarkets(m)[0];
+                const y = 142 + (idx * rowHeight);
                 ctx.fillStyle = '#f8fafc';
-                ctx.font = 'bold 17px sans-serif';
-                ctx.fillText(`${idx + 1}. ${m.match}`, 36, y);
+                ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(`${idx + 1}. ${m.match}`, 38, y);
 
                 ctx.fillStyle = '#34d399';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText(`✓ ${m.safe_pick_1} [${m.safe_prob_1}]`, 56, y + 24);
-
-                ctx.strokeStyle = '#1e293b';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(36, y + 42);
-                ctx.lineTo(width - 36, y + 42);
-                ctx.stroke();
-
-                y += 74;
+                ctx.font = '700 13px "JetBrains Mono", monospace';
+                ctx.fillText(`   → ${topMk.pick} (${topMk.prob}%)`, 38, y + 22);
             });
+
+            const footY = height - 76;
+            ctx.strokeStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.moveTo(38, footY - 18);
+            ctx.lineTo(width - 38, footY - 18);
+            ctx.stroke();
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = 'bold 15px monospace';
-            ctx.fillText(`EST. ODDS: ~${estOdds}x   |   STAKE: Rp ${stake.toLocaleString('id-ID')}`, 36, y + 18);
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.fillText(`STAKE: Rp ${stake.toLocaleString('id-ID')}`, 38, footY + 8);
 
             ctx.fillStyle = '#34d399';
-            ctx.font = 'bold 22px monospace';
-            ctx.fillText(`POTENSI KEMENANGAN: Rp ${payout.toLocaleString('id-ID')}`, 36, y + 52);
+            ctx.font = '800 16px "JetBrains Mono", monospace';
+            ctx.fillText(`EST. PAYOUT: Rp ${payout.toLocaleString('id-ID')}`, 38, footY + 34);
 
             const link = document.createElement('a');
-            link.download = `BSTATS-VIP-SLIP-${chosen.length}TIM.png`;
+            link.download = `BSTATS-VIP-Ticket-${items.length}Tim.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
-            showVipToast('Gambar Tiket VIP PNG berhasil diunduh!');
+            showVipToast('VIP Ticket PNG berhasil diunduh!');
         }
 
-        function openBoJalModal() { document.getElementById('bojalModal').classList.remove('hidden'); }
-        function closeBoJalModal() { document.getElementById('bojalModal').classList.add('hidden'); }
-        function runModalBoJalAnalysis() {
-            const match = document.getElementById('modalMatch').value.trim() || "Tim Home vs Tim Away";
-            const score = document.getElementById('modalScore').value.trim() || "0-0";
-            const minute = parseInt(document.getElementById('modalMinute').value) || 60;
-            const res = document.getElementById('modalResult');
-            res.classList.remove('hidden');
-            res.innerHTML = `<div class="text-emerald-400 font-bold mb-1">Analisis BoJal Live: ${match} (${score} • Menit ${minute}')</div><p class="text-slate-300">Pantau momentum tembakan tepat sasaran dan tekanan serangan 10 menit terakhir sebelum mengambil Over Goal Line atau Asian Handicap.</p>`;
-        }
+        function copyMyCustomSlip(btnEl) {
+            const items = matchesData.filter(m => selectedMatchIds.has(m.id));
+            if (items.length === 0) {
+                showVipToast('Pilih minimal 1 tim terlebih dahulu!');
+                return;
+            }
+            const estOddsNum = Math.pow(1.62, items.length).toFixed(2);
+            const stake = parseFloat(document.getElementById('stakeInput')?.value) || 50000;
+            const payout = Math.round(stake * parseFloat(estOddsNum));
 
-        function populateModalSelects() {
-            const optionsHTML = matchesData.map(m => `<option value="${m.id}">#${m.id} — ${m.match} (${m.category})</option>`).join('');
-            ['attackCornerHalfSelect','h2hMatchSelect','publicTrapSelect','xgTimelineSelect','correlationSelect','xgcMatchSelect','momentumMatchSelect','valueOddsSelect','motivationSelect','xptsSelect','exactScoreSelect','styleClashSelect','lateGoalSelect','tempoSplitSelect','deadRubberSelect','firstGoalSelect','bigChanceSelect','multiMarketSelect'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = optionsHTML;
+            const lines = [
+                `🎫 B.STATS VIP SLIP (${items.length} Tim • Est. Odds ~${estOddsNum}x)`,
+                ...items.map((m, idx) => {
+                    const topMk = evaluateDataDrivenMarkets(m)[0];
+                    return `${idx + 1}. ${m.match} → ${topMk.pick} (${topMk.prob}%)`;
+                }),
+                `Modal: Rp ${stake.toLocaleString('id-ID')} | Est. Payout: Rp ${payout.toLocaleString('id-ID')}`
+            ];
+
+            navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                showVipToast('Teks Slip berhasil disalin!');
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Tersalin!`;
+                setTimeout(() => { btnEl.innerHTML = orig; }, 1600);
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            saveWatchlist();
-            populateModalSelects();
-            renderBankerCarousel();
-            buildExclusiveParlayPackages(false);
-            renderMatches('semua', '');
-            syncSlipStateUI();
-        });
+        // =========================================================================
+        // 5. BOJAL LIVE MODAL (100% UTUH)
+        // =========================================================================
+        function openBoJalModal() {
+            const el = document.getElementById('bojalModal');
+            if (el) el.classList.remove('hidden');
+        }
+        function closeBoJalModal() {
+            const el = document.getElementById('bojalModal');
+            if (el) el.classList.add('hidden');
+        }
+
+        function runModalBoJalAnalysis() {
+            const league = document.getElementById('modalLeague').value.trim() || "Kompetisi Berjalan";
+            const match = document.getElementById('modalMatch').value.trim() || "Tim Tuan Rumah vs Tim Tamu";
+            const score = document.getElementById('modalScore').value.trim() || "0-0";
+            const minuteRaw = document.getElementById('modalMinute').value.trim() || "60";
+            const minuteNum = parseInt(minuteRaw.replace(/[^0-9]/g, ''), 10) || 60;
+
+            const parts = score.split(/[-:]/).map(s => parseInt(s.trim(), 10));
+            const hGoals = isNaN(parts[0]) ? 0 : parts[0];
+            const aGoals = isNaN(parts[1]) ? 0 : parts[1];
+            const totalGoals = hGoals + aGoals;
+            const teams = match.split(/\s+vs\s+/i);
+            const homeName = (teams[0] || "Tim Home").trim();
+            const awayName = (teams[1] || "Tim Away").trim();
+
+            let primaryPick = "", primaryProb = "", backupPick = "", backupProb = "", timingNote = "", tacticalNote = "";
+
+            if (minuteNum >= 70 && totalGoals <= 1) {
+                primaryPick = `Over ${totalGoals + 0.5} Goals Fulltime (Bola Jalan Menit ${minuteNum}')`;
+                primaryProb = "93% Akurat";
+                backupPick = totalGoals === 0 ? "Over 0.5 Goals Fulltime (Gol Terakhir)" : "Next Goal / Draw No Bet Tim Menekan";
+                backupProb = "90% Akurat";
+                timingNote = `Menit ${minuteNum}' dengan skor ${score}: fase krusial (70'-90'+) saat stamina menurun dan risiko serangan balik meningkat.`;
+                tacticalNote = `Jika ${homeName} atau ${awayName} terus menekan di kotak penalti lawan, peluang gol lanjutan terbuka lebar.`;
+            } else if (minuteNum >= 45 && minuteNum < 70 && totalGoals === 0) {
+                primaryPick = "Over 0.5 Goals Fulltime / Over 1.0 Asian Goal Line";
+                primaryProb = "94% Akurat";
+                backupPick = "Over 1.5 Goals Fulltime (Jika Tempo Cepat)";
+                backupProb = "88% Akurat";
+                timingNote = `Babak kedua berjalan di menit ${minuteNum}' dengan skor kacamata ${score}.`;
+                tacticalNote = "Kebuntuan babak pertama sering pecah di babak kedua setelah pergantian pemain ofensif.";
+            } else if (hGoals === aGoals && totalGoals >= 2) {
+                primaryPick = `Over ${totalGoals + 0.5} Goals Fulltime (Laga Terbuka)`;
+                primaryProb = "92% Akurat";
+                backupPick = "Next Goal (Tim Dengan Tekanan Serangan Lebih Tinggi)";
+                backupProb = "87% Akurat";
+                timingNote = `Skor imbang ${score} di menit ${minuteNum}' menunjukkan kedua tim sama-sama mencetak gol dan mencari kemenangan.`;
+                tacticalNote = "Garis pertahanan cenderung lebih terbuka karena kedua kubu mengincar poin penuh.";
+            } else {
+                const trailingTeam = hGoals < aGoals ? homeName : (aGoals < hGoals ? awayName : homeName);
+                const leadingTeam = hGoals > aGoals ? homeName : (aGoals > hGoals ? awayName : awayName);
+                primaryPick = `Over ${totalGoals + 0.5} Goals Fulltime`;
+                primaryProb = "92% Akurat";
+                backupPick = hGoals !== aGoals ? `${trailingTeam} +0.5 / Next Goal (Jika Menekan)` : `${leadingTeam} Over Team Goals`;
+                backupProb = "88% Akurat";
+                timingNote = `Skor ${score} pada menit ${minuteNum}' di ajang ${league}.`;
+                tacticalNote = `Perhatikan ${trailingTeam} yang tertinggal—dorongan serangan mereka kerap membuka ruang gol tambahan.`;
+            }
+
+            const resBox = document.getElementById('modalResult');
+            resBox.classList.remove('hidden');
+            resBox.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-indigo-400 font-bold">${league}</span>
+                        <h4 class="font-extrabold text-white text-sm">${match}</h4>
+                    </div>
+                    <span class="bg-indigo-950 text-indigo-300 border border-indigo-500/40 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg">Skor ${score} • ${minuteNum}'</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="bg-emerald-950/60 border border-emerald-500/40 p-3 rounded-xl">
+                        <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block">Saran BoJal Utama</span>
+                        <strong class="text-emerald-200 block mt-0.5">${primaryPick}</strong>
+                        <span class="text-[11px] font-mono text-emerald-300">${primaryProb}</span>
+                    </div>
+                    <div class="bg-cyan-950/50 border border-cyan-500/40 p-3 rounded-xl">
+                        <span class="text-[10px] font-mono uppercase text-cyan-400 font-bold block">Alternatif Bola Jalan</span>
+                        <strong class="text-cyan-200 block mt-0.5">${backupPick}</strong>
+                        <span class="text-[11px] font-mono text-cyan-300">${backupProb}</span>
+                    </div>
+                </div>
+                <p class="text-slate-300 leading-relaxed"><strong class="text-amber-300">Bacaan Menit & Skor:</strong> ${timingNote} ${tacticalNote}</p>
+            `;
+        }
+
+        // =========================================================================
+        // 6. ALL OTHER ANALYTICAL MODALS (100% UTUH)
+        // =========================================================================
+        function populateSelect(selectId, selectedId) {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+            sel.innerHTML = matchesData.map(m => `<option value="${m.id}" ${m.id == selectedId ? 'selected' : ''}>#${m.id} - ${m.match}</option>`).join('');
+        }
+
+        function openH2HModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('h2hMatchSelect', item.id);
+            const teams = item.match.split(' vs ');
+            const h = teams[0], a = teams[1] || 'Away';
+            const topMk = evaluateDataDrivenMarkets(item)[0];
+            document.getElementById('h2hModalContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-cyan-500/30 space-y-2.5">
+                    <div class="font-extrabold text-white text-sm">${item.match} <span class="text-[10px] font-mono text-cyan-400">(${item.category})</span></div>
+                    <p class="text-slate-300 leading-relaxed">Pertemuan antara <strong>${h}</strong> dan <strong>${a}</strong> menunjukkan pola tekanan yang mengarah ke <strong>${topMk.pick}</strong> (${topMk.prob}%).</p>
+                    <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+                        <div class="bg-slate-900 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">1X2 Odds</span><strong class="text-amber-300">${item.odds_1x2}</strong></div>
+                        <div class="bg-slate-900 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">Home xGC</span><strong class="text-emerald-300">${item.pro_data.xgc_home}</strong></div>
+                        <div class="bg-slate-900 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">Away xGC</span><strong class="text-amber-300">${item.pro_data.xgc_away}</strong></div>
+                    </div>
+                </div>`;
+            openModal('h2hModal');
+        }
+
+        function openPublicTrapModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('publicTrapSelect', item.id);
+            const topMk = evaluateDataDrivenMarkets(item)[0];
+            document.getElementById('publicTrapContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-rose-500/30 space-y-2">
+                    <div class="font-extrabold text-white text-sm">${item.match}</div>
+                    <p class="text-slate-300 leading-relaxed">${item.strategy}</p>
+                    <div class="bg-rose-950/40 border border-rose-500/30 p-2.5 rounded-lg text-rose-200"><strong>Sinyal Terkalibrasi:</strong> ${topMk.pick} (${topMk.prob}%) • ${topMk.reason}</div>
+                </div>`;
+            openModal('publicTrapModal');
+        }
+
+        function openXGTimelineModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('xgTimelineSelect', item.id);
+            const es = getExactScorePrediction(item);
+            document.getElementById('xgTimelineContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-teal-500/30 space-y-2.5">
+                    <div class="font-extrabold text-white text-sm">${item.match} — Proyeksi xG: ${es.homeXG} vs ${es.awayXG}</div>
+                    <p class="text-slate-300 leading-relaxed">${item.pro_data.mistakes_note}</p>
+                    <div class="text-[11px] font-mono text-teal-300">Alur Gol: ${item.over_under_flow} • Skor Utama: ${es.bestScore} (${es.bestPct})</div>
+                </div>`;
+            openModal('xgTimelineModal');
+        }
+
+        function openCorrelationModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('correlationSelect', item.id);
+            const ranked = evaluateDataDrivenMarkets(item);
+            const m1 = ranked[0], m2 = ranked[1] || ranked[0];
+            document.getElementById('correlationContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-purple-500/30 space-y-2">
+                    <div class="font-extrabold text-white text-sm">${item.match}</div>
+                    <p class="text-slate-300">Kombinasi paling selaras secara data: <strong>${m1.pick}</strong> (${m1.prob}%) berpadu dengan <strong>${m2.pick}</strong> (${m2.prob}%).</p>
+                </div>`;
+            openModal('correlationModal');
+        }
+
+        function openTierBoardModal() {
+            const sorted = [...matchesData].sort((a, b) => evaluateDataDrivenMarkets(b)[0].score - evaluateDataDrivenMarkets(a)[0].score);
+            document.getElementById('tierBoardContent').innerHTML = `
+                <div class="font-extrabold text-amber-300 text-sm mb-2">Klasemen Akurasi 27 Pertandingan (Terkalibrasi)</div>
+                <div class="space-y-1.5">
+                    ${sorted.map((m, i) => {
+                        const topMk = evaluateDataDrivenMarkets(m)[0];
+                        return `
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
+                            <div class="min-w-0"><strong class="text-white text-xs">${i + 1}. #${m.id} ${m.match}</strong><span class="text-[11px] font-mono text-emerald-400 block truncate">${topMk.pick}</span></div>
+                            <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold text-[10px] px-2 py-1 rounded-lg shrink-0">${topMk.prob}%</span>
+                        </div>
+                    `}).join('')}
+                </div>`;
+            openModal('tierBoardModal');
+        }
+
+        function openXGCModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('xgcMatchSelect', item.id);
+            document.getElementById('xgcModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-orange-500/30 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-orange-300">Home xGC: ${item.pro_data.xgc_home} | Away xGC: ${item.pro_data.xgc_away}</div><p class="text-slate-300">${item.pro_data.mistakes_note}</p></div>`;
+            openModal('xgcModal');
+        }
+
+        function openMomentumModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('momentumMatchSelect', item.id);
+            document.getElementById('momentumModalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-lime-500/30 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="text-lime-300 font-bold">${item.pro_data.momentum_alert}</div><p class="text-slate-300">${item.strategy}</p></div>`;
+            openModal('momentumModal');
+        }
+
+        function openValueOddsModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('valueOddsSelect', item.id);
+            document.getElementById('valueOddsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-fuchsia-500/30 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-fuchsia-300">Market Odds: ${item.pro_data.market_odds} vs AI Fair Odds: ${item.pro_data.ai_fair_odds}</div><p class="text-slate-300">1X2: ${item.odds_1x2}</p></div>`;
+            openModal('valueOddsModal');
+        }
+
+        function openMotivationModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('motivationSelect', item.id);
+            document.getElementById('motivationContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-pink-500/30 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-pink-300">Home: ${item.pro_data.mot_home}/100 | Away: ${item.pro_data.mot_away}/100</div><p class="text-slate-300">${item.pro_data.mot_note}</p></div>`;
+            openModal('motivationModal');
+        }
+
+        function openXPTSModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('xptsSelect', item.id);
+            document.getElementById('xptsContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-blue-500/30 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-blue-300">Home: ${item.pro_data.xpts_home} | Away: ${item.pro_data.xpts_away}</div></div>`;
+            openModal('xptsModal');
+        }
+
+        function openExactScoreModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('exactScoreSelect', item.id);
+            const es = getExactScorePrediction(item);
+            document.getElementById('exactScoreContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-emerald-500/40 space-y-3">
+                    <div class="font-extrabold text-white text-sm">${item.match}</div>
+                    <div class="grid grid-cols-3 gap-2 text-center font-mono">
+                        <div class="bg-emerald-950/70 border border-emerald-500/50 p-3 rounded-xl"><span class="text-[10px] text-emerald-300 block">SKOR UTAMA</span><strong class="text-lg text-white">${es.bestScore}</strong><span class="text-[11px] text-emerald-300 block">${es.bestPct}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl"><span class="text-[10px] text-slate-400 block">OPSI #2</span><strong class="text-base text-slate-200">${es.altScore1}</strong><span class="text-[11px] text-slate-400 block">${es.altPct1}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-3 rounded-xl"><span class="text-[10px] text-slate-400 block">OPSI #3</span><strong class="text-base text-slate-200">${es.altScore2}</strong><span class="text-[11px] text-slate-400 block">${es.altPct2}</span></div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">${es.rationale}</p>
+                </div>`;
+            openModal('exactScoreModal');
+        }
+
+        function openStyleClashModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('styleClashSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('styleClashContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-violet-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><p class="text-slate-300"><strong>Home:</strong> ${d.homeStyle}</p><p class="text-slate-300"><strong>Away:</strong> ${d.awayStyle}</p><p class="text-violet-200 bg-violet-950/40 p-2.5 rounded-lg">${d.clashVerdict}</p></div>`;
+            openModal('styleClashModal');
+        }
+
+        function openLateGoalModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('lateGoalSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('lateGoalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-red-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><p class="text-slate-300 leading-relaxed">${d.staminaWarning}</p></div>`;
+            openModal('lateGoalModal');
+        }
+
+        function openTempoSplitModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('tempoSplitSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('tempoSplitContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-sky-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-sky-300">HT 0-0 Prob: ${d.htZeroPct}% | 2H Surge: ${d.secondHalfSurge}%</div><p class="text-slate-300">${d.tempoAdvice}</p></div>`;
+            openModal('tempoSplitModal');
+        }
+
+        function openDeadRubberModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('deadRubberSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('deadRubberContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><div class="font-mono text-xs text-amber-300">${d.urgencyStatus}</div><p class="text-slate-300">${d.deadRubberDetail}</p></div>`;
+            openModal('deadRubberModal');
+        }
+
+        function openFirstGoalModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('firstGoalSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('firstGoalContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-emerald-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><p class="text-slate-300 leading-relaxed">${d.firstGoalAdvice}</p></div>`;
+            openModal('firstGoalModal');
+        }
+
+        function openBigChanceModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('bigChanceSelect', item.id);
+            const d = getDeepPreMatchIntel(item);
+            document.getElementById('bigChanceContent').innerHTML = `<div class="bg-slate-950 p-4 rounded-xl border border-yellow-500/40 space-y-2"><div class="font-extrabold text-white text-sm">${item.match}</div><p class="text-slate-300 leading-relaxed">${d.bigChanceDetail}</p></div>`;
+            openModal('bigChanceModal');
+        }
+
+        function openMultiMarketModal(matchId) {
+            const id = parseInt(matchId) || 1;
+            const item = matchesData.find(m => m.id === id) || matchesData[0];
+            populateSelect('multiMarketSelect', item.id);
+            const ranked = evaluateDataDrivenMarkets(item);
+            const topMk = ranked[0];
+            const secMk = ranked[1] || ranked[0];
+            const cornerMk = ranked.find(m => m.type === 'CORNER_OVER') || topMk;
+            const cardsMk = ranked.find(m => m.type === 'YELLOW_CARDS') || secMk;
+            const hdpMk = ranked.find(m => m.type === 'HDP') || topMk;
+            const asiaMk = ranked.find(m => m.type === 'TOTAL_ASIA') || secMk;
+            const bttsMk = ranked.find(m => m.type === 'BTTS') || secMk;
+            const winMk = ranked.find(m => m.type === 'PURE_WIN') || topMk;
+            const dcMk = ranked.find(m => m.type === 'DOUBLE_CHANCE') || secMk;
+
+            document.getElementById('multiMarketContent').innerHTML = `
+                <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/40 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div><span class="text-[10px] font-mono text-slate-400">#${item.id} • ${item.category}</span><div class="font-extrabold text-white text-sm">${item.match}</div></div>
+                        <span class="bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg">${topMk.prob}% • ${topMk.label}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="bg-emerald-950/50 border border-emerald-500/40 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-emerald-400 block">PASAR UTAMA #1 (${topMk.label})</span><strong class="text-white">${topMk.pick}</strong><span class="text-[10px] font-mono text-emerald-300 block">${topMk.prob}% • Sk ${topMk.score}</span></div>
+                        <div class="bg-cyan-950/40 border border-cyan-500/40 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-cyan-400 block">PASAR ALTERNATIF #2 (${secMk.label})</span><strong class="text-white">${secMk.pick}</strong><span class="text-[10px] font-mono text-cyan-300 block">${secMk.prob}% • Sk ${secMk.score}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-amber-400 block">CORNER OVER</span><strong class="text-slate-200">${cornerMk.pick}</strong><span class="text-[10px] font-mono text-emerald-400 block">${cornerMk.prob}% • ${cornerMk.reason}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-yellow-400 block">KARTU KUNING</span><strong class="text-slate-200">${cardsMk.pick}</strong><span class="text-[10px] font-mono text-emerald-400 block">${cardsMk.prob}% • ${cardsMk.reason}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-purple-400 block">ASIAN HANDICAP (HDP)</span><strong class="text-slate-200">${hdpMk.pick}</strong><span class="text-[10px] font-mono text-emerald-400 block">${hdpMk.prob}% • ${hdpMk.reason}</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-sky-400 block">TOTAL ASIA & BTTS</span><strong class="text-slate-200">${asiaMk.pick} • ${bttsMk.pick}</strong><span class="text-[10px] font-mono text-emerald-400 block">${asiaMk.prob}% / ${bttsMk.prob}%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-lime-400 block">MURNI WIN & DOUBLE CHANGE</span><strong class="text-slate-200">${winMk.pick} • ${dcMk.pick}</strong><span class="text-[10px] font-mono text-emerald-400 block">${winMk.prob}% / ${dcMk.prob}%</span></div>
+                        <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl"><span class="text-[10px] font-mono text-rose-400 block">1ST HALF & GOAL BRACKET</span><strong class="text-slate-200">${item.market_22.first_half} • ${item.market_22.goal_bracket}</strong></div>
+                    </div>
+                </div>`;
+            openModal('multiMarketModal');
+        }
+
+        function openCornerCardBoardModal() {
+            document.getElementById('cornerCardBoardContent').innerHTML = `
+                <div class="space-y-2">
+                    ${matchesData.map(m => {
+                        const ranked = evaluateDataDrivenMarkets(m);
+                        const cMk = ranked.find(x => x.type === 'CORNER_OVER') || ranked[0];
+                        const kMk = ranked.find(x => x.type === 'YELLOW_CARDS') || ranked[1] || ranked[0];
+                        return `
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div><strong class="text-white text-xs">#${m.id} ${m.match}</strong><span class="text-[10px] font-mono text-slate-400 block">${m.category}</span></div>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                                <span class="bg-cyan-950 text-cyan-300 border border-cyan-500/40 px-2 py-1 rounded-lg">${cMk.pick} (${cMk.prob}%)</span>
+                                <span class="bg-amber-950 text-amber-300 border border-amber-500/40 px-2 py-1 rounded-lg">${kMk.pick} (${kMk.prob}%)</span>
+                            </div>
+                        </div>
+                    `}).join('')}
+                </div>`;
+            openModal('cornerCardBoardModal');
+        }
+
+        function openSkipGuardBoardModal() {
+            document.getElementById('skipGuardBoardContent').innerHTML = `
+                <div class="space-y-2">
+                    ${matchesData.map(m => {
+                        const topMk = evaluateDataDrivenMarkets(m)[0];
+                        return `
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div><strong class="text-white text-xs">#${m.id} ${m.match}</strong><span class="text-[11px] font-mono text-emerald-400 block">Utama: ${topMk.pick} (${topMk.prob}%)</span></div>
+                            <span class="bg-rose-950/70 text-rose-200 border border-rose-500/40 font-mono text-[10px] px-2.5 py-1 rounded-lg">${m.market_22.skip_status}</span>
+                        </div>
+                    `}).join('')}
+                </div>`;
+            openModal('skipGuardBoardModal');
+        }
+
+        // Initial Boot
+        saveWatchlist();
+        renderBankerCarousel();
+        renderMatches('semua');
+        buildExclusiveParlayPackages(false);
+        syncSlipStateUI();
     </script>
 </body>
 </html>
