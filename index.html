@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS v62.0 VIP TERMINAL - Barca Edition + Calibrated Accurate Slate</title>
+    <title>B.STATS</title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (#2 Custom Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2164,18 +2164,6 @@
         }
 
         function buildVariedBankerSlate() {
-            // Diversity rotation order across all requested market families:
-            // OVER_GOALS, BTTS, CORNER_OVER, OVER_PERSONAL, TOTAL_ASIA, YELLOW_CARDS, UNDER_TOTAL
-            const marketCycle = [
-                "OVER_GOALS",
-                "BTTS",
-                "CORNER_OVER",
-                "OVER_PERSONAL",
-                "TOTAL_ASIA",
-                "YELLOW_CARDS",
-                "UNDER_TOTAL"
-            ];
-
             const scoredMatches = matchesData.map(m => {
                 const allMarkets = evaluateDataDrivenMarkets(m);
                 const topMarket = allMarkets[0];
@@ -2189,35 +2177,14 @@
             const picked = [];
             const usedMatchIds = new Set();
 
-            // Pass 1: Ensure every single market family gets its strongest data-backed match
-            for (const targetType of marketCycle) {
-                const candidate = scoredMatches.find(entry => {
-                    if (usedMatchIds.has(entry.matchItem.id)) return false;
-                    return entry.allMarkets.some(mk => mk.type === targetType && mk.score >= 76);
-                });
-                if (candidate) {
-                    const chosenMarket = candidate.allMarkets.find(mk => mk.type === targetType);
-                    usedMatchIds.add(candidate.matchItem.id);
-                    picked.push({
-                        matchItem: candidate.matchItem,
-                        market: chosenMarket,
-                        runnerUp: candidate.allMarkets.find(mk => mk.type !== chosenMarket.type) || candidate.topMarket
-                    });
-                }
-            }
-
-            // Pass 2: Fill up to 10 diverse top bankers without repeating the same market back-to-back
-            let cycleIdx = picked.length;
+            // Ambil 6 teratas berpeluang tertinggi berdasarkan data dengan variasi pasar (hindari tipe pasar sama berturut-turut)
             for (const entry of scoredMatches) {
-                if (picked.length >= 10) break;
+                if (picked.length >= 6) break;
                 if (usedMatchIds.has(entry.matchItem.id)) continue;
 
                 const prevType = picked.length > 0 ? picked[picked.length - 1].market.type : null;
-                const desiredType = marketCycle[cycleIdx % marketCycle.length];
-                cycleIdx++;
-
                 const chosenMarket =
-                    entry.allMarkets.find(mk => mk.type === desiredType && mk.type !== prevType && mk.score >= 76) ||
+                    entry.allMarkets.find(mk => mk.type !== prevType && mk.score >= 82) ||
                     entry.allMarkets.find(mk => mk.type !== prevType) ||
                     entry.topMarket;
 
@@ -2225,11 +2192,15 @@
                 picked.push({
                     matchItem: entry.matchItem,
                     market: chosenMarket,
-                    runnerUp: entry.allMarkets.find(mk => mk.type !== chosenMarket.type) || entry.topMarket
+                    runnerUp: candidateOrFallback(entry.allMarkets, chosenMarket.type, entry.topMarket)
                 });
             }
 
-            return picked.sort((a, b) => b.market.score - a.market.score);
+            return picked.sort((a, b) => b.market.score - a.market.score).slice(0, 6);
+        }
+
+        function candidateOrFallback(allMarkets, chosenType, fallback) {
+            return allMarkets.find(mk => mk.type !== chosenType) || fallback;
         }
 
         function renderBankerCarousel() {
