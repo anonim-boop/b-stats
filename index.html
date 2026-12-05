@@ -2032,123 +2032,154 @@
 
             const totalXG = +(es.homeXG + es.awayXG).toFixed(2);
             const combinedXGC = +(xgcH + xgcA).toFixed(2);
+            const xgGap = +(es.homeXG - es.awayXG).toFixed(2);
+            const absXgGap = Math.abs(xgGap);
             const isBalanced1x2 = Math.abs(oddHome - oddAway) <= 0.95 || oddDraw <= 3.55;
-            const favSide = oddHome <= oddAway ? home : away;
-            const favXG = oddHome <= oddAway ? es.homeXG : es.awayXG;
+            const isHomeFav = oddHome <= oddAway;
+            const favSide = isHomeFav ? home : away;
+            const favXG = isHomeFav ? es.homeXG : es.awayXG;
+            const dogXG = isHomeFav ? es.awayXG : es.homeXG;
             const favOdd = Math.min(oddHome, oddAway);
 
             const candidates = [];
 
-            // 1. OVER GOALS (Total Over 2.0 / Over 2.5)
-            const overGoalScore =
-                (totalXG >= 2.65 ? 92 : totalXG >= 2.25 ? 87 : 74) +
-                (combinedXGC >= 2.35 ? 4 : 0) -
-                (totalXG < 1.95 ? 14 : 0);
-            const overGoalLine = totalXG >= 2.75 ? "Over 2.5 Goals" : "Over 2.0 Asian Goal Line";
-            const overGoalProb = Math.min(96, Math.max(76, Math.round(overGoalScore)));
-            candidates.push({
-                type: "OVER_GOALS",
-                label: "Over Goals",
-                pick: overGoalLine,
-                prob: overGoalProb,
-                score: overGoalScore,
-                reason: `Est. total xG ${totalXG} (${es.homeXG} vs ${es.awayXG}) & xGC gabungan ${combinedXGC}`
-            });
-
-            // 2. BTTS (Both Teams to Score Yes)
-            const bttsSymmetry = Math.min(es.homeXG, es.awayXG) / Math.max(0.4, Math.max(es.homeXG, es.awayXG));
-            const bttsScore =
-                (es.homeXG >= 1.25 && es.awayXG >= 1.10 ? 91 : (es.homeXG >= 1.05 && es.awayXG >= 0.95 ? 84 : 68)) +
-                (bttsSymmetry * 6) +
-                (isBalanced1x2 ? 3 : -4);
-            const bttsProb = Math.min(95, Math.max(74, Math.round(bttsScore)));
-            candidates.push({
-                type: "BTTS",
-                label: "BTTS Yes",
-                pick: "BTTS - Yes",
-                prob: bttsProb,
-                score: bttsScore,
-                reason: `xG dua kubu ${es.homeXG} vs ${es.awayXG} & keseimbangan serangan ${(bttsSymmetry * 100).toFixed(0)}%`
-            });
-
-            // 3. CORNER OVER (Tendangan Sudut Over)
-            const cornerRaw = item.market_22?.corner || `Over ${ach.estCorners} Corners`;
-            const cornerScore =
-                (ach.estCorners >= 10.5 ? 91 : ach.estCorners >= 9.3 ? 86 : 75) +
-                ((ach.homeAtt + ach.awayAtt) >= 115 ? 4 : 0);
-            const cornerProb = Math.min(95, Math.max(75, Math.round(cornerScore)));
-            candidates.push({
-                type: "CORNER_OVER",
-                label: "Corner Over",
-                pick: cornerRaw,
-                prob: cornerProb,
-                score: cornerScore,
-                reason: `Proyeksi ~${ach.estCorners} sudut (${home} ~${ach.homeCorners} vs ${away} ~${ach.awayCorners})`
-            });
-
-            // 4. OVER PERSONAL (Over Gol Tim Dominan)
+            // 1. OVER PERSONAL (Over Gol Tim Dominan)
             const personalScore =
-                (favXG >= 1.85 && favOdd <= 1.75 ? 93 : (favXG >= 1.50 && favOdd <= 2.15 ? 85 : 67)) +
-                ((motH + motA) >= 192 ? 2 : 0);
+                (favXG >= 1.90 && favOdd <= 1.70 ? 94 : (favXG >= 1.50 && favOdd <= 2.15 ? 87 : 68)) +
+                (absXgGap >= 0.65 ? 3 : -2);
             const personalPick = favXG >= 1.95 ? `${favSide} Over 1.5 Team Goals` : `${favSide} Over 1.0 Team Goal`;
-            const personalProb = Math.min(96, Math.max(75, Math.round(personalScore)));
+            const personalProb = Math.min(97, Math.max(76, Math.round(personalScore)));
             candidates.push({
                 type: "OVER_PERSONAL",
                 label: "Over Personal",
                 pick: personalPick,
                 prob: personalProb,
                 score: personalScore,
-                reason: `Proyeksi xG ${favSide} ${favXG} dengan odds 1X2 ${favOdd}`
+                reason: `xG ${favSide} ${favXG} vs lawan ${dogXG} (Odds 1X2 ${favOdd})`
             });
 
-            // 5. TOTAL ASIA (Asian Goal Line / Total Asia)
-            const asiaLine = totalXG >= 2.6 ? "Total Asia Over 2.5" : (totalXG <= 1.95 ? "Total Asia Under 2.5" : "Total Asia Over 2.0");
-            const asiaScore =
-                (totalXG >= 2.2 && totalXG <= 2.8 ? 89 : (totalXG < 1.95 ? 86 : 76)) +
-                (combinedXGC >= 2.2 ? 3 : 0);
-            const asiaProb = Math.min(95, Math.max(75, Math.round(asiaScore)));
+            // 2. CORNER OVER (Tendangan Sudut)
+            const cornerRaw = item.market_22?.corner || `Over ${ach.estCorners} Corners`;
+            const cornerScore =
+                (ach.estCorners >= 10.2 ? 93 : (ach.estCorners >= 9.0 ? 87 : 75)) +
+                ((ach.homeAtt + ach.awayAtt) >= 112 ? 3 : 0);
+            const cornerProb = Math.min(96, Math.max(75, Math.round(cornerScore)));
             candidates.push({
-                type: "TOTAL_ASIA",
-                label: "Total Asia",
-                pick: asiaLine,
-                prob: asiaProb,
-                score: asiaScore,
-                reason: `Kalibrasi garis Asia terhadap xG total ${totalXG} dan kebocoran xGC ${combinedXGC}`
+                type: "CORNER_OVER",
+                label: "Corner Over",
+                pick: cornerRaw,
+                prob: cornerProb,
+                score: cornerScore,
+                reason: `Est. ~${ach.estCorners} sudut (${home} ~${ach.homeCorners} vs ${away} ~${ach.awayCorners})`
             });
 
-            // 6. KARTU KUNING (Over Cards / Yellow Cards)
+            // 3. KARTU KUNING (Yellow Cards)
             const cardsRaw = item.market_22?.cards || "Over 3.5 Cards";
-            const isHighTension =
-                isBalanced1x2 ||
-                item.category.toLowerCase().includes("derby") ||
-                item.match.toLowerCase().includes("vs") && (motH + motA) >= 191;
+            const isHighTension = isBalanced1x2 || ((motH + motA) >= 191 && favOdd >= 1.45);
             const cardsScore =
-                (isHighTension ? 88 : 74) +
-                (oddDraw <= 3.45 ? 4 : 0) -
-                (favOdd < 1.35 ? 10 : 0);
-            const cardsProb = Math.min(94, Math.max(73, Math.round(cardsScore)));
+                (isHighTension ? 91 : 73) +
+                (oddDraw <= 3.45 ? 3 : 0) -
+                (favOdd < 1.35 ? 12 : 0);
+            const cardsProb = Math.min(95, Math.max(74, Math.round(cardsScore)));
             candidates.push({
                 type: "YELLOW_CARDS",
                 label: "Kartu Kuning",
                 pick: `${cardsRaw} (Kartu Kuning)`,
                 prob: cardsProb,
                 score: cardsScore,
-                reason: `Intensitas duel & selisih odds ${Math.abs(oddHome - oddAway).toFixed(2)} memicu pelanggaran`
+                reason: `Intensitas laga & selisih odds ${Math.abs(oddHome - oddAway).toFixed(2)}`
             });
 
-            // 7. UNDER TOTAL (Under Goals saat xG / tempo rendah)
-            const underScore =
-                (totalXG <= 1.95 ? 92 : (totalXG <= 2.20 && combinedXGC <= 2.25 ? 85 : 62)) +
-                (oddDraw <= 3.35 ? 4 : 0);
-            const underLine = totalXG <= 1.85 ? "Under 2.5 Total Goals" : "Under 3.5 Total Goals";
-            const underProb = Math.min(95, Math.max(74, Math.round(underScore)));
+            // 4. HDP (Asian Handicap sesuai selisih xG & bursa)
+            const hdpLine = favOdd <= 1.35
+                ? `${favSide} -1.25 HDP`
+                : (favOdd <= 1.65 ? `${favSide} -0.75 HDP` : `${favSide} -0.25 HDP`);
+            const hdpScore =
+                (absXgGap >= 0.75 && favOdd <= 1.75 ? 93 : (absXgGap >= 0.35 && favOdd <= 2.15 ? 86 : 67)) +
+                (isHomeFav ? 2 : 0);
+            const hdpProb = Math.min(97, Math.max(75, Math.round(hdpScore)));
             candidates.push({
-                type: "UNDER_TOTAL",
-                label: "Under Total",
-                pick: underLine,
-                prob: underProb,
-                score: underScore,
-                reason: `Est. total xG rendah ${totalXG} & pertahanan xGC ${xgcH} vs ${xgcA}`
+                type: "HDP",
+                label: "HDP",
+                pick: hdpLine,
+                prob: hdpProb,
+                score: hdpScore,
+                reason: `Selisih xG ${absXgGap.toFixed(2)} (${es.homeXG} vs ${es.awayXG}) & garis HDP`
+            });
+
+            // 5. TOTAL ASIA (Over/Under Asia berdasarkan total xG & kebocoran xGC)
+            const isLowScoringProfile = totalXG <= 2.05 || combinedXGC <= 2.25;
+            const asiaLine = isLowScoringProfile
+                ? "Total Asia Under 2.5"
+                : (totalXG >= 2.70 ? "Total Asia Over 2.5" : "Total Asia Over 2.0");
+            const asiaScore =
+                (isLowScoringProfile ? 91 : (totalXG >= 2.25 ? 88 : 79)) +
+                (Math.abs(totalXG - 2.35) >= 0.35 ? 3 : 0);
+            const asiaProb = Math.min(96, Math.max(76, Math.round(asiaScore)));
+            candidates.push({
+                type: "TOTAL_ASIA",
+                label: "Total Asia",
+                pick: asiaLine,
+                prob: asiaProb,
+                score: asiaScore,
+                reason: `Total xG ${totalXG} & kebocoran pertahanan xGC ${combinedXGC}`
+            });
+
+            // 6. OVER / UNDER GOL TOTAL (selektif: hanya kuat jika xG tinggi atau xG rendah)
+            const overGoalScore = totalXG >= 2.65 ? 90 : (totalXG >= 2.25 ? 83 : 66);
+            const overGoalLine = totalXG >= 2.75 ? "Over 2.5 Goals" : "Over 2.0 Asian Goal Line";
+            const overGoalProb = Math.min(96, Math.max(75, Math.round(overGoalScore)));
+            candidates.push({
+                type: "OVER_GOALS",
+                label: "Over/Under Gol",
+                pick: overGoalLine,
+                prob: overGoalProb,
+                score: overGoalScore,
+                reason: `Proyeksi gol total ${totalXG} xG (${es.homeXG} + ${es.awayXG})`
+            });
+
+            // 7. BTTS (selektif: hanya kuat jika kedua kubu sama-sama tajam & berimbang)
+            const bttsSymmetry = Math.min(es.homeXG, es.awayXG) / Math.max(0.4, Math.max(es.homeXG, es.awayXG));
+            const bttsScore =
+                (es.homeXG >= 1.30 && es.awayXG >= 1.15 && bttsSymmetry >= 0.72 ? 90 : (es.homeXG >= 1.10 && es.awayXG >= 1.00 ? 82 : 63)) +
+                (isBalanced1x2 ? 3 : -6);
+            const bttsProb = Math.min(95, Math.max(74, Math.round(bttsScore)));
+            candidates.push({
+                type: "BTTS",
+                label: "BTTS",
+                pick: "BTTS - Yes",
+                prob: bttsProb,
+                score: bttsScore,
+                reason: `xG dua tim ${es.homeXG} vs ${es.awayXG} (simetri ${(bttsSymmetry * 100).toFixed(0)}%)`
+            });
+
+            // 8. MURNI WIN (1X2 Straight Win saat favorit dominan & selisih odds/xG jelas)
+            const pureWinScore =
+                (favOdd <= 1.55 && absXgGap >= 0.85 ? 93 : (favOdd <= 1.95 && absXgGap >= 0.45 ? 85 : 65)) +
+                (isHomeFav ? 2 : 0);
+            const pureWinProb = Math.min(97, Math.max(75, Math.round(pureWinScore)));
+            candidates.push({
+                type: "PURE_WIN",
+                label: "Murni Win",
+                pick: `${favSide} Murni Win`,
+                prob: pureWinProb,
+                score: pureWinScore,
+                reason: `Dominasi ${favSide} (Odds ${favOdd}, selisih xG +${absXgGap.toFixed(2)})`
+            });
+
+            // 9. DOUBLE CHANGE (1X atau X2 saat laga ketat / rawan seri / tandang aman)
+            const dcCode = isHomeFav ? "1X (Home / Draw)" : "X2 (Away / Draw)";
+            const dcScore =
+                (isBalanced1x2 || (favOdd >= 1.75 && favOdd <= 2.35) ? 92 : (favOdd <= 1.70 ? 88 : 74)) +
+                (oddDraw <= 3.55 ? 2 : 0);
+            const dcProb = Math.min(97, Math.max(77, Math.round(dcScore)));
+            candidates.push({
+                type: "DOUBLE_CHANCE",
+                label: "Double Change",
+                pick: `${favSide} ${dcCode}`,
+                prob: dcProb,
+                score: dcScore,
+                reason: `Proteksi menang/imbang ${favSide} (Odds 1X2: ${item.odds_1x2})`
             });
 
             return candidates.sort((a, b) => b.score - a.score);
@@ -2176,19 +2207,22 @@
 
             const picked = [];
             const usedMatchIds = new Set();
+            const usedMarketTypes = new Set();
 
-            // Ambil 6 teratas berpeluang tertinggi berdasarkan data dengan variasi pasar (hindari tipe pasar sama berturut-turut)
+            // Prioritas 1: pilih 6 match skor tertinggi dengan tipe market berbeda-beda & tidak berurutan sama
             for (const entry of scoredMatches) {
                 if (picked.length >= 6) break;
                 if (usedMatchIds.has(entry.matchItem.id)) continue;
 
                 const prevType = picked.length > 0 ? picked[picked.length - 1].market.type : null;
                 const chosenMarket =
+                    entry.allMarkets.find(mk => !usedMarketTypes.has(mk.type) && mk.type !== prevType && mk.score >= 82) ||
                     entry.allMarkets.find(mk => mk.type !== prevType && mk.score >= 82) ||
                     entry.allMarkets.find(mk => mk.type !== prevType) ||
                     entry.topMarket;
 
                 usedMatchIds.add(entry.matchItem.id);
+                usedMarketTypes.add(chosenMarket.type);
                 picked.push({
                     matchItem: entry.matchItem,
                     market: chosenMarket,
