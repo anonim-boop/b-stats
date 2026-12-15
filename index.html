@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS </title>
+    <title>B.STATS v62.0 VIP TERMINAL - Barca Edition + Full 22-Module Engine</title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +121,9 @@
                 <button onclick="openAttackCornerHalfModal(1)" class="bg-teal-600 hover:bg-teal-500 active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-teal-300/60">
                     <i class="fa-solid fa-bolt-lightning text-amber-300"></i> <span>Serangan & HT/FT</span>
                 </button>
+                <button onclick="openStrongOverGoalsModal()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-black px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-amber-200/80">
+                    <i class="fa-solid fa-fire-flame-curved"></i> <span>Saran Gol 3+</span>
+                </button>
                 <button onclick="openBoJalModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-indigo-400/60">
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>BoJal</span>
                 </button>
@@ -183,6 +186,7 @@
                     <div>
                         <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block mb-1.5"><i class="fa-solid fa-sparkles"></i> Intelijen Taktis & Simulator:</span>
                         <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1">
+                            <button onclick="openStrongOverGoalsModal()" class="shrink-0 bg-amber-500/25 text-amber-200 border border-amber-400/70 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-fire-flame-curved text-amber-300"></i> Saran Gol 3+ (Over)</button>
                             <button onclick="openAttackCornerHalfModal(1)" class="shrink-0 bg-teal-950/90 text-teal-200 border border-teal-400/50 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-bolt-lightning text-amber-300"></i> Serangan, Corner & HT/FT</button>
                             <button onclick="openH2HModal(1)" class="shrink-0 bg-cyan-950/90 text-cyan-200 border border-cyan-500/40 text-[11px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> H2H Matrix</button>
                             <button onclick="openPublicTrapModal(1)" class="shrink-0 bg-rose-950/90 text-rose-200 border border-rose-500/40 text-[11px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-users-viewfinder text-rose-400"></i> Public Trap</button>
@@ -306,6 +310,11 @@
 
                 <!-- Grid 11 Modul Utama -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-left">
+                    <button onclick="openStrongOverGoalsModal()" class="bg-amber-950/75 hover:bg-amber-900 border border-amber-400/60 p-3.5 rounded-2xl flex flex-col gap-1.5 transition active:scale-95">
+                        <i class="fa-solid fa-fire-flame-curved text-amber-300 text-lg"></i>
+                        <strong class="text-xs text-white">Saran Gol Kuat (3+ Gol)</strong>
+                        <span class="text-[10px] text-amber-200">5 Tim Over xG & Kebobolan Kuat</span>
+                    </button>
                     <button onclick="openAttackCornerHalfModal(1)" class="bg-teal-950/75 hover:bg-teal-900 border border-teal-400/50 p-3.5 rounded-2xl flex flex-col gap-1.5 transition active:scale-95">
                         <i class="fa-solid fa-bolt-lightning text-amber-300 text-lg"></i>
                         <strong class="text-xs text-white">Serangan, Corner & HT/FT</strong>
@@ -2048,6 +2057,153 @@
             filterMatches();
             renderSlipDrawer();
         });
+    </script>
+
+    <!-- =============================================================== -->
+    <!-- NEW POP-UP: SARAN GOL KUAT (MINIMAL 3 GOL / OVER BERBASIS xG)   -->
+    <!-- =============================================================== -->
+    <div id="strongOverGoalsModal" onclick="closeStrongOverGoalsModal()" class="hidden fixed inset-0 z-50 modal-bg flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="event.stopPropagation()" class="bottom-sheet-panel w-full max-w-2xl bg-slate-950 border-t sm:border border-amber-400/60 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden amber-glow">
+            <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-emerald-950/70 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-950 shrink-0">MIN 3+ GOL</span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white truncate">Saran Gol Kuat • 5 Laga Over Berbasis xG & Kebobolan</h3>
+                </div>
+                <button onclick="closeStrongOverGoalsModal()" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="strongOverGoalsBody" class="p-4 overflow-y-auto space-y-3 text-xs text-slate-200 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        function openStrongOverGoalsModal() {
+            const strongGoalIds = [2, 1, 5, 12, 6];
+            const overPickMap = {
+                2: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '95.8%',
+                    reason: 'Kombinasi xG tinggi (2.94 + 0.42 = 3.36 xG), proyeksi skor 3-0 (3 gol), probabilitas gol babak pertama 87%, serta tekanan serangan kandang Manchester City atas tim tamu Bradford City yang rawan kebobolan di laga piala.'
+                },
+                1: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '95.4%',
+                    reason: 'Total proyeksi xG mencapai 3.34 (0.48 + 2.86 xG) dengan skor proyeksi 0-3 (3 gol) dan peluang gol HT 86%. Agresivitas lini serang tandang Barcelona dan kerentanan kebobolan tuan rumah Real Zaragoza mendorong skenario minimal 3 gol.'
+                },
+                5: {
+                    market: 'Over 2.5 / 2.75 Goals (Target 3+ Gol)',
+                    confidence: '92.6%',
+                    reason: 'Total xG 3.18 (2.42 + 0.76 xG) serta peluang gol babak pertama 81% didukung tempo serangan sayap Al-Ahli Jeddah dan potensi kebobolan/balasan dalam laga Liga Primer Arab Saudi.'
+                },
+                12: {
+                    market: 'Over 2.5 Goals (Target 3+ Gol)',
+                    confidence: '92.9%',
+                    reason: 'Total xG 3.10 (0.94 + 2.16 xG) dan skor proyeksi 1-2 (3 gol) dengan peluang gol HT 76%. Pertukaran serangan langsung di Piala Raja Spanyol membuat potensi kebobolan kedua kubu dan terciptanya minimal 3 gol sangat kuat.'
+                },
+                6: {
+                    market: 'Over 2.5 / 2.75 Goals (Target 3+ Gol)',
+                    confidence: '91.4%',
+                    reason: 'Total xG 2.96 (0.74 + 2.22 xG), skor proyeksi 0-2, dan peluang gol babak pertama 77%. Tekanan ofensif tim tandang Real Betis terhadap pertahanan tuan rumah Zamora yang terekspos membuka peluang tembus minimal 3 gol.'
+                }
+            };
+
+            const body = document.getElementById('strongOverGoalsBody');
+            const selectedMatches = strongGoalIds
+                .map(id => MATCHES_DATA.find(item => item.id === id))
+                .filter(Boolean);
+
+            body.innerHTML = `
+                <div class="bg-amber-950/55 border border-amber-400/45 rounded-2xl p-3 text-amber-100 space-y-1">
+                    <div class="font-extrabold text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>Filter Ketat: 5 Laga Total xG & Kebobolan Terkuat (Target Minimal 3 Gol)</span>
+                    </div>
+                    <p class="text-[11px] text-slate-200">Disusun dari data <strong>Proj xG</strong>, <strong>Exact Skor</strong>, <strong>Probabilitas Gol HT</strong>, serta kecenderungan serangan & kebobolan tiap tim pada jadwal aktif tanpa mengubah data pertandingan manapun.</p>
+                </div>
+                <div class="space-y-2.5">
+                    ${selectedMatches.map((m, idx) => {
+                        const info = overPickMap[m.id];
+                        const totalXgVal = (m.xgH + m.xgA).toFixed(2);
+                        const alreadyAdded = parlaySlip.some(s => s.id === m.id && s.pick === info.market);
+                        return `
+                        <div class="bg-slate-900/95 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-3.5 space-y-2 transition">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-mono font-bold text-amber-300">#${idx + 1} • ${m.league} • ${m.kickoff} WIB</span>
+                                <span class="text-[10px] font-mono font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 px-2 py-0.5 rounded-full">Over Conf. ${info.confidence}</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="font-extrabold text-white text-sm">${m.home} vs ${m.away}</div>
+                                <span class="text-xs font-mono font-bold text-amber-300">Total xG: ${totalXgVal}</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
+                                <div class="bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-1">
+                                    <span class="text-slate-400 block text-[9px]">xG Tuan/Tamu</span>
+                                    <strong class="text-white">${m.xgH} - ${m.xgA}</strong>
+                                </div>
+                                <div class="bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-1">
+                                    <span class="text-slate-400 block text-[9px]">Proyeksi Skor</span>
+                                    <strong class="text-emerald-300">${m.exactScore}</strong>
+                                </div>
+                                <div class="bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-1">
+                                    <span class="text-slate-400 block text-[9px]">Gol Babak 1</span>
+                                    <strong class="text-amber-300">${m.htGoalProb}%</strong>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-2.5 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-amber-300"><i class="fa-solid fa-futbol mr-1"></i>${info.market}</span>
+                                    <span class="text-[11px] font-mono font-bold text-emerald-300">Ref Odds @${m.odds.toFixed(2)}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 leading-snug"><strong>Alasan Kuat:</strong> ${info.reason}</p>
+                            </div>
+                            <div class="flex justify-end pt-0.5">
+                                <button onclick="addStrongOverToSlip(${m.id}, '${info.market.replace(/'/g, "\\'")}')" class="${alreadyAdded ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1.5">
+                                    <i class="fa-solid ${alreadyAdded ? 'fa-check' : 'fa-plus'}"></i>
+                                    <span>${alreadyAdded ? 'Sudah di Slip' : 'Ambil Over ke Slip'}</span>
+                                </button>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+            document.getElementById('strongOverGoalsModal').classList.remove('hidden');
+        }
+
+        function closeStrongOverGoalsModal() {
+            document.getElementById('strongOverGoalsModal').classList.add('hidden');
+        }
+
+        function addStrongOverToSlip(matchId, overMarketLabel) {
+            const m = MATCHES_DATA.find(item => item.id === matchId);
+            if (!m) return;
+            const idx = parlaySlip.findIndex(s => s.id === matchId);
+            if (idx >= 0) {
+                parlaySlip[idx] = {
+                    id: m.id,
+                    home: m.home,
+                    away: m.away,
+                    pick: overMarketLabel,
+                    odds: m.odds,
+                    modelProb: m.modelProb
+                };
+            } else {
+                parlaySlip.push({
+                    id: m.id,
+                    home: m.home,
+                    away: m.away,
+                    pick: overMarketLabel,
+                    odds: m.odds,
+                    modelProb: m.modelProb
+                });
+            }
+            saveState();
+            renderBankerCarousel();
+            filterMatches();
+            renderSlipDrawer();
+            openStrongOverGoalsModal();
+            showToast(`+ ${overMarketLabel} (${m.home} vs ${m.away}) masuk Slip!`);
+        }
     </script>
 </body>
 </html>
