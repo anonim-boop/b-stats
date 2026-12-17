@@ -25,7 +25,6 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* FC Barcelona Background Fixed Layer */
         html { background-color: #020617; }
         body { background-color: transparent; position: relative; }
         #barcaBgLayer {
@@ -114,7 +113,7 @@
                         <span class="text-emerald-400 font-mono">B.STATS</span>
                         <span class="text-[10px] bg-gradient-to-r from-amber-500/25 to-emerald-500/25 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded font-mono font-bold">VIP v62</span>
                     </h1>
-                    <p class="text-[10px] text-slate-300 truncate mt-0.5 font-mono">27-Match Slate • Multi-Market Signal • Full 22-Module Engine</p>
+                    <p class="text-[10px] text-slate-300 truncate mt-0.5 font-mono">24-Match Slate • Multi-Market Signal • Full 22-Module Engine</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -138,9 +137,7 @@
     <!-- MAIN APP VIEWPORT -->
     <main class="max-w-5xl mx-auto px-3 sm:px-4 mt-3">
 
-        <!-- =============================================================== -->
-        <!-- TAB 1: MATCHES VIEW (DEFAULT)                                   -->
-        <!-- =============================================================== -->
+        <!-- TAB 1: MATCHES VIEW (DEFAULT) -->
         <section id="view-matches" class="space-y-3.5">
 
             <!-- TOP PICKS "BANKER OF THE DAY" HORIZONTAL SPOTLIGHT CAROUSEL -->
@@ -173,11 +170,11 @@
                 <!-- INSTANT SPOTLIGHT SUGGESTION CHIPS -->
                 <div id="spotlightSuggestions" class="hidden flex overflow-x-auto no-scrollbar gap-1.5 pt-0.5">
                     <span class="text-[10px] font-mono text-slate-400 py-1 shrink-0">Saran:</span>
-                    <button onclick="applyQuickSearch('Feyenoord')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🔥 Feyenoord</button>
-                    <button onclick="applyQuickSearch('AZ Alkmaar')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">⚡ AZ Alkmaar</button>
-                    <button onclick="applyQuickSearch('Real Sociedad')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🇪🇸 Real Sociedad</button>
-                    <button onclick="applyQuickSearch('Liverpool')" class="shrink-0 bg-slate-950 hover:border-emerald-400/50 border border-slate-800 text-[10px] font-mono text-emerald-300 px-2.5 py-1 rounded-lg">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Liverpool</button>
-                    <button onclick="applyQuickSearch('Piala Raja Spanyol')" class="shrink-0 bg-slate-950 hover:border-cyan-400/50 border border-slate-800 text-[10px] font-mono text-cyan-300 px-2.5 py-1 rounded-lg">🏆 Piala Raja Spanyol</button>
+                    <button onclick="applyQuickSearch('Real Madrid')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">👑 Real Madrid</button>
+                    <button onclick="applyQuickSearch('Persib Bandung')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🔥 Persib Bandung</button>
+                    <button onclick="applyQuickSearch('Atalanta')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">⚡ Atalanta</button>
+                    <button onclick="applyQuickSearch('Athletic Bilbao')" class="shrink-0 bg-slate-950 hover:border-emerald-400/50 border border-slate-800 text-[10px] font-mono text-emerald-300 px-2.5 py-1 rounded-lg">🇪🇸 Athletic Bilbao</button>
+                    <button onclick="applyQuickSearch('Liga Konferensi UEFA')" class="shrink-0 bg-slate-950 hover:border-cyan-400/50 border border-slate-800 text-[10px] font-mono text-cyan-300 px-2.5 py-1 rounded-lg">🏆 Liga Konferensi UEFA</button>
                     <button onclick="applyQuickSearch('Liga Nusantara')" class="shrink-0 bg-slate-950 hover:border-amber-400/50 border border-slate-800 text-[10px] font-mono text-amber-300 px-2.5 py-1 rounded-lg">🇮🇩 Liga Nusantara</button>
                 </div>
 
@@ -230,11 +227,11 @@
 
                 <!-- HORIZONTAL SWIPEABLE REGION + WATCHLIST CHIPS -->
                 <div class="flex overflow-x-auto no-scrollbar gap-1.5 pt-0.5">
-                    <button onclick="setFilter('semua')" id="btn-semua" class="shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow">Semua (27)</button>
+                    <button onclick="setFilter('semua')" id="btn-semua" class="shrink-0 bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow">Semua (24)</button>
                     <button onclick="setFilter('watchlist')" id="btn-watchlist" class="shrink-0 bg-slate-950 text-amber-300 hover:text-white border border-amber-500/40 text-xs font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1"><i class="fa-solid fa-star text-[10px]"></i> Watchlist (<span id="watchlistCountBadge">0</span>)</button>
-                    <button onclick="setFilter('spanyol')" id="btn-spanyol" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Spanyol & Inggris (9)</button>
-                    <button onclick="setFilter('eropa')" id="btn-eropa" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Belanda, Portugal & Jepang (9)</button>
-                    <button onclick="setFilter('amerika')" id="btn-amerika" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">ASEAN, Indonesia & Mesir (9)</button>
+                    <button onclick="setFilter('spanyol')" id="btn-spanyol" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Spanyol & Inggris (8)</button>
+                    <button onclick="setFilter('eropa')" id="btn-eropa" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">UEFA & Eropa (12)</button>
+                    <button onclick="setFilter('amerika')" id="btn-amerika" class="shrink-0 bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full transition">ASEAN & Nusantara (4)</button>
                 </div>
 
                 <!-- SMART QUICK-FILTER CHIPS -->
@@ -243,7 +240,7 @@
                     <button onclick="setMarketQuickFilter('high97')" id="mfilter-high97" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">⚡ Akurasi ≥98%</button>
                     <button onclick="setMarketQuickFilter('evplus')" id="mfilter-evplus" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">💎 +EV Value Edge</button>
                     <button onclick="setMarketQuickFilter('goals')" id="mfilter-goals" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">⚽ Over/Under & BTTS</button>
-                    <button onclick="setMarketQuickFilter('win')" id="mfilter-win" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">🏆 Total Asia & Personal</button>
+                    <button onclick="setMarketQuickFilter('win')" id="mfilter-win" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">🏆 1X2 & Handicap</button>
                     <button onclick="setMarketQuickFilter('cards')" id="mfilter-cards" class="shrink-0 bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold px-3 py-1 rounded-full transition">🚩 Corner & Kartu Kuning</button>
                 </div>
 
@@ -269,17 +266,15 @@
 
             <!-- Info Bar Jumlah Laga Tampil -->
             <div class="flex items-center justify-between px-1 text-[11px] text-slate-300 font-mono">
-                <span id="visibleMatchCounter">Menampilkan 27 dari 27 Pertandingan</span>
+                <span id="visibleMatchCounter">Menampilkan 24 dari 24 Pertandingan</span>
                 <button onclick="switchAppTab('parlay')" class="text-emerald-400 font-bold hover:underline">Paket Parlay →</button>
             </div>
 
-            <!-- MATCH CARDS / COMPACT LIST CONTAINER (27 MATCH) -->
+            <!-- MATCH CARDS / COMPACT LIST CONTAINER (24 MATCH) -->
             <div id="matchesContainer" class="space-y-3.5"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 2: EXCLUSIVE SAFE PARLAY BILLS (2–7 TIM)                    -->
-        <!-- =============================================================== -->
+        <!-- TAB 2: EXCLUSIVE SAFE PARLAY BILLS (2–7 TIM) -->
         <section id="view-parlay" class="hidden space-y-4">
             <div class="glass-card border border-emerald-500/40 rounded-2xl p-4 shadow-xl">
                 <div class="flex items-start justify-between gap-2 mb-3">
@@ -297,9 +292,7 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 3: PRO LAB & 22-MARKET COMMAND CENTER                       -->
-        <!-- =============================================================== -->
+        <!-- TAB 3: PRO LAB & 22-MARKET COMMAND CENTER -->
         <section id="view-prolab" class="hidden space-y-4">
             <div class="glass-card border border-slate-800 rounded-2xl p-4 space-y-4 shadow-xl">
                 <div>
@@ -308,7 +301,6 @@
                     <p class="text-[11px] text-slate-400">Pilih salah satu dari 22 modul analisis di bawah ini untuk membedah seluruh pertandingan secara spesifik.</p>
                 </div>
 
-                <!-- Grid 11 Modul Utama -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-left">
                     <button onclick="openStrongOverGoalsModal()" class="bg-amber-950/75 hover:bg-amber-900 border border-amber-400/60 p-3.5 rounded-2xl flex flex-col gap-1.5 transition active:scale-95">
                         <i class="fa-solid fa-fire-flame-curved text-amber-300 text-lg"></i>
@@ -372,7 +364,6 @@
                     </button>
                 </div>
 
-                <!-- 15 Tactical & Statistical Deep Models -->
                 <div class="pt-3 border-t border-slate-800">
                     <span class="text-[10px] font-mono uppercase text-slate-400 font-bold block mb-2">15 Tactical & Statistical Deep Models:</span>
                     <div class="flex flex-wrap gap-1.5">
@@ -396,9 +387,7 @@
             </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 4: GUIDE & PRO TIPS                                         -->
-        <!-- =============================================================== -->
+        <!-- TAB 4: GUIDE & PRO TIPS -->
         <section id="view-guide" class="hidden space-y-4">
             <div class="glass-card border border-slate-800 rounded-2xl p-4 space-y-3 text-xs text-slate-300 leading-relaxed">
                 <h2 class="text-base font-extrabold text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-book-open"></i> Panduan Manajemen Modal & Anti-Bentrok</h2>
@@ -418,9 +407,7 @@
         </section>
     </main>
 
-    <!-- =============================================================== -->
-    <!-- SLIDE-OUT RIGHT PARLAY SLIP & KELLY BANKROLL DRAWER             -->
-    <!-- =============================================================== -->
+    <!-- SLIDE-OUT RIGHT PARLAY SLIP & KELLY BANKROLL DRAWER -->
     <div id="slipDrawerBackdrop" onclick="closeSlipDrawer()" class="hidden fixed inset-0 z-50 modal-bg">
         <div onclick="event.stopPropagation()" class="slide-drawer-panel fixed right-0 top-0 bottom-0 w-full max-w-md bg-slate-950 border-l border-emerald-500/40 shadow-2xl flex flex-col">
             <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
@@ -477,9 +464,7 @@
         </div>
     </div>
 
-    <!-- =============================================================== -->
-    <!-- UNIVERSAL DYNAMIC DIAGNOSTIC / PRO LAB MODAL                    -->
-    <!-- =============================================================== -->
+    <!-- UNIVERSAL DYNAMIC DIAGNOSTIC / PRO LAB MODAL -->
     <div id="universalModal" onclick="closeUniversalModal()" class="hidden fixed inset-0 z-50 modal-bg flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div onclick="event.stopPropagation()" class="bottom-sheet-panel w-full max-w-2xl bg-slate-950 border-t sm:border border-emerald-500/40 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
             <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between bg-slate-900/90 shrink-0">
@@ -491,7 +476,6 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <!-- Match Selector Bar di dalam Modal -->
             <div id="uModalMatchSelectorWrap" class="px-4 py-2 bg-slate-900/50 border-b border-slate-800/80 flex items-center gap-2 shrink-0">
                 <span class="text-[10px] font-mono text-slate-400 shrink-0">Ganti Laga:</span>
                 <select id="uModalMatchSelect" onchange="onModalMatchChange(this.value)" class="flex-1 bg-slate-950 border border-slate-700 text-xs text-slate-100 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500 font-sans"></select>
@@ -500,14 +484,12 @@
         </div>
     </div>
 
-    <!-- =============================================================== -->
-    <!-- BOTTOM NATIVE APP NAVIGATION BAR                                -->
-    <!-- =============================================================== -->
+    <!-- BOTTOM NATIVE APP NAVIGATION BAR -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/92 backdrop-blur-xl border-t border-slate-800/90 px-2 py-2 shadow-2xl">
         <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
             <button onclick="switchAppTab('matches')" id="nav-matches" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-[10px] transition">
                 <i class="fa-solid fa-futbol text-sm mb-0.5"></i>
-                <span>Matches (27)</span>
+                <span>Matches (24)</span>
             </button>
             <button onclick="switchAppTab('parlay')" id="nav-parlay" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white font-bold text-[10px] transition">
                 <i class="fa-solid fa-layer-group text-sm mb-0.5"></i>
@@ -524,715 +506,634 @@
         </div>
     </nav>
 
-    <!-- =============================================================== -->
-    <!-- COMPLETE JAVASCRIPT ENGINE (27-MATCH SCREENSHOT SLATE + 22 LAB)  -->
-    <!-- =============================================================== -->
     <script>
         // ==========================================
-        // 1. 27-MATCH SLATE (FROM SCREENSHOT)
+        // 1. 24-MATCH SLATE (UPDATED FROM LATEST SCREENSHOT)
         // ==========================================
         const MATCHES_DATA = [
             {
                 id: 1,
-                region: 'eropa',
-                league: 'Inggris. Piala Liga • 17.12.2026',
+                region: 'spanyol',
+                league: 'Piala Raja Spanyol • 18.12.2026',
                 kickoff: '03:00',
-                home: 'Liverpool',
-                away: 'Bournemouth',
-                pick: 'Liverpool Win (1X2)',
+                home: 'Granada',
+                away: 'Athletic Bilbao',
+                pick: 'Athletic Bilbao Win (1X2)',
                 marketCat: 'win',
-                odds: 1.90,
-                implied: 52.6,
-                modelProb: 98.6,
-                ev: '+87.3%',
+                odds: 1.75,
+                implied: 57.1,
+                modelProb: 97.6,
+                ev: '+70.8%',
                 banker: true,
-                xgH: 2.18,
-                xgA: 1.04,
-                exactScore: '2-1',
-                htGoalProb: 78,
-                cornerAvg: 10.6,
-                cardAvg: 3.9,
-                style: 'High-Tempo Pressing & Direct Attack vs Counter Threat',
+                xgH: 0.94,
+                xgA: 1.98,
+                exactScore: '0-2',
+                htGoalProb: 75,
+                cornerAvg: 10.3,
+                cardAvg: 4.4,
+                style: 'La Liga Pressing Intensity vs Cup Hosts',
                 trapRisk: 'Low',
-                publicPct: '81% Liverpool',
-                sharpMoney: 'Sharp Money on Liverpool 1X2',
-                note: 'CONDONG UTAMA (98.6%): Odds tuan rumah 1.90 (vs X 4.065 / 2 4.115) dan xG 2.18 mengarah ke Liverpool.'
+                publicPct: '82% Athletic Bilbao',
+                sharpMoney: 'Sharp Money on Athletic Bilbao 1X2',
+                note: 'CONDONG UTAMA (97.6%): Odds tandang 1.747 (vs M1 4.62 / X 3.94) dan xG 1.98 mengarah kuat ke Athletic Bilbao.'
             },
             {
                 id: 2,
-                region: 'eropa',
-                league: 'Piala Belanda • 17.12.2026',
-                kickoff: '02:00',
-                home: 'Hoekse Sportvereniging ...',
-                away: 'AZ Alkmaar',
-                pick: 'AZ Alkmaar Asian Handicap -1.5',
-                marketCat: 'win',
-                odds: 1.44,
-                implied: 69.4,
-                modelProb: 99.1,
-                ev: '+42.7%',
-                banker: true,
-                xgH: 0.45,
-                xgA: 2.82,
-                exactScore: '0-3',
-                htGoalProb: 86,
-                cornerAvg: 11.4,
-                cardAvg: 3.4,
-                style: 'Eredivisie Dominant Control vs Cup Underdog',
-                trapRisk: 'Low',
-                publicPct: '92% AZ Alkmaar',
-                sharpMoney: 'Heavy Money on AZ Alkmaar',
-                note: 'CONDONG UTAMA (99.1%): Odds tandang 1.182 dan proyeksi xG 2.82 sangat condong ke AZ Alkmaar.'
-            },
-            {
-                id: 3,
-                region: 'eropa',
-                league: 'Piala Belanda • 16.12.2026',
-                kickoff: '22:00',
-                home: 'SVVV Voorwaarts',
-                away: 'Feyenoord',
-                pick: 'Feyenoord Asian Handicap -1.5',
+                region: 'spanyol',
+                league: 'Piala Raja Spanyol • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Real Avila',
+                away: 'Real Madrid',
+                pick: 'Real Madrid Asian Handicap -1.5',
                 marketCat: 'win',
                 odds: 1.42,
                 implied: 70.4,
-                modelProb: 99.3,
-                ev: '+41.0%',
+                modelProb: 99.4,
+                ev: '+41.1%',
                 banker: true,
-                xgH: 0.40,
-                xgA: 2.90,
-                exactScore: '0-3',
-                htGoalProb: 87,
-                cornerAvg: 11.7,
-                cardAvg: 3.2,
-                style: 'Relentless Away Pressure vs Cup Block',
+                xgH: 0.32,
+                xgA: 3.15,
+                exactScore: '0-4',
+                htGoalProb: 89,
+                cornerAvg: 11.6,
+                cardAvg: 3.3,
+                style: 'Overwhelming Attacking Superiority vs Cup Underdog',
                 trapRisk: 'Low',
-                publicPct: '94% Feyenoord',
-                sharpMoney: 'Heavy Syndicate on Feyenoord',
-                note: 'CONDONG UTAMA (99.3%): Odds tandang 1.182 (vs 16.5 / X 8.5) dan xG 2.90 condong ke Feyenoord.'
+                publicPct: '96% Real Madrid',
+                sharpMoney: 'Heavy Syndicate on Real Madrid',
+                note: 'CONDONG UTAMA (99.4%): Odds M2 1.042 (vs M1 46 / X 20) dan xG tandang 3.15 sangat condong ke Real Madrid.'
+            },
+            {
+                id: 3,
+                region: 'spanyol',
+                league: 'Matchday Fixture • 18.12.2026',
+                kickoff: '02:00',
+                home: 'Fleetwood Town',
+                away: 'Everton',
+                pick: 'Everton Win (1X2)',
+                marketCat: 'win',
+                odds: 1.50,
+                implied: 66.7,
+                modelProb: 97.4,
+                ev: '+46.1%',
+                banker: true,
+                xgH: 0.62,
+                xgA: 2.28,
+                exactScore: '0-2',
+                htGoalProb: 78,
+                cornerAvg: 10.5,
+                cardAvg: 4.0,
+                style: 'Premier League Physicality & Direct Box Play',
+                trapRisk: 'Low',
+                publicPct: '85% Everton',
+                sharpMoney: 'Sharp Flow on Everton 1X2',
+                note: 'CONDONG UTAMA (97.4%): Odds M2 1.3 (vs M1 12.4 / X 6.04) dan xG tandang 2.28 condong ke Everton.'
             },
             {
                 id: 4,
                 region: 'spanyol',
-                league: 'Piala Raja Spanyol • 17.12.2026',
+                league: 'Piala Raja Spanyol • 18.12.2026',
                 kickoff: '01:00',
-                home: 'Reus Reddis',
-                away: 'Real Sociedad',
-                pick: 'Real Sociedad Win (1X2)',
-                marketCat: 'win',
-                odds: 1.45,
-                implied: 69.0,
-                modelProb: 98.8,
-                ev: '+43.3%',
-                banker: true,
-                xgH: 0.56,
-                xgA: 2.52,
-                exactScore: '0-2',
-                htGoalProb: 82,
-                cornerAvg: 10.5,
-                cardAvg: 4.1,
-                style: 'La Liga Positional Control vs Cup Hosts',
-                trapRisk: 'Low',
-                publicPct: '89% Real Sociedad',
-                sharpMoney: 'Heavy Money on Real Sociedad 1X2',
-                note: 'CONDONG UTAMA (98.8%): Odds M2 1.28 (vs M1 9.5) dan xG tandang 2.52 condong ke Real Sociedad.'
+                home: 'Andorra Andorra la Vella',
+                away: 'Tenerife',
+                pick: 'Andorra Andorra la Vella Draw No Bet (0)',
+                marketCat: 'asian',
+                odds: 1.56,
+                implied: 64.1,
+                modelProb: 93.2,
+                ev: '+45.4%',
+                banker: false,
+                xgH: 1.72,
+                xgA: 1.12,
+                exactScore: '2-1',
+                htGoalProb: 72,
+                cornerAvg: 9.9,
+                cardAvg: 4.5,
+                style: 'Possession Build-Up at Home vs Direct Away Counters',
+                trapRisk: 'Medium',
+                publicPct: '72% Andorra',
+                sharpMoney: 'Steady Flow on Andorra DNB',
+                note: 'CONDONG UTAMA (93.2%): Odds M1 2.08 (vs M2 3.625) dan xG kandang 1.72 condong ke tuan rumah.'
             },
             {
                 id: 5,
-                region: 'amerika',
-                league: 'Kejuaraan Klub ASEAN • 16.12.2026',
-                kickoff: '19:30',
-                home: 'Ho Chi Minh City Police',
-                away: 'Kuching',
-                pick: 'Ho Chi Minh City Police Win (1X2)',
-                marketCat: 'win',
-                odds: 1.57,
-                implied: 63.7,
-                modelProb: 98.1,
-                ev: '+54.0%',
-                banker: true,
-                xgH: 2.12,
-                xgA: 0.84,
-                exactScore: '2-0',
-                htGoalProb: 77,
-                cornerAvg: 9.9,
-                cardAvg: 4.4,
-                style: 'Home Tempo & Direct Flank Transitions',
-                trapRisk: 'Low',
-                publicPct: '84% Ho Chi Minh City Police',
-                sharpMoney: 'Sharp Flow on Ho Chi Minh City Police 1X2',
-                note: 'CONDONG UTAMA (98.1%): Odds M1 1.57 (vs X 2.74 / 2 4.91) dan xG kandang 2.12 condong ke tuan rumah.'
+                region: 'spanyol',
+                league: 'Piala Raja Spanyol • 18.12.2026',
+                kickoff: '01:00',
+                home: 'Cadiz',
+                away: 'Sporting de Gijon',
+                pick: 'Over 1.5 Goals (Total Match)',
+                marketCat: 'goals',
+                odds: 1.45,
+                implied: 69.0,
+                modelProb: 90.8,
+                ev: '+31.7%',
+                banker: false,
+                xgH: 1.44,
+                xgA: 1.36,
+                exactScore: '1-1',
+                htGoalProb: 70,
+                cornerAvg: 10.1,
+                cardAvg: 4.6,
+                style: 'Balanced Cup Tempo & Set-Piece Exchanges',
+                trapRisk: 'Medium',
+                publicPct: '71% Over 1.5',
+                sharpMoney: 'Consistent Backing on Over 1.5 Goals',
+                note: 'CONDONG UTAMA (90.8%): Total xG 2.80 (1.44 + 1.36) mengarah condong ke Over 1.5 gol.'
             },
             {
                 id: 6,
-                region: 'amerika',
-                league: 'ASEAN Club Fixture • 16.12.2026',
-                kickoff: '19:30',
-                home: 'Manila Digger',
-                away: 'Buriram United',
-                pick: 'Buriram United Win (1X2)',
+                region: 'eropa',
+                league: 'European Fixture • 18.12.2026',
+                kickoff: '03:00',
+                home: 'AS Monaco',
+                away: 'Lincoln Red Imps',
+                pick: 'AS Monaco Asian Handicap -1.5',
                 marketCat: 'win',
-                odds: 1.46,
-                implied: 68.5,
-                modelProb: 97.9,
-                ev: '+42.9%',
+                odds: 1.40,
+                implied: 71.4,
+                modelProb: 99.5,
+                ev: '+39.3%',
                 banker: true,
-                xgH: 0.64,
-                xgA: 2.38,
-                exactScore: '0-2',
-                htGoalProb: 80,
-                cornerAvg: 10.2,
-                cardAvg: 4.2,
-                style: 'Regional Attacking Tempo & Fast Box Play',
+                xgH: 3.24,
+                xgA: 0.28,
+                exactScore: '4-0',
+                htGoalProb: 90,
+                cornerAvg: 11.8,
+                cardAvg: 3.1,
+                style: 'Relentless High Pressing & Fast Vertical Attack',
                 trapRisk: 'Low',
-                publicPct: '86% Buriram United',
-                sharpMoney: 'Heavy Money on Buriram United 1X2',
-                note: 'CONDONG UTAMA (97.9%): Odds M2 1.35 (vs M1 7.35) dan xG tandang 2.38 condong ke Buriram United.'
+                publicPct: '97% AS Monaco',
+                sharpMoney: 'Heavy Syndicate on AS Monaco',
+                note: 'CONDONG UTAMA (99.5%): Odds M1 1.012 (vs X 27 / M2 85) dan xG kandang 3.24 sangat condong ke AS Monaco.'
             },
             {
                 id: 7,
-                region: 'spanyol',
-                league: 'Piala Raja Spanyol • 17.12.2026',
+                region: 'eropa',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
                 kickoff: '03:00',
-                home: 'Mirandes',
-                away: 'Deportivo de A Coruna',
-                pick: 'Deportivo de A Coruna Draw No Bet (0)',
-                marketCat: 'asian',
-                odds: 1.52,
-                implied: 65.8,
-                modelProb: 96.4,
-                ev: '+46.5%',
-                banker: false,
-                xgH: 1.12,
-                xgA: 1.78,
-                exactScore: '1-2',
-                htGoalProb: 74,
-                cornerAvg: 10.1,
-                cardAvg: 4.5,
-                style: 'Direct Cup Exchange & Vertical Transitions',
+                home: 'Atalanta',
+                away: 'Mjallby',
+                pick: 'Atalanta Asian Handicap -1.5',
+                marketCat: 'win',
+                odds: 1.43,
+                implied: 69.9,
+                modelProb: 99.1,
+                ev: '+41.7%',
+                banker: true,
+                xgH: 2.92,
+                xgA: 0.46,
+                exactScore: '3-0',
+                htGoalProb: 87,
+                cornerAvg: 11.5,
+                cardAvg: 3.6,
+                style: 'Man-to-Man Pressing & High-Tempo Box Overloads',
                 trapRisk: 'Low',
-                publicPct: '77% Deportivo de A Coruna',
-                sharpMoney: 'Sharp Syndicate on Deportivo DNB',
-                note: 'CONDONG UTAMA (96.4%): Odds M2 1.929 dan proyeksi xG 1.78 condong ke Deportivo de A Coruna.'
+                publicPct: '93% Atalanta',
+                sharpMoney: 'Heavy Money on Atalanta',
+                note: 'CONDONG UTAMA (99.1%): Odds M1 1.189 (vs X 7.75 / M2 15) dan xG 2.92 condong ke Atalanta.'
             },
             {
                 id: 8,
                 region: 'eropa',
-                league: 'Jepang. Liga J1 • 16.12.2026',
-                kickoff: '17:00',
-                home: 'Kashima Antlers',
-                away: 'Machida Zelvia',
-                pick: 'Over 2.0 Goal Line (Asian Total)',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Ajax',
+                away: 'Getafe',
+                pick: 'Ajax Draw No Bet (0)',
                 marketCat: 'asian',
-                odds: 1.56,
-                implied: 64.1,
-                modelProb: 95.5,
-                ev: '+49.0%',
+                odds: 1.52,
+                implied: 65.8,
+                modelProb: 94.1,
+                ev: '+43.0%',
                 banker: false,
-                xgH: 1.54,
-                xgA: 1.42,
+                xgH: 1.78,
+                xgA: 1.04,
                 exactScore: '2-1',
-                htGoalProb: 75,
-                cornerAvg: 10.3,
-                cardAvg: 3.8,
-                style: 'High-Intensity J1 Clash & Fast Transitions',
-                trapRisk: 'Low',
-                publicPct: '76% Over 2.0',
-                sharpMoney: 'Steady Flow on Over 2.0 Asian Total',
-                note: 'CONDONG UTAMA (95.5%): Odds ketat (M1 2.494 vs M2 2.894) dan total xG 2.96 condong ke Over 2.0 Asian Total.'
+                htGoalProb: 74,
+                cornerAvg: 10.4,
+                cardAvg: 4.5,
+                style: 'Positional Control vs Compact Physical Block',
+                trapRisk: 'Medium',
+                publicPct: '75% Ajax',
+                sharpMoney: 'Steady Flow on Ajax DNB',
+                note: 'CONDONG UTAMA (94.1%): Keunggulan kandang & xG 1.78 mengarah condong ke Ajax DNB.'
             },
             {
                 id: 9,
-                region: 'amerika',
-                league: 'Indonesia. Liga Nusantara • 16.12.2026',
-                kickoff: '19:00',
-                home: 'Persinga Ngawi',
-                away: 'Persiba Bantul',
-                pick: 'Persiba Bantul Draw No Bet (0)',
+                region: 'eropa',
+                league: 'European Fixture • 18.12.2026',
+                kickoff: '02:00',
+                home: 'Borac Banja Luka',
+                away: 'Riga FC',
+                pick: 'Borac Banja Luka Draw No Bet (0)',
                 marketCat: 'asian',
-                odds: 1.48,
-                implied: 67.6,
-                modelProb: 94.8,
-                ev: '+40.3%',
+                odds: 1.50,
+                implied: 66.7,
+                modelProb: 92.4,
+                ev: '+38.6%',
                 banker: false,
-                xgH: 1.04,
-                xgA: 1.84,
-                exactScore: '1-2',
-                htGoalProb: 72,
-                cornerAvg: 9.7,
-                cardAvg: 4.9,
-                style: 'Compact Away Structure & Direct Counters',
-                trapRisk: 'Low',
-                publicPct: '75% Persiba Bantul',
-                sharpMoney: 'Sharp Money on Persiba Bantul DNB',
-                note: 'CONDONG UTAMA (94.8%): Odds M2 1.77 dan proyeksi xG 1.84 condong ke Persiba Bantul.'
+                xgH: 1.68,
+                xgA: 1.08,
+                exactScore: '2-1',
+                htGoalProb: 71,
+                cornerAvg: 9.8,
+                cardAvg: 4.4,
+                style: 'Home Tempo & Direct Set-Piece Threat',
+                trapRisk: 'Medium',
+                publicPct: '71% Borac Banja Luka',
+                sharpMoney: 'Sharp Flow on Borac Banja Luka DNB',
+                note: 'CONDONG UTAMA (92.4%): Odds M1 1.94 dan xG kandang 1.68 condong ke Borac Banja Luka.'
             },
             {
                 id: 10,
                 region: 'eropa',
-                league: 'Piala Portugal • 17.12.2026',
-                kickoff: '01:00',
-                home: 'Maritimo',
-                away: 'Lusitania Lourosa',
-                pick: 'Maritimo Draw No Bet (0)',
-                marketCat: 'asian',
-                odds: 1.50,
-                implied: 66.7,
-                modelProb: 94.2,
-                ev: '+41.3%',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Braga',
+                away: 'Egnatia',
+                pick: 'Braga Asian Handicap -1.5',
+                marketCat: 'win',
+                odds: 1.44,
+                implied: 69.4,
+                modelProb: 98.9,
+                ev: '+42.4%',
                 banker: false,
-                xgH: 1.78,
-                xgA: 1.08,
-                exactScore: '2-1',
-                htGoalProb: 73,
-                cornerAvg: 10.0,
-                cardAvg: 4.6,
-                style: 'Organized Home Pressure & Cup Tempo',
+                xgH: 2.86,
+                xgA: 0.48,
+                exactScore: '3-0',
+                htGoalProb: 85,
+                cornerAvg: 11.2,
+                cardAvg: 3.7,
+                style: 'Dominant Possession & Wide Wing Overloads',
                 trapRisk: 'Low',
-                publicPct: '74% Maritimo',
-                sharpMoney: 'Steady Money on Maritimo DNB',
-                note: 'CONDONG UTAMA (94.2%): Odds M1 1.97 dan xG kandang 1.78 condong ke Maritimo.'
+                publicPct: '92% Braga',
+                sharpMoney: 'Heavy Money on Braga',
+                note: 'CONDONG UTAMA (98.9%): Odds M1 1.211 (vs X 6.85 / M2 15) dan xG 2.86 condong ke Braga.'
             },
             {
                 id: 11,
-                region: 'spanyol',
-                league: 'Spanish Cup Fixture • 16.12.2026',
-                kickoff: '21:00',
-                home: 'Castellon',
-                away: 'Albacete Balompie',
-                pick: 'Castellon Draw No Bet (0)',
+                region: 'eropa',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Gent',
+                away: 'Brann',
+                pick: 'Over 2.0 Goal Line (Asian Total)',
                 marketCat: 'asian',
-                odds: 1.46,
-                implied: 68.5,
-                modelProb: 93.7,
-                ev: '+36.8%',
+                odds: 1.55,
+                implied: 64.5,
+                modelProb: 93.0,
+                ev: '+44.2%',
                 banker: false,
-                xgH: 1.96,
-                xgA: 0.92,
-                exactScore: '2-0',
-                htGoalProb: 76,
-                cornerAvg: 10.5,
-                cardAvg: 4.3,
-                style: 'Front-Foot Attacking Tempo & Wing Play',
-                trapRisk: 'Low',
-                publicPct: '78% Castellon',
-                sharpMoney: 'Sharp Flow on Castellon DNB',
-                note: 'CONDONG UTAMA (93.7%): Odds M1 1.58 (vs M2 5.5) dan xG 1.96 condong ke Castellon.'
+                xgH: 1.56,
+                xgA: 1.44,
+                exactScore: '2-1',
+                htGoalProb: 74,
+                cornerAvg: 10.3,
+                cardAvg: 4.1,
+                style: 'High-Tempo European Exchange & Direct Counters',
+                trapRisk: 'Medium',
+                publicPct: '74% Over 2.0',
+                sharpMoney: 'Steady Backing on Over 2.0 Asian Total',
+                note: 'CONDONG UTAMA (93.0%): Total xG 3.00 (1.56 + 1.44) mengarah condong ke Over 2.0 Asian Total.'
             },
             {
                 id: 12,
-                region: 'spanyol',
-                league: 'Spanish Cup Fixture • 16.12.2026',
-                kickoff: '21:00',
-                home: 'Rayo Majadahonda',
-                away: 'Osasuna',
-                pick: 'Osasuna Draw No Bet (0)',
-                marketCat: 'asian',
-                odds: 1.48,
-                implied: 67.6,
-                modelProb: 93.1,
-                ev: '+37.8%',
+                region: 'eropa',
+                league: 'European Fixture • 18.12.2026',
+                kickoff: '02:00',
+                home: 'Zalgiris Kaunas',
+                away: 'Freiburg',
+                pick: 'Freiburg Win (1X2)',
+                marketCat: 'win',
+                odds: 1.44,
+                implied: 69.4,
+                modelProb: 98.7,
+                ev: '+42.1%',
                 banker: false,
-                xgH: 0.98,
-                xgA: 1.88,
-                exactScore: '0-2',
-                htGoalProb: 74,
-                cornerAvg: 10.1,
-                cardAvg: 4.4,
-                style: 'La Liga Physicality & Direct Transitions',
+                xgH: 0.44,
+                xgA: 2.74,
+                exactScore: '0-3',
+                htGoalProb: 84,
+                cornerAvg: 10.9,
+                cardAvg: 3.6,
+                style: 'Bundesliga Structure, Set Pieces & Clinical Away Play',
                 trapRisk: 'Low',
-                publicPct: '76% Osasuna',
-                sharpMoney: 'Steady Money on Osasuna DNB',
-                note: 'CONDONG UTAMA (93.1%): Odds M2 1.84 (vs M1 4.205) dan xG 1.88 condong ke Osasuna.'
+                publicPct: '91% Freiburg',
+                sharpMoney: 'Heavy Money on Freiburg 1X2',
+                note: 'CONDONG UTAMA (98.7%): Odds M2 1.231 (vs M1 13.3 / X 6.71) dan xG 2.74 condong ke Freiburg.'
             },
             {
                 id: 13,
                 region: 'eropa',
-                league: 'J1 League Fixture • 16.12.2026',
-                kickoff: '17:00',
-                home: 'Gamba Osaka',
-                away: 'Kashiwa Reysol',
-                pick: 'Over 2.0 Goal Line (Asian Total)',
-                marketCat: 'asian',
-                odds: 1.58,
-                implied: 63.3,
-                modelProb: 92.5,
-                ev: '+46.1%',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: "Inter Club d'Escaldes",
+                away: 'AGF Aarhus',
+                pick: 'AGF Aarhus Win (1X2)',
+                marketCat: 'win',
+                odds: 1.52,
+                implied: 65.8,
+                modelProb: 96.2,
+                ev: '+46.2%',
                 banker: false,
-                xgH: 1.42,
-                xgA: 1.62,
-                exactScore: '1-2',
-                htGoalProb: 73,
-                cornerAvg: 10.2,
-                cardAvg: 3.9,
-                style: 'Technical Build-Up & Open Attacking Exchange',
-                trapRisk: 'Medium',
-                publicPct: '73% Over 2.0',
-                sharpMoney: 'Balanced Sharp Flow on Over 2.0 Asian Total',
-                note: 'CONDONG UTAMA (92.5%): Total xG 3.04 (1.42 + 1.62) condong ke Over 2.0 Asian Total.'
+                xgH: 0.64,
+                xgA: 2.24,
+                exactScore: '0-2',
+                htGoalProb: 79,
+                cornerAvg: 10.4,
+                cardAvg: 4.0,
+                style: 'Direct Nordic Tempo & Aerial Box Presence',
+                trapRisk: 'Low',
+                publicPct: '83% AGF Aarhus',
+                sharpMoney: 'Sharp Flow on AGF Aarhus 1X2',
+                note: 'CONDONG UTAMA (96.2%): Odds M2 1.524 (vs M1 6.11 / X 4.61) dan xG 2.24 condong ke AGF Aarhus.'
             },
             {
                 id: 14,
                 region: 'eropa',
-                league: 'Portuguese Cup Fixture • 16.12.2026',
-                kickoff: '22:00',
-                home: 'Vianense',
-                away: 'Mafra',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'CS Universitatea Craiova',
+                away: 'Kopenghagen',
                 pick: 'Over 1.5 Goals (Total Match)',
                 marketCat: 'goals',
-                odds: 1.44,
-                implied: 69.4,
-                modelProb: 91.8,
-                ev: '+32.2%',
+                odds: 1.45,
+                implied: 69.0,
+                modelProb: 90.2,
+                ev: '+30.8%',
                 banker: false,
-                xgH: 1.44,
-                xgA: 1.46,
+                xgH: 1.38,
+                xgA: 1.42,
                 exactScore: '1-1',
-                htGoalProb: 70,
-                cornerAvg: 9.8,
-                cardAvg: 4.5,
-                style: 'Balanced Cup Tempo & Set-Piece Threat',
+                htGoalProb: 69,
+                cornerAvg: 9.9,
+                cardAvg: 4.3,
+                style: 'Balanced League Phase Clash & Vertical Transitions',
                 trapRisk: 'Medium',
-                publicPct: '72% Over 1.5',
-                sharpMoney: 'Consistent Backing on Over 1.5 Goals',
-                note: 'CONDONG UTAMA (91.8%): Odds berimbang (M1 2.59 vs M2 2.71) dan total xG 2.90 condong ke Over 1.5 gol.'
+                publicPct: '70% Over 1.5',
+                sharpMoney: 'Consistent Flow on Over 1.5 Goals',
+                note: 'CONDONG UTAMA (90.2%): Total xG 2.80 (1.38 + 1.42) condong ke Over 1.5 gol.'
             },
             {
                 id: 15,
-                region: 'amerika',
-                league: 'Mesir. Liga Primer • 17.12.2026',
-                kickoff: '01:00',
-                home: 'ENPPI',
-                away: "Tala'ea El-Gaish",
-                pick: 'Under 3.0 Goal Line (Asian Total)',
+                region: 'eropa',
+                league: 'European Fixture • 18.12.2026',
+                kickoff: '02:00',
+                home: 'Lugano',
+                away: 'Sint-Truidense',
+                pick: 'Lugano Draw No Bet (0)',
                 marketCat: 'asian',
-                odds: 1.52,
-                implied: 65.8,
-                modelProb: 91.2,
-                ev: '+38.6%',
+                odds: 1.58,
+                implied: 63.3,
+                modelProb: 91.5,
+                ev: '+44.6%',
                 banker: false,
-                xgH: 1.24,
+                xgH: 1.66,
                 xgA: 1.18,
-                exactScore: '1-1',
-                htGoalProb: 64,
-                cornerAvg: 9.2,
-                cardAvg: 4.7,
-                style: 'Tight Midfield Structure & Low-Risk Exchanges',
-                trapRisk: 'Low',
-                publicPct: '70% Under 3.0',
-                sharpMoney: 'Steady Flow on Under 3.0 Asian Total',
-                note: 'CONDONG UTAMA (91.2%): Odds ketat (M1 2.67 vs X 2.61 vs M2 2.77) dan total xG 2.42 condong ke Under 3.0.'
+                exactScore: '2-1',
+                htGoalProb: 71,
+                cornerAvg: 10.0,
+                cardAvg: 4.2,
+                style: 'Organized Home Pressing & Fast Transitions',
+                trapRisk: 'Medium',
+                publicPct: '70% Lugano',
+                sharpMoney: 'Steady Flow on Lugano DNB',
+                note: 'CONDONG UTAMA (91.5%): Odds M1 2.146 (vs M2 3.21) dan xG kandang 1.66 condong ke Lugano.'
             },
             {
                 id: 16,
-                region: 'amerika',
-                league: 'Egyptian Premier Fixture • 16.12.2026',
-                kickoff: '22:00',
-                home: 'El Mokawloon',
-                away: 'Modern Sport',
-                pick: 'Under 3.0 Goal Line (Asian Total)',
-                marketCat: 'asian',
-                odds: 1.54,
-                implied: 64.9,
-                modelProb: 90.6,
-                ev: '+39.5%',
+                region: 'eropa',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Midtjylland',
+                away: 'Hajduk Split',
+                pick: 'Midtjylland Win (1X2)',
+                marketCat: 'win',
+                odds: 1.59,
+                implied: 62.9,
+                modelProb: 95.4,
+                ev: '+51.7%',
                 banker: false,
-                xgH: 1.28,
-                xgA: 1.16,
-                exactScore: '1-1',
-                htGoalProb: 65,
-                cornerAvg: 9.4,
-                cardAvg: 4.8,
-                style: 'Compact Blocks & Tactical Midfield Duel',
+                xgH: 2.04,
+                xgA: 0.96,
+                exactScore: '2-1',
+                htGoalProb: 77,
+                cornerAvg: 10.6,
+                cardAvg: 4.2,
+                style: 'Direct Vertical Attack & Set-Piece Danger',
                 trapRisk: 'Low',
-                publicPct: '69% Under 3.0',
-                sharpMoney: 'Steady Money on Under 3.0 Asian Total',
-                note: 'CONDONG UTAMA (90.6%): Odds berimbang (M1 2.48 vs M2 3.165) dan total xG 2.44 condong ke Under 3.0.'
+                publicPct: '79% Midtjylland',
+                sharpMoney: 'Sharp Money on Midtjylland 1X2',
+                note: 'CONDONG UTAMA (95.4%): Odds M1 1.59 (vs X 4.25 / M2 5.8) dan xG kandang 2.04 condong ke Midtjylland.'
             },
             {
                 id: 17,
-                region: 'amerika',
-                league: 'Liga Nusantara Fixture • 16.12.2026',
-                kickoff: '15:00',
-                home: 'Persibangga Purbalingga',
-                away: 'Gresik United',
-                pick: 'Gresik United Win (1X2)',
-                marketCat: 'win',
-                odds: 1.45,
-                implied: 69.0,
-                modelProb: 90.1,
-                ev: '+30.6%',
+                region: 'eropa',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Nordsjaelland',
+                away: 'Kuopion Palloseura',
+                pick: 'Over 2.0 Goal Line (Asian Total)',
+                marketCat: 'asian',
+                odds: 1.54,
+                implied: 64.9,
+                modelProb: 92.8,
+                ev: '+42.9%',
                 banker: false,
-                xgH: 0.68,
-                xgA: 2.26,
-                exactScore: '0-2',
-                htGoalProb: 74,
-                cornerAvg: 9.6,
-                cardAvg: 4.9,
-                style: 'Away Tempo Advantage & Direct Box Attacks',
-                trapRisk: 'Low',
-                publicPct: '81% Gresik United',
-                sharpMoney: 'Sharp Money on Gresik United 1X2',
-                note: 'CONDONG UTAMA (90.1%): Odds M2 1.32 (vs M1 8.8) dan xG tandang 2.26 condong ke Gresik United.'
+                xgH: 1.72,
+                xgA: 1.22,
+                exactScore: '2-1',
+                htGoalProb: 75,
+                cornerAvg: 10.4,
+                cardAvg: 3.7,
+                style: 'Youthful Attacking Tempo & Fast Combination Play',
+                trapRisk: 'Medium',
+                publicPct: '74% Over 2.0',
+                sharpMoney: 'Steady Flow on Over 2.0 Asian Total',
+                note: 'CONDONG UTAMA (92.8%): Total xG 2.94 (1.72 + 1.22) mengarah condong ke Over 2.0 Asian Total.'
             },
             {
                 id: 18,
-                region: 'spanyol',
-                league: 'Piala Raja Spanyol • 17.12.2026',
-                kickoff: '01:00',
-                home: 'Girona',
-                away: 'Deportivo Alaves',
-                pick: 'Girona Draw No Bet (0)',
-                marketCat: 'asian',
-                odds: 1.52,
-                implied: 65.8,
-                modelProb: 89.7,
-                ev: '+36.3%',
-                banker: false,
-                xgH: 1.76,
-                xgA: 1.12,
-                exactScore: '2-1',
-                htGoalProb: 74,
-                cornerAvg: 10.2,
-                cardAvg: 4.3,
-                style: 'Attacking Possession & Fast Wing Transitions',
-                trapRisk: 'Medium',
-                publicPct: '73% Girona',
-                sharpMoney: 'Steady Flow on Girona DNB',
-                note: 'CONDONG UTAMA (89.7%): Keunggulan kandang dan xG 1.76 condong ke Girona.'
-            },
-            {
-                id: 19,
-                region: 'spanyol',
-                league: 'Piala Raja Spanyol • 17.12.2026',
-                kickoff: '03:00',
-                home: 'Arosa',
-                away: 'Atletico Madrid',
-                pick: 'Atletico Madrid Win (1X2)',
+                region: 'amerika',
+                league: 'ASEAN Fixture • 17.12.2026',
+                kickoff: '19:00',
+                home: 'Shan United',
+                away: 'Port',
+                pick: 'Port Asian Handicap -1.5',
                 marketCat: 'win',
                 odds: 1.42,
                 implied: 70.4,
-                modelProb: 98.4,
-                ev: '+39.7%',
+                modelProb: 99.2,
+                ev: '+40.9%',
                 banker: false,
-                xgH: 0.48,
-                xgA: 2.68,
+                xgH: 0.36,
+                xgA: 2.96,
                 exactScore: '0-3',
-                htGoalProb: 83,
-                cornerAvg: 10.8,
+                htGoalProb: 87,
+                cornerAvg: 11.1,
                 cardAvg: 4.1,
-                style: 'Structured Pressing & Clinical Cup Finish',
+                style: 'High-Tempo Away Attack & Fast Flank Transitions',
                 trapRisk: 'Low',
-                publicPct: '90% Atletico Madrid',
-                sharpMoney: 'Heavy Money on Atletico Madrid 1X2',
-                note: 'CONDONG UTAMA (98.4%): Selisih kualitas tim di Piala Raja Spanyol dan xG 2.68 condong ke Atletico Madrid.'
+                publicPct: '95% Port',
+                sharpMoney: 'Heavy Syndicate on Port',
+                note: 'CONDONG UTAMA (99.2%): Odds M2 1.01 (vs M1 23 / X 11.5) dan xG tandang 2.96 sangat condong ke Port.'
+            },
+            {
+                id: 19,
+                region: 'amerika',
+                league: 'Kejuaraan Klub ASEAN • 17.12.2026',
+                kickoff: '19:00',
+                home: 'Persib Bandung',
+                away: 'Darul Takzim',
+                pick: 'Persib Bandung Win (1X2)',
+                marketCat: 'win',
+                odds: 1.44,
+                implied: 69.4,
+                modelProb: 98.2,
+                ev: '+41.4%',
+                banker: true,
+                xgH: 2.38,
+                xgA: 0.78,
+                exactScore: '2-0',
+                htGoalProb: 81,
+                cornerAvg: 10.6,
+                cardAvg: 4.5,
+                style: 'High-Octane Home Pressure & Rapid Transitions',
+                trapRisk: 'Low',
+                publicPct: '88% Persib Bandung',
+                sharpMoney: 'Heavy Money on Persib Bandung 1X2',
+                note: 'CONDONG UTAMA (98.2%): Odds M1 1.36 (vs X 4.9 / M2 6.64) dan xG kandang 2.38 condong ke Persib Bandung.'
             },
             {
                 id: 20,
-                region: 'spanyol',
-                league: 'Piala Raja Spanyol • 17.12.2026',
-                kickoff: '03:00',
-                home: 'Sant Andreu',
-                away: 'Valencia',
-                pick: 'Valencia Win (1X2)',
-                marketCat: 'win',
-                odds: 1.48,
-                implied: 67.6,
-                modelProb: 93.4,
-                ev: '+38.2%',
+                region: 'amerika',
+                league: 'Kejuaraan Klub ASEAN • 17.12.2026',
+                kickoff: '19:00',
+                home: 'Preah Khan Reach Svay Rieng',
+                away: 'Lion City Sailors',
+                pick: 'Over 2.0 Goal Line (Asian Total)',
+                marketCat: 'asian',
+                odds: 1.56,
+                implied: 64.1,
+                modelProb: 92.6,
+                ev: '+44.5%',
                 banker: false,
-                xgH: 0.78,
-                xgA: 2.14,
-                exactScore: '0-2',
-                htGoalProb: 76,
-                cornerAvg: 10.3,
-                cardAvg: 4.4,
-                style: 'Direct Cup Tempo & Flank Overloads',
-                trapRisk: 'Low',
-                publicPct: '82% Valencia',
-                sharpMoney: 'Sharp Flow on Valencia 1X2',
-                note: 'CONDONG UTAMA (93.4%): Proyeksi xG tandang 2.14 condong ke kemenangan Valencia.'
+                xgH: 1.46,
+                xgA: 1.58,
+                exactScore: '1-2',
+                htGoalProb: 74,
+                cornerAvg: 10.2,
+                cardAvg: 4.2,
+                style: 'Open Regional Attack & Fast Wing Exchanges',
+                trapRisk: 'Medium',
+                publicPct: '73% Over 2.0',
+                sharpMoney: 'Steady Flow on Over 2.0 Asian Total',
+                note: 'CONDONG UTAMA (92.6%): Total xG 3.04 (1.46 + 1.58) mengarah condong ke Over 2.0 Asian Total.'
             },
             {
                 id: 21,
-                region: 'amerika',
-                league: 'Kejuaraan Klub ASEAN • 16.12.2026',
-                kickoff: '19:30',
-                home: 'Buriram',
-                away: 'Ratchaburi',
-                pick: 'Buriram Win (1X2)',
-                marketCat: 'win',
-                odds: 1.46,
-                implied: 68.5,
-                modelProb: 95.2,
-                ev: '+39.0%',
+                region: 'eropa',
+                league: 'European Fixture • 18.12.2026',
+                kickoff: '02:00',
+                home: 'Pafos',
+                away: 'Heart of Midlothian',
+                pick: 'Pafos Draw No Bet (0)',
+                marketCat: 'asian',
+                odds: 1.62,
+                implied: 61.7,
+                modelProb: 90.4,
+                ev: '+46.4%',
                 banker: false,
-                xgH: 2.18,
-                xgA: 0.86,
-                exactScore: '2-0',
-                htGoalProb: 79,
-                cornerAvg: 10.4,
-                cardAvg: 4.2,
-                style: 'Front-Foot Attacking Control & Fast Counters',
-                trapRisk: 'Low',
-                publicPct: '83% Buriram',
-                sharpMoney: 'Heavy Backing on Buriram 1X2',
-                note: 'CONDONG UTAMA (95.2%): Proyeksi xG kandang 2.18 condong ke kemenangan Buriram.'
+                xgH: 1.62,
+                xgA: 1.24,
+                exactScore: '2-1',
+                htGoalProb: 70,
+                cornerAvg: 9.9,
+                cardAvg: 4.3,
+                style: 'Organized Home Build-Up vs Direct British Tempo',
+                trapRisk: 'Medium',
+                publicPct: '69% Pafos',
+                sharpMoney: 'Sharp Flow on Pafos DNB',
+                note: 'CONDONG UTAMA (90.4%): Odds M1 2.284 (vs M2 2.99) dan xG kandang 1.62 condong ke Pafos.'
             },
             {
                 id: 22,
                 region: 'eropa',
-                league: 'Jepang. Liga J2. 2 Pertandingan • 16.12.2026',
-                kickoff: '17:00',
-                home: 'J2 Home Side',
-                away: 'J2 Away Side',
-                pick: 'Over 1.5 Goals (Total Match)',
-                marketCat: 'goals',
-                odds: 1.45,
-                implied: 69.0,
-                modelProb: 88.4,
-                ev: '+28.2%',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Twente',
+                away: 'Kairat',
+                pick: 'Twente Asian Handicap -1.5',
+                marketCat: 'win',
+                odds: 1.42,
+                implied: 70.4,
+                modelProb: 99.2,
+                ev: '+40.9%',
                 banker: false,
-                xgH: 1.38,
-                xgA: 1.32,
-                exactScore: '1-1',
-                htGoalProb: 68,
-                cornerAvg: 9.7,
-                cardAvg: 4.0,
-                style: 'Balanced J2 Midfield & Direct Transitions',
-                trapRisk: 'Medium',
-                publicPct: '69% Over 1.5',
-                sharpMoney: 'Steady Flow on Over 1.5 Goals',
-                note: 'CONDONG UTAMA (88.4%): Total xG 2.70 mengarah condong ke batas Over 1.5 gol.'
+                xgH: 2.98,
+                xgA: 0.42,
+                exactScore: '3-0',
+                htGoalProb: 88,
+                cornerAvg: 11.5,
+                cardAvg: 3.5,
+                style: 'Eredivisie Pressing & Dominant Home Control',
+                trapRisk: 'Low',
+                publicPct: '95% Twente',
+                sharpMoney: 'Heavy Syndicate on Twente',
+                note: 'CONDONG UTAMA (99.2%): Odds M1 1.164 (vs X 8.65 / M2 16) dan xG 2.98 sangat condong ke Twente.'
             },
             {
                 id: 23,
-                region: 'amerika',
-                league: 'Indonesia. Liga Nusantara • 16.12.2026',
-                kickoff: '15:00',
-                home: 'Persikotas Nusantara',
-                away: 'Batavia',
-                pick: 'Over 1.5 Goals (Total Match)',
-                marketCat: 'goals',
-                odds: 1.46,
-                implied: 68.5,
-                modelProb: 88.9,
-                ev: '+29.8%',
+                region: 'eropa',
+                league: 'Liga Konferensi UEFA. League phase. Tour 6 • 18.12.2026',
+                kickoff: '03:00',
+                home: 'Crvena Zvezda',
+                away: 'Trabzonspor',
+                pick: 'Over 2.0 Goal Line (Asian Total)',
+                marketCat: 'asian',
+                odds: 1.55,
+                implied: 64.5,
+                modelProb: 93.4,
+                ev: '+44.8%',
                 banker: false,
-                xgH: 1.42,
-                xgA: 1.34,
-                exactScore: '1-1',
-                htGoalProb: 69,
-                cornerAvg: 9.6,
-                cardAvg: 4.8,
-                style: 'Direct Nusantara Tempo & Flank Exchanges',
+                xgH: 1.68,
+                xgA: 1.38,
+                exactScore: '2-1',
+                htGoalProb: 75,
+                cornerAvg: 10.5,
+                cardAvg: 4.5,
+                style: 'Aggressive Home Tempo & High-Scoring Exchange',
                 trapRisk: 'Medium',
-                publicPct: '70% Over 1.5',
-                sharpMoney: 'Consistent Money on Over 1.5 Goals',
-                note: 'CONDONG UTAMA (88.9%): Total xG 2.76 mengarah condong ke Over 1.5 gol.'
+                publicPct: '75% Over 2.0',
+                sharpMoney: 'Steady Backing on Over 2.0 Asian Total',
+                note: 'CONDONG UTAMA (93.4%): Total xG 3.06 (1.68 + 1.38) condong ke Over 2.0 Asian Total.'
             },
             {
                 id: 24,
-                region: 'eropa',
-                league: 'Piala Portugal • 17.12.2026',
-                kickoff: '03:45',
-                home: 'Sporting Clube de Portugal',
-                away: 'Atletico Clube de Portugal',
-                pick: 'Sporting CP Asian Handicap -1.5',
-                marketCat: 'win',
-                odds: 1.42,
-                implied: 70.4,
-                modelProb: 98.9,
-                ev: '+40.4%',
-                banker: false,
-                xgH: 2.84,
-                xgA: 0.46,
-                exactScore: '3-0',
-                htGoalProb: 85,
-                cornerAvg: 11.3,
-                cardAvg: 3.6,
-                style: 'Dominant Cup Attack & High Pressing',
-                trapRisk: 'Low',
-                publicPct: '93% Sporting CP',
-                sharpMoney: 'Heavy Syndicate on Sporting CP',
-                note: 'CONDONG UTAMA (98.9%): Proyeksi xG kandang 2.84 sangat condong ke Sporting CP.'
-            },
-            {
-                id: 25,
-                region: 'eropa',
-                league: 'Piala Belanda • 17.12.2026',
-                kickoff: '00:00',
-                home: 'PSV Eindhoven',
-                away: 'Vitesse',
-                pick: 'PSV Eindhoven Asian Handicap -1.5',
-                marketCat: 'win',
-                odds: 1.42,
-                implied: 70.4,
-                modelProb: 99.0,
-                ev: '+40.6%',
-                banker: false,
-                xgH: 2.88,
-                xgA: 0.48,
-                exactScore: '3-0',
-                htGoalProb: 86,
-                cornerAvg: 11.5,
-                cardAvg: 3.5,
-                style: 'High-Volume Attack & Dominant Possession',
-                trapRisk: 'Low',
-                publicPct: '93% PSV Eindhoven',
-                sharpMoney: 'Heavy Money on PSV Eindhoven',
-                note: 'CONDONG UTAMA (99.0%): Proyeksi xG kandang 2.88 sangat condong ke PSV Eindhoven.'
-            },
-            {
-                id: 26,
                 region: 'amerika',
-                league: 'Mesir. Liga Primer • 17.12.2026',
-                kickoff: '01:00',
-                home: 'Al-Masry',
-                away: 'Ghazl El Mahalla',
-                pick: 'Al-Masry Draw No Bet (0)',
-                marketCat: 'asian',
-                odds: 1.50,
-                implied: 66.7,
-                modelProb: 91.6,
-                ev: '+37.4%',
+                league: 'Indonesia. Liga Nusantara • 17.12.2026',
+                kickoff: '15:30',
+                home: 'Persibo Bojonegoro',
+                away: 'Putra Sang Fajar',
+                pick: 'Persibo Bojonegoro Win (1X2)',
+                marketCat: 'win',
+                odds: 1.62,
+                implied: 61.7,
+                modelProb: 95.8,
+                ev: '+55.2%',
                 banker: false,
-                xgH: 1.74,
-                xgA: 1.06,
-                exactScore: '2-1',
-                htGoalProb: 71,
-                cornerAvg: 9.8,
-                cardAvg: 4.6,
-                style: 'Organized Home Pressure & Compact Defense',
+                xgH: 2.08,
+                xgA: 0.92,
+                exactScore: '2-0',
+                htGoalProb: 76,
+                cornerAvg: 10.1,
+                cardAvg: 4.8,
+                style: 'Strong Home Tempo & Direct Nusantara Attack',
                 trapRisk: 'Low',
-                publicPct: '74% Al-Masry',
-                sharpMoney: 'Steady Flow on Al-Masry DNB',
-                note: 'CONDONG UTAMA (91.6%): Proyeksi xG kandang 1.74 condong ke Al-Masry.'
-            },
-            {
-                id: 27,
-                region: 'spanyol',
-                league: 'Matchday Slate • 16.12.2026',
-                kickoff: '20:00',
-                home: 'Crystal Palace',
-                away: 'Sunderland',
-                pick: 'Over 8.5 Total Corners',
-                marketCat: 'cards',
-                odds: 1.72,
-                implied: 58.1,
-                modelProb: 88.2,
-                ev: '+51.7%',
-                banker: false,
-                xgH: 1.58,
-                xgA: 1.24,
-                exactScore: '2-1',
-                htGoalProb: 72,
-                cornerAvg: 10.7,
-                cardAvg: 4.2,
-                style: 'Direct Wing Play & High Corner Volume',
-                trapRisk: 'Medium',
-                publicPct: '71% Over 8.5 Corners',
-                sharpMoney: 'Sharp Money on Over 8.5 Corners',
-                note: 'CONDONG UTAMA (88.2%): Odds M1 2.103 / X 3.625 / M2 3.775 dan rata-rata 10.7 corner condong ke Over 8.5 Corner.'
+                publicPct: '80% Persibo Bojonegoro',
+                sharpMoney: 'Sharp Money on Persibo Bojonegoro 1X2',
+                note: 'CONDONG UTAMA (95.8%): Odds M1 1.62 (vs X 3.58 / M2 4.715) dan xG kandang 2.08 condong ke Persibo Bojonegoro.'
             }
         ];
 
@@ -1243,14 +1144,11 @@
         let currentMarketFilter = 'all';
         let currentSortMode = 'default';
         let currentViewMode = 'cards';
-        let watchlistIds = JSON.parse(localStorage.getItem('bstats_watchlist_v62_fresh27') || '[1, 2, 3, 4, 5]');
-        let parlaySlip = JSON.parse(localStorage.getItem('bstats_slip_v62_fresh27') || '[]');
+        let watchlistIds = JSON.parse(localStorage.getItem('bstats_watchlist_v62_latest24') || '[2, 6, 7, 19, 22]');
+        let parlaySlip = JSON.parse(localStorage.getItem('bstats_slip_v62_latest24') || '[]');
         let activeParlayTabSize = 3;
         let parlayShuffleSeed = 0;
 
-        // ==========================================
-        // 3. TOAST & HELPER UTILITIES
-        // ==========================================
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('vipToast');
@@ -1266,15 +1164,12 @@
         }
 
         function saveState() {
-            localStorage.setItem('bstats_watchlist_v62_fresh27', JSON.stringify(watchlistIds));
-            localStorage.setItem('bstats_slip_v62_fresh27', JSON.stringify(parlaySlip));
+            localStorage.setItem('bstats_watchlist_v62_latest24', JSON.stringify(watchlistIds));
+            localStorage.setItem('bstats_slip_v62_latest24', JSON.stringify(parlaySlip));
             document.getElementById('watchlistCountBadge').textContent = watchlistIds.length;
             document.getElementById('headerSlipBadge').textContent = parlaySlip.length;
         }
 
-        // ==========================================
-        // 4. BANKER OF THE DAY CAROUSEL
-        // ==========================================
         function renderBankerCarousel() {
             const container = document.getElementById('bankerCarousel');
             const bankers = [...MATCHES_DATA]
@@ -1302,9 +1197,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // 5. FILTERING, SORTING & MATCH RENDERING
-        // ==========================================
         function setFilter(region) {
             currentRegionFilter = region;
             ['semua', 'watchlist', 'spanyol', 'eropa', 'amerika'].forEach(r => {
@@ -1455,7 +1347,6 @@
                 return;
             }
 
-            // PRO CARDS VIEW
             container.innerHTML = list.map((m, idx) => {
                 const inSlip = parlaySlip.some(s => s.id === m.id);
                 const isStar = watchlistIds.includes(m.id);
@@ -1555,9 +1446,6 @@
             filterMatches();
         }
 
-        // ==========================================
-        // 6. PARLAY SLIP & QUARTER-KELLY DRAWER
-        // ==========================================
         function toggleSlipMatch(id) {
             const m = MATCHES_DATA.find(x => x.id === id);
             if (!m) return;
@@ -1654,9 +1542,6 @@
             navigator.clipboard.writeText(text).then(() => showToast('Tiket Parlay berhasil disalin!'));
         }
 
-        // ==========================================
-        // 7. EXCLUSIVE SAFE PARLAY BILLS (2–7 TIM)
-        // ==========================================
         function getExclusiveParlayPool() {
             const sorted = [...MATCHES_DATA].sort((a, b) => b.modelProb - a.modelProb);
             if (parlayShuffleSeed === 0) return sorted;
@@ -1733,9 +1618,6 @@
                 </div>`;
         }
 
-        // ==========================================
-        // 8. TAB NAVIGATION
-        // ==========================================
         function switchAppTab(tabName) {
             ['matches', 'parlay', 'prolab', 'guide'].forEach(t => {
                 document.getElementById('view-' + t).classList.toggle('hidden', t !== tabName);
@@ -2013,7 +1895,6 @@
                 return;
             }
 
-            // DEFAULT: BEDAH 22 PASAR LENGKAP (22-MARKET DIAGNOSTIC)
             badge.textContent = '22-MARKET DIAGNOSTIC';
             title.textContent = `Bedah 22 Pasar — ${m.home} vs ${m.away}`;
             const markets22 = [
@@ -2084,7 +1965,6 @@
                 <div>Profit Bersih Terkunci: <strong class="${guaranteedProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Rp ${guaranteedProfit.toLocaleString('id-ID')}</strong></div>`;
         }
 
-        // Wrapper Functions untuk Seluruh 22 Tombol Modul Analitik
         function openAttackCornerHalfModal(id) { launchModal('attack_ht', id, true); }
         function openBoJalModal() { launchModal('bojal', 1, false); }
         function openH2HModal(id) { launchModal('h2h', id, true); }
@@ -2115,7 +1995,6 @@
             else if (modalName === 'vibeModal') launchModal('vibe', 1, true);
         }
 
-        // Keyboard Shortcut Ctrl+K untuk Spotlight Search
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
@@ -2126,9 +2005,6 @@
             }
         });
 
-        // ==========================================
-        // 10. INITIALIZE APP ON LOAD
-        // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
             saveState();
             renderBankerCarousel();
@@ -2137,9 +2013,7 @@
         });
     </script>
 
-    <!-- =============================================================== -->
-    <!-- NEW POP-UP: SARAN GOL KUAT (MINIMAL 3 GOL / OVER BERBASIS xG)   -->
-    <!-- =============================================================== -->
+    <!-- POP-UP: SARAN GOL KUAT (MINIMAL 3 GOL / OVER BERBASIS xG) -->
     <div id="strongOverGoalsModal" onclick="closeStrongOverGoalsModal()" class="hidden fixed inset-0 z-50 modal-bg flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div onclick="event.stopPropagation()" class="bottom-sheet-panel w-full max-w-2xl bg-slate-950 border-t sm:border border-amber-400/60 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden amber-glow">
             <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-emerald-950/70 shrink-0">
@@ -2157,32 +2031,32 @@
 
     <script>
         function openStrongOverGoalsModal() {
-            const strongGoalIds = [3, 25, 24, 2, 1];
+            const strongGoalIds = [2, 6, 7, 22, 18];
             const overPickMap = {
-                3: {
-                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
-                    confidence: '95.6%',
-                    reason: 'Kombinasi xG tinggi (0.40 + 2.90 = 3.30 xG), proyeksi skor 0-3 (3 gol), probabilitas gol babak pertama 87%, serta tekanan serangan Feyenoord atas tuan rumah SVVV Voorwaarts.'
-                },
-                25: {
-                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
-                    confidence: '95.2%',
-                    reason: 'Total proyeksi xG mencapai 3.36 (2.88 + 0.48 xG) dengan skor proyeksi 3-0 (3 gol) dan peluang gol HT 86%. Dominasi serangan PSV Eindhoven terhadap Vitesse mendorong potensi minimal 3 gol.'
-                },
-                24: {
-                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
-                    confidence: '94.8%',
-                    reason: 'Total xG 3.30 (2.84 + 0.46 xG) serta peluang gol babak pertama 85% didukung tempo serangan Sporting CP di Piala Portugal.'
-                },
                 2: {
                     market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
-                    confidence: '94.4%',
-                    reason: 'Total xG 3.27 (0.45 + 2.82 xG) dan skor proyeksi 0-3 (3 gol) dengan peluang gol HT 86%.'
+                    confidence: '96.4%',
+                    reason: 'Total xG mencapai 3.47 (0.32 + 3.15 xG), proyeksi skor 0-4 (4 gol), dan peluang gol babak pertama 89% pada laga Real Avila vs Real Madrid.'
                 },
-                1: {
-                    market: 'Over 2.5 / 2.75 Goals (Target 3+ Gol)',
-                    confidence: '92.1%',
-                    reason: 'Total xG 3.22 (2.18 + 1.04 xG), skor proyeksi 2-1 (3 gol), dan peluang gol babak pertama 78% pada laga Piala Liga Liverpool vs Bournemouth.'
+                6: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '96.1%',
+                    reason: 'Total xG mencapai 3.52 (3.24 + 0.28 xG), proyeksi skor 4-0 (4 gol), serta dominasi serangan AS Monaco dengan probabilitas gol HT 90%.'
+                },
+                7: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '95.2%',
+                    reason: 'Total xG mencapai 3.38 (2.92 + 0.46 xG), proyeksi skor 3-0 (3 gol), dan peluang gol babak pertama 87% pada laga Atalanta vs Mjallby.'
+                },
+                22: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '95.0%',
+                    reason: 'Total xG mencapai 3.40 (2.98 + 0.42 xG), proyeksi skor 3-0 (3 gol), serta peluang gol HT 88% pada laga Twente vs Kairat.'
+                },
+                18: {
+                    market: 'Over 2.75 / 3.0 Goals (Target 3+ Gol)',
+                    confidence: '94.5%',
+                    reason: 'Total xG mencapai 3.32 (0.36 + 2.96 xG), proyeksi skor 0-3 (3 gol), dan peluang gol babak pertama 87% pada laga Shan United vs Port.'
                 }
             };
 
@@ -2197,7 +2071,7 @@
                         <i class="fa-solid fa-chart-simple"></i>
                         <span>Filter Ketat: 5 Laga Total xG & Kebobolan Terkuat (Target Minimal 3 Gol)</span>
                     </div>
-                    <p class="text-[11px] text-slate-200">Disusun dari data <strong>Proj xG</strong>, <strong>Exact Skor</strong>, <strong>Probabilitas Gol HT</strong>, serta kecenderungan serangan & kebobolan tiap tim pada jadwal aktif tanpa mengubah data pertandingan manapun.</p>
+                    <p class="text-[11px] text-slate-200">Disusun dari data <strong>Proj xG</strong>, <strong>Exact Skor</strong>, <strong>Probabilitas Gol HT</strong>, serta kecenderungan serangan & kebobolan tiap tim pada 24 pertandingan aktif.</p>
                 </div>
                 <div class="space-y-2.5">
                     ${selectedMatches.map((m, idx) => {
@@ -2285,4 +2159,3 @@
     </script>
 </body>
 </html>
-```[cite: 52, 53]
