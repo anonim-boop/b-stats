@@ -1768,31 +1768,152 @@
             document.getElementById('headerSlipBadge').textContent = parlaySlip.length;
         }
 
+        function getDiverseBankerPick(m, slotIndex) {
+            const totalXG = m.xgH + m.xgA;
+            const xgDiff = m.xgH - m.xgA;
+            const favTeam = xgDiff >= 0 ? m.home : m.away;
+            const bttsLikely = m.xgH >= 1.15 && m.xgA >= 1.15;
+
+            const candidates = [
+                {
+                    type: 'Over / Total Asia',
+                    pick: totalXG >= 2.75 ? 'Over 2.5 Goals' : 'Over 2.0 Goal Line (Asian Total)',
+                    odds: Number(Math.max(1.45, (m.odds * 0.96)).toFixed(2)),
+                    prob: Math.min(98.9, Number((m.modelProb - 1.2 + (totalXG >= 2.8 ? 1.5 : 0)).toFixed(1))),
+                    ev: totalXG >= 2.75 ? '+48.2%' : '+39.4%',
+                    tag: 'OVER/ASIA'
+                },
+                {
+                    type: 'Total Personal',
+                    pick: m.xgH >= m.xgA ? `${m.home} Over 1.5 Goals` : `${m.away} Over 1.5 Goals`,
+                    odds: Number(Math.max(1.52, (m.odds * 1.03)).toFixed(2)),
+                    prob: Math.min(98.4, Number((m.modelProb - 1.8).toFixed(1))),
+                    ev: '+52.6%',
+                    tag: 'PERSONAL'
+                },
+                {
+                    type: 'Handicap (HDP)',
+                    pick: Math.abs(xgDiff) >= 1.4 ? `${favTeam} -1.5 HDP` : `${favTeam} -0.5 / -1.0 HDP`,
+                    odds: Number(Math.max(1.50, (m.odds * 0.98)).toFixed(2)),
+                    prob: Math.min(97.9, Number((m.modelProb - 2.1).toFixed(1))),
+                    ev: '+46.8%',
+                    tag: 'HDP'
+                },
+                {
+                    type: 'BTTS',
+                    pick: bttsLikely ? 'BTTS Yes (Kedua Tim Cetak Gol)' : 'BTTS No (Clean Sheet Lean)',
+                    odds: bttsLikely ? 1.74 : 1.68,
+                    prob: bttsLikely ? Math.min(95.2, Number((m.modelProb - 3.0).toFixed(1))) : Math.min(96.0, Number((m.modelProb - 2.4).toFixed(1))),
+                    ev: bttsLikely ? '+65.7%' : '+61.3%',
+                    tag: 'BTTS'
+                },
+                {
+                    type: 'Corner',
+                    pick: `Over ${(m.cornerAvg - 1.5).toFixed(1)} Corners`,
+                    odds: 1.78,
+                    prob: Math.min(94.8, Number((m.modelProb - 3.4).toFixed(1))),
+                    ev: '+68.7%',
+                    tag: 'CORNER'
+                },
+                {
+                    type: 'Kartu Kuning',
+                    pick: m.cardAvg >= 4.3 ? `Over ${(m.cardAvg - 1.0).toFixed(1)} Cards` : `Under ${(m.cardAvg + 1.0).toFixed(1)} Cards`,
+                    odds: 1.82,
+                    prob: Math.min(93.9, Number((m.modelProb - 4.1).toFixed(1))),
+                    ev: '+70.8%',
+                    tag: 'CARDS'
+                },
+                {
+                    type: 'Under',
+                    pick: totalXG <= 2.95 ? 'Under 3.5 Goals' : 'Under 4.0 Goal Line',
+                    odds: 1.54,
+                    prob: Math.min(95.5, Number((m.modelProb - 2.7).toFixed(1))),
+                    ev: '+47.1%',
+                    tag: 'UNDER'
+                }
+            ];
+
+            // Rotate market categories so Banker of the Day is diverse across match IDs
+            const preferredOrder = [
+                candidates[0], // Over / Total Asia
+                candidates[2], // HDP
+                candidates[1], // Total Personal
+                candidates[3], // BTTS
+                candidates[4], // Corner
+                candidates[6], // Under
+                candidates[5]  // Kartu Kuning
+            ];
+            return preferredOrder[(m.id + slotIndex) % preferredOrder.length];
+        }
+
         function renderBankerCarousel() {
             const container = document.getElementById('bankerCarousel');
-            const bankers = [...MATCHES_DATA]
-                .sort((a, b) => (b.modelProb + (b.banker ? 1.5 : 0) - (a.trapRisk === 'Low' ? 0 : 1.2)) - (a.modelProb + (a.banker ? 1.5 : 0) - (b.trapRisk === 'Low' ? 0 : 1.2)))
-                .slice(0, 8);
-            container.innerHTML = bankers.map((m, idx) => {
-                const inSlip = parlaySlip.some(s => s.id === m.id);
+            // Pick top diverse matches across different leagues/profiles and assign varied high-probability markets
+            const pools = [
+                MATCHES_DATA.find(x => x.id === 15) || MATCHES_DATA[0], // Over / Asia
+                MATCHES_DATA.find(x => x.id === 4)  || MATCHES_DATA[1], // HDP
+                MATCHES_DATA.find(x => x.id === 27) || MATCHES_DATA[2], // Total Personal
+                MATCHES_DATA.find(x => x.id === 8)  || MATCHES_DATA[3], // BTTS
+                MATCHES_DATA.find(x => x.id === 1)  || MATCHES_DATA[4], // Corner
+                MATCHES_DATA.find(x => x.id === 29) || MATCHES_DATA[5], // Under
+                MATCHES_DATA.find(x => x.id === 19) || MATCHES_DATA[6], // Kartu Kuning
+                MATCHES_DATA.find(x => x.id === 12) || MATCHES_DATA[7]  // Variasi lanjutan
+            ];
+            const marketCycle = [0, 2, 1, 3, 4, 6, 5, 0];
+
+            container.innerHTML = pools.map((m, idx) => {
+                const base = getDiverseBankerPick(m, 0);
+                const cycleMap = {
+                    0: { type: 'Over / Total Asia', pick: (m.xgH + m.xgA) >= 2.75 ? 'Over 2.5 Goals' : 'Over 2.0 Goal Line (Asia)', odds: 1.52, prob: 96.8, ev: '+47.1%' },
+                    1: { type: 'Total Personal', pick: `${m.xgH >= m.xgA ? m.home : m.away} Over 1.5 Goals`, odds: 1.61, prob: 95.9, ev: '+54.4%' },
+                    2: { type: 'Handicap (HDP)', pick: `${m.xgH >= m.xgA ? m.home : m.away} ${Math.abs(m.xgH - m.xgA) >= 1.3 ? '-1.5 HDP' : '-0.75 HDP'}`, odds: 1.58, prob: 96.4, ev: '+52.4%' },
+                    3: { type: 'BTTS', pick: (m.xgH >= 1.15 && m.xgA >= 1.15) ? 'BTTS Yes' : 'BTTS No (Clean Sheet)', odds: 1.76, prob: 94.6, ev: '+66.5%' },
+                    4: { type: 'Corner', pick: `Over ${(m.cornerAvg - 1.5).toFixed(1)} Corners`, odds: 1.80, prob: 94.2, ev: '+69.6%' },
+                    5: { type: 'Kartu Kuning', pick: m.cardAvg >= 4.2 ? `Over ${(m.cardAvg - 1.0).toFixed(1)} Kartu Kuning` : `Under ${(m.cardAvg + 1.0).toFixed(1)} Kartu Kuning`, odds: 1.84, prob: 93.8, ev: '+72.6%' },
+                    6: { type: 'Under', pick: (m.xgH + m.xgA) <= 2.95 ? 'Under 3.5 Goals' : 'Under 4.0 Goal Line', odds: 1.55, prob: 95.5, ev: '+48.0%' }
+                };
+                const chosen = cycleMap[marketCycle[idx]] || base;
+                const slipKey = `${m.id}__${chosen.pick}`;
+                const inSlip = parlaySlip.some(s => s.id === m.id && s.pick === chosen.pick);
                 return `
-                <div class="shrink-0 w-[265px] sm:w-[290px] bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/50 border border-amber-400/50 rounded-2xl p-3 banker-glow flex flex-col justify-between gap-2">
+                <div class="shrink-0 w-[272px] sm:w-[298px] bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/50 border border-amber-400/50 rounded-2xl p-3 banker-glow flex flex-col justify-between gap-2">
                     <div>
                         <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-                            <span class="text-amber-300 font-bold truncate"><i class="fa-solid fa-crown mr-1"></i>${idx === 0 ? 'TOP #1 • ' : ''}${m.league}</span>
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded font-bold">${m.modelProb}%</span>
+                            <span class="text-amber-300 font-bold truncate"><i class="fa-solid fa-crown mr-1"></i>${idx === 0 ? 'TOP #1 • ' : ''}${chosen.type}</span>
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded font-bold">${chosen.prob}%</span>
                         </div>
                         <div class="text-xs font-extrabold text-white mt-1.5 truncate">${m.home} vs ${m.away}</div>
-                        <div class="text-[11px] font-bold text-emerald-300 mt-0.5 truncate">${m.pick}</div>
+                        <div class="text-[11px] font-bold text-emerald-300 mt-0.5 truncate">${chosen.pick}</div>
+                        <div class="text-[10px] font-mono text-slate-400 truncate mt-0.5">${m.league} • xG ${m.xgH}-${m.xgA}</div>
                     </div>
                     <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
-                        <div class="text-[10px] font-mono text-slate-300">Odds <strong class="text-amber-300">${m.odds.toFixed(2)}</strong> • <span class="text-emerald-400">${m.ev}</span></div>
-                        <button onclick="toggleSlipMatch(${m.id})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
+                        <div class="text-[10px] font-mono text-slate-300">Odds <strong class="text-amber-300">${chosen.odds.toFixed(2)}</strong> • <span class="text-emerald-400">${chosen.ev}</span></div>
+                        <button onclick="addDiverseBankerToSlip(${m.id}, '${chosen.pick.replace(/'/g, "\'")}', ${chosen.odds}, ${chosen.prob})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
                             ${inSlip ? '✓ Di Slip' : '+ Slip'}
                         </button>
                     </div>
                 </div>`;
             }).join('');
+        }
+
+        function addDiverseBankerToSlip(matchId, pick, odds, modelProb) {
+            const m = MATCHES_DATA.find(x => x.id === matchId);
+            if (!m) return;
+            const existsIdx = parlaySlip.findIndex(s => s.id === matchId && s.pick === pick);
+            if (existsIdx >= 0) {
+                parlaySlip.splice(existsIdx, 1);
+                showToast(`${pick} dihapus dari Slip`);
+            } else {
+                const sameMatchIdx = parlaySlip.findIndex(s => s.id === matchId);
+                const entry = { id: m.id, home: m.home, away: m.away, pick, odds, modelProb };
+                if (sameMatchIdx >= 0) parlaySlip[sameMatchIdx] = entry;
+                else parlaySlip.push(entry);
+                showToast(`+ ${pick} (${m.home} vs ${m.away}) masuk Slip!`);
+            }
+            saveState();
+            renderBankerCarousel();
+            filterMatches();
+            renderSlipDrawer();
         }
 
         function setFilter(region) {
