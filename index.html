@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS</title>
+    <title>B.STATS </title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3380,5 +3380,60 @@
       setTimeout(placeLauncherNextToPanduan, 600);
     })();
     </script>
+
+    <!-- B.STATS v9 FIX PATCH (TAB WRAP & AUTO-CONTENT FALLBACK) -->
+    <style id="bstats-v9-fix-style">
+      #v9NavPills {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+      #v9SuiteModal {
+        width: min(920px, 96vw) !important;
+        max-height: 90vh !important;
+      }
+      .v9-empty-note {
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px dashed rgba(148, 163, 184, 0.35);
+        color: #cbd5e1;
+        font-size: 12px;
+      }
+    </style>
+
+    <script id="bstats-v9-fix-script">
+    (() => {
+      const bodyEl = document.getElementById('v9Body');
+      const navEl = document.getElementById('v9NavPills');
+      if (!bodyEl || !navEl) return;
+
+      const ensureContent = () => {
+        const matches = Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : [];
+        if (!matches.length) {
+          bodyEl.innerHTML = '<div class="v9-empty-note">Data pertandingan belum tersedia di <code>MATCHES_DATA</code>.</div>';
+          return;
+        }
+        const text = (bodyEl.textContent || '').trim();
+        if (!bodyEl.innerHTML.trim() || text.includes('Data pertandingan belum tersedia')) {
+          const rows = matches.slice(0, 10).map(m => `
+            <div class="v9-card" style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <div>
+                <b>#${m.id} ${m.home} vs ${m.away}</b>
+                <div style="font-size:11px;color:#94a3b8;">${m.pick} • Odds @${Number(m.odds || 1).toFixed(2)} • xG ${m.xgH}-${m.xgA}</div>
+              </div>
+              <button class="v9-act" onclick="window.__v9Add && window.__v9Add(${m.id})">+ Slip</button>
+            </div>
+          `).join('');
+          bodyEl.innerHTML = rows;
+        }
+      };
+
+      navEl.addEventListener('click', () => setTimeout(ensureContent, 30));
+      document.getElementById('v9SuiteLauncher')?.addEventListener('click', () => setTimeout(ensureContent, 50));
+    })();
+    </script>
+
 </body>
 </html>
