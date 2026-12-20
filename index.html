@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS</title>
+    <title>B.STATS </title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2412,6 +2412,446 @@
                 v6DecorateSlipDrawer();
             }
         })();
+    </script>
+
+
+    <!-- ============================================================
+         B.STATS v7 NON-DESTRUCTIVE UPGRADE ADD-ON
+         (Tidak mengubah prediksi, background, maupun fitur lama)
+    ============================================================ -->
+    <style id="bstats-v7-addon-style">
+      .v7-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.2px; background:rgba(56,189,248,.14); color:#7dd3fc; border:1px solid rgba(56,189,248,.35); }
+      .v7-chip.warn { background:rgba(245,158,11,.14); color:#fcd34d; border-color:rgba(245,158,11,.4); }
+      .v7-chip.hot { background:rgba(244,63,94,.16); color:#fda4af; border-color:rgba(244,63,94,.45); }
+      .v7-chip.ok { background:rgba(34,197,94,.15); color:#86efac; border-color:rgba(34,197,94,.4); }
+      .v7-btn { cursor:pointer; padding:4px 8px; border-radius:8px; font-size:10px; font-weight:700; border:1px solid rgba(148,163,184,.35); background:rgba(15,23,42,.8); color:#e2e8f0; }
+      .v7-btn:hover { border-color:#38bdf8; color:#fff; }
+      .v7-bar { position:fixed; left:10px; right:10px; bottom:74px; z-index:9990; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:12px; background:rgba(15,23,42,.92); border:1px solid rgba(56,189,248,.35); backdrop-filter:blur(8px); font-size:11px; color:#f1f5f9; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+      .v7-fab { position:fixed; right:12px; bottom:126px; z-index:9991; padding:8px 11px; border-radius:999px; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-size:11px; font-weight:800; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(37,99,235,.45); }
+      .v7-panel { position:fixed; inset:auto 10px 126px 10px; max-height:70vh; overflow:auto; z-index:9995; background:#0f172a; border:1px solid rgba(56,189,248,.4); border-radius:16px; padding:12px; color:#e2e8f0; box-shadow:0 16px 48px rgba(0,0,0,.65); display:none; }
+      .v7-panel.open { display:block; }
+      .v7-box { background:rgba(30,41,59,.75); border:1px solid rgba(148,163,184,.22); border-radius:10px; padding:9px; margin-bottom:8px; font-size:11px; }
+      .v7-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
+      .v7-input { width:100%; background:#0b1220; border:1px solid rgba(148,163,184,.35); color:#f8fafc; border-radius:7px; padding:5px 7px; font-size:11px; }
+      .v7-tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+      .v7-tab { padding:4px 8px; border-radius:8px; font-size:10px; font-weight:700; border:1px solid rgba(148,163,184,.3); background:#1e293b; color:#cbd5e1; cursor:pointer; }
+      .v7-tab.active { background:#0284c7; color:#fff; border-color:#38bdf8; }
+      .v7-row { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+      .v7-muted { color:#94a3b8; font-size:10px; }
+      .v7-card-addon { margin-top:6px; padding-top:6px; border-top:1px dashed rgba(148,163,184,.25); display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:10px; }
+      .v7-tooltip { width:100%; margin-top:4px; padding:6px 8px; border-radius:8px; background:rgba(2,6,23,.85); border:1px solid rgba(56,189,248,.3); color:#e2e8f0; display:none; }
+      .v7-tooltip.show { display:block; }
+      .v7-nav-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#f59e0b; margin-left:4px; }
+      .v7-hidden-kickoff { display:none !important; }
+      @media (min-width:900px) { .v7-panel { left:auto; width:460px; } }
+    </style>
+
+    <script id="bstats-v7-addon">
+    (() => {
+      'use strict';
+
+      const STORE_CLV = 'bstats_v7_clv_audit';
+      const STORE_WL_NOTE = 'bstats_v7_wl_notes';
+      const STORE_CHECKLIST = 'bstats_v7_manual_checklist';
+
+      const getMatches = () => (Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : []);
+      const getSlip = () => (Array.isArray(window.parlaySlip) ? window.parlaySlip : (Array.isArray(window.slipItems) ? window.slipItems : []));
+      const factorial = n => (n <= 1 ? 1 : n * factorial(n - 1));
+      const pois = (lam, k) => (Math.pow(lam, k) * Math.exp(-lam)) / factorial(k);
+
+      function calcPoisson(xgH, xgA) {
+        let pH = 0, pD = 0, pA = 0, o25 = 0;
+        const scores = [];
+        for (let h = 0; h <= 6; h++) {
+          for (let a = 0; a <= 6; a++) {
+            const p = pois(Math.max(0.05, xgH), h) * pois(Math.max(0.05, xgA), a);
+            if (h > a) pH += p; else if (h === a) pD += p; else pA += p;
+            if (h + a >= 3) o25 += p;
+            scores.push({ s: `${h}-${a}`, p });
+          }
+        }
+        scores.sort((x, y) => y.p - x.p);
+        const top3 = scores.slice(0, 3);
+        const clusterProb = top3.reduce((acc, x) => acc + x.p, 0);
+        return { pH, pD, pA, o25, top3, clusterProb };
+      }
+
+      function levenshtein(a = '', b = '') {
+        a = a.toLowerCase().trim(); b = b.toLowerCase().trim();
+        const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+        for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+        for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[a.length][b.length];
+      }
+
+      const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+      const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+      function copyText(txt, btn) {
+        navigator.clipboard?.writeText(txt).then(() => {
+          if (!btn) return;
+          const old = btn.textContent;
+          btn.textContent = 'Tersalin!';
+          setTimeout(() => (btn.textContent = old), 1200);
+        });
+      }
+
+      const bar = document.createElement('div');
+      bar.className = 'v7-bar';
+      bar.id = 'v7-sticky-bar';
+      bar.innerHTML = `
+        <div id="v7-bar-info"><b>Slip:</b> 0 Leg • Odds 1.00x</div>
+        <div style="display:flex;gap:5px;">
+          <button class="v7-btn" id="v7-filter-ko" title="Filter kickoff 1-2 jam ke depan">Siap Kick-Off</button>
+          <button class="v7-btn" id="v7-open-drawer-quick">Upgrade Lab</button>
+        </div>
+      `;
+      document.body.appendChild(bar);
+
+      const fab = document.createElement('button');
+      fab.className = 'v7-fab';
+      fab.textContent = '⚡ V7';
+      document.body.appendChild(fab);
+
+      const panel = document.createElement('div');
+      panel.className = 'v7-panel';
+      panel.innerHTML = `
+        <div class="v7-row" style="margin-bottom:8px;">
+          <b style="color:#7dd3fc;">B.STATS v7 Upgrade Lab</b>
+          <button class="v7-btn" id="v7-close">Tutup</button>
+        </div>
+        <div class="v7-tabs" id="v7-tabs">
+          <button class="v7-tab active" data-t="overview">Banker & Gol 3+</button>
+          <button class="v7-tab" data-t="bojal">BoJal Live</button>
+          <button class="v7-tab" data-t="hedge">Hedge & Parlay</button>
+          <button class="v7-tab" data-t="clv">CLV Audit</button>
+          <button class="v7-tab" data-t="session">Session & Backup</button>
+        </div>
+        <div id="v7-body"></div>
+      `;
+      document.body.appendChild(panel);
+
+      const togglePanel = () => { panel.classList.toggle('open'); if (panel.classList.contains('open')) renderTab('overview'); };
+      fab.onclick = togglePanel;
+      document.getElementById('v7-open-drawer-quick').onclick = togglePanel;
+      document.getElementById('v7-close').onclick = () => panel.classList.remove('open');
+
+      let koFilterActive = false;
+      document.getElementById('v7-filter-ko').onclick = (e) => {
+        koFilterActive = !koFilterActive;
+        e.target.style.borderColor = koFilterActive ? '#22c55e' : '';
+        e.target.style.color = koFilterActive ? '#86efac' : '';
+        document.querySelectorAll('#matchesContainer article, [data-match-id], .match-card, .card').forEach(el => {
+          if (!koFilterActive) { el.classList.remove('v7-hidden-kickoff'); return; }
+          const txt = el.textContent || '';
+          const timeM = txt.match(/ ([01]?\d|2[0-3]):([0-5]\d) /);
+          if (!timeM) return;
+          const now = new Date();
+          const target = new Date();
+          target.setHours(Number(timeM[1]), Number(timeM[2]), 0, 0);
+          const diffMin = (target - now) / 60000;
+          if (diffMin >= -10 && diffMin <= 120) el.classList.remove('v7-hidden-kickoff');
+          else el.classList.add('v7-hidden-kickoff');
+        });
+      };
+
+      function renderTab(tab) {
+        document.querySelectorAll('.v7-tab').forEach(b => b.classList.toggle('active', b.dataset.t === tab));
+        const body = document.getElementById('v7-body');
+        const matches = getMatches();
+
+        if (tab === 'overview') {
+          const ranked = matches.map(m => {
+            const xgH = Number(m.xgH ?? m.homeXg ?? 1.4);
+            const xgA = Number(m.xgA ?? m.awayXg ?? 1.1);
+            const odds = Number(m.oddsH ?? m.homeOdds ?? m.odds ?? 1.8);
+            const p = calcPoisson(xgH, xgA);
+            const fair = 1 / Math.max(0.05, p.pH);
+            const edge = ((odds / fair) - 1) * 100;
+            return { m, xgH, xgA, totalXg: xgH + xgA, odds, fair, edge, p };
+          }).sort((a, b) => b.edge - a.edge);
+
+          const top1 = ranked[0], top2 = ranked[1];
+          const topGoals = [...ranked].sort((a, b) => b.totalXg - a.totalXg).slice(0, 5);
+
+          body.innerHTML = `
+            <div class="v7-box">
+              <div class="v7-row"><b>Banker #1 vs Runner-Up</b><span class="v7-chip ok">Auto Edge</span></div>
+              ${top1 ? `<div style="margin-top:4px;"><b>#1 ${top1.m.home || top1.m.h} vs ${top1.m.away || top1.m.a}</b> — <span class="v7-chip">Edge ${top1.edge >= 0 ? '+' : ''}${top1.edge.toFixed(1)}%</span> <span class="v7-chip ${top1.edge > 3 ? 'ok' : 'warn'}">${top1.edge > 3 ? 'Low Trap' : 'Check Line'}</span></div>` : '<div class="v7-muted">MATCHES_DATA tidak terdeteksi / kosong.</div>'}
+              ${top2 ? `<div class="v7-muted" style="margin-top:3px;">#2 ${top2.m.home || top2.m.h} vs ${top2.m.away || top2.m.a} — Edge ${top2.edge.toFixed(1)}% (Selisih ${(top1.edge - top2.edge).toFixed(1)}%)</div>` : ''}
+            </div>
+            <div class="v7-box">
+              <div class="v7-row"><b>Saran Gol 3+ (Auto-Sync dari MATCHES_DATA)</b><span class="v7-chip hot">Top 5 xG</span></div>
+              ${topGoals.length ? topGoals.map((x, i) => `
+                <div class="v7-row" style="margin-top:5px;">
+                  <span>${i + 1}. <b>${x.m.home || x.m.h} vs ${x.m.away || x.m.a}</b></span>
+                  <span class="v7-chip">xG ${x.totalXg.toFixed(2)} • O2.5 ${(x.p.o25 * 100).toFixed(0)}%</span>
+                </div>
+              `).join('') : '<div class="v7-muted">Menunggu data match aktif.</div>'}
+            </div>
+            <div class="v7-box">
+              <b>Cover Cluster & Top 3 Angles (Quick Peek)</b>
+              ${top1 ? `
+                <div style="margin-top:4px;">Cover Cluster: <b>${top1.p.top3.map(s => s.s).join(', ')}</b> = Total <b>${(top1.p.clusterProb * 100).toFixed(1)}%</b></div>
+                <div class="v7-muted" style="margin-top:3px;">1. Paling Aman: ${top1.m.home || 'Home'} DNB | 2. Value: Edge ${top1.edge.toFixed(1)}% (@${top1.odds.toFixed(2)}) | 3. Alternatif Gol: Over 2.5 (${(top1.p.o25 * 100).toFixed(0)}%)</div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        if (tab === 'bojal') {
+          body.innerHTML = `
+            <div class="v7-box">
+              <b>BoJal Live Engine (Manual Input)</b>
+              <div class="v7-grid">
+                <div><span class="v7-muted">Menit</span><input id="bj-min" class="v7-input" type="number" value="28"></div>
+                <div><span class="v7-muted">Skor Total</span><input id="bj-score" class="v7-input" type="number" value="0"></div>
+                <div><span class="v7-muted">Total SoT</span><input id="bj-sot" class="v7-input" type="number" value="5"></div>
+              </div>
+              <button class="v7-btn" id="bj-calc" style="margin-top:8px;width:100%;">Hitung Sinyal Live</button>
+              <div id="bj-out" style="margin-top:8px;font-size:11px;"></div>
+            </div>
+          `;
+          const run = () => {
+            const min = Number(document.getElementById('bj-min').value);
+            const sc = Number(document.getElementById('bj-score').value);
+            const sot = Number(document.getElementById('bj-sot').value);
+            const out = document.getElementById('bj-out');
+            if (sc > 0) out.innerHTML = `<span class="v7-chip ok">Sudah Gol (${sc})</span> — Fokus Over next goal jika tekanan lanjut.`;
+            else if (min <= 38 && sot >= 4) out.innerHTML = `<span class="v7-chip hot">GAS Over 0.5 HT</span> — Menit ${min}' | SoT ${sot} (tekanan tinggi, ideal odds ≥ 1.90).`;
+            else if (sot <= 1) out.innerHTML = `<span class="v7-chip warn">SKIP</span> — Menit ${min}' | SoT ${sot} terlalu pasif.`;
+            else out.innerHTML = `<span class="v7-chip">TUNGGU 5-10 MENIT</span> — Tunggu lonjakan SoT / odds naik.`;
+          };
+          document.getElementById('bj-calc').onclick = run;
+          run();
+        }
+
+        if (tab === 'hedge') {
+          const slip = getSlip();
+          const totalOdds = slip.reduce((a, x) => a * (Number(x.odds) || 1), 1);
+          body.innerHTML = `
+            <div class="v7-box">
+              <div class="v7-row"><b>Hedging & Single vs Parlay</b><button class="v7-btn" id="v7-pull-slip">Pull From Slip</button></div>
+              <div class="v7-grid">
+                <div><span class="v7-muted">Total Odds</span><input id="hd-odds" class="v7-input" type="number" step="0.01" value="${totalOdds > 1 ? totalOdds.toFixed(2) : '4.10'}"></div>
+                <div><span class="v7-muted">Stake (Rp)</span><input id="hd-stake" class="v7-input" type="number" value="100000"></div>
+                <div><span class="v7-muted">Leg</span><input id="hd-leg" class="v7-input" type="number" value="${slip.length || 3}"></div>
+              </div>
+              <div id="hd-out" style="margin-top:8px;"></div>
+            </div>
+          `;
+          const calc = () => {
+            const o = Math.max(1.01, Number(document.getElementById('hd-odds').value));
+            const st = Math.max(1000, Number(document.getElementById('hd-stake').value));
+            const leg = Math.max(1, Number(document.getElementById('hd-leg').value));
+            const pot = st * o;
+            const singleStake = st / leg;
+            const probImplied = (1 / o) * 100;
+            document.getElementById('hd-out').innerHTML = `
+              <div><b>Cek Alternatif:</b> ${leg} tim Parlay (<b>${o.toFixed(2)}x</b>) peluang impas ~<b>${probImplied.toFixed(1)}%</b>. Jika dipecah Single rata (${leg} × Rp${Math.round(singleStake).toLocaleString('id-ID')}), butuh minimal <b>${Math.ceil(leg * 0.6)} tembus</b> untuk balik modal/profit tipis.</div>
+              <div class="v7-grid" style="margin-top:6px;">
+                <div class="v7-box" style="margin:0;"><b>Hold Full</b><br>Profit: Rp${Math.round(pot - st).toLocaleString('id-ID')}</div>
+                <div class="v7-box" style="margin:0;"><b>Hedge 30%</b><br>Lock: Rp${Math.round(pot * 0.3).toLocaleString('id-ID')}</div>
+                <div class="v7-box" style="margin:0;"><b>Hedge 60%</b><br>Lock: Rp${Math.round(pot * 0.6).toLocaleString('id-ID')}</div>
+              </div>
+            `;
+          };
+          document.getElementById('v7-pull-slip').onclick = () => {
+            const s = getSlip();
+            if (s.length) {
+              document.getElementById('hd-odds').value = s.reduce((a, x) => a * (Number(x.odds) || 1), 1).toFixed(2);
+              document.getElementById('hd-leg').value = s.length;
+            }
+            calc();
+          };
+          ['hd-odds', 'hd-stake', 'hd-leg'].forEach(id => document.getElementById(id).oninput = calc);
+          calc();
+        }
+
+        if (tab === 'clv') {
+          const logs = readJSON(STORE_CLV, []);
+          const w = logs.filter(x => x.res === 'W').length;
+          const l = logs.filter(x => x.res === 'L').length;
+          const decided = w + l;
+          const beat = logs.filter(x => Number(x.open) > Number(x.close)).length;
+          const wr = decided ? ((w / decided) * 100).toFixed(0) : 0;
+          const beatPct = logs.length ? ((beat / logs.length) * 100).toFixed(0) : 0;
+          const roi = decided ? (((logs.filter(x => x.res === 'W').reduce((a, x) => a + (Number(x.open) - 1), 0) - l) / decided) * 100).toFixed(1) : '0.0';
+
+          body.innerHTML = `
+            <div class="v7-box">
+              <div class="v7-row"><b>CLV Audit & Win/Loss</b><span class="v7-chip ok">Beat ${beatPct}% | WR ${wr}% | ROI ${roi}%</span></div>
+              <div class="v7-grid" style="margin-top:6px;">
+                <input id="clv-team" class="v7-input" placeholder="Tim / Laga">
+                <input id="clv-open" class="v7-input" type="number" step="0.01" placeholder="Odds Pasang">
+                <input id="clv-close" class="v7-input" type="number" step="0.01" placeholder="Closing Odds">
+              </div>
+              <input id="clv-note" class="v7-input" style="margin-top:5px;" placeholder="Alasan masuk/skip (misal: kartu merah m20)">
+              <button class="v7-btn" id="clv-add" style="margin-top:6px;width:100%;">Tambah Log CLV</button>
+              <div id="clv-alias-warn" class="v7-muted" style="margin-top:4px;color:#fcd34d;"></div>
+            </div>
+            <div id="clv-list">${logs.map((x, idx) => `
+              <div class="v7-box">
+                <div class="v7-row">
+                  <b>${x.team}</b>
+                  <div style="display:flex;gap:3px;">
+                    <button class="v7-btn" data-res="W" data-idx="${idx}" style="${x.res === 'W' ? 'border-color:#22c55e;color:#86efac;' : ''}">W</button>
+                    <button class="v7-btn" data-res="L" data-idx="${idx}" style="${x.res === 'L' ? 'border-color:#ef4444;color:#fca5a5;' : ''}">L</button>
+                    <button class="v7-btn" data-res="V" data-idx="${idx}" style="${x.res === 'V' ? 'border-color:#f59e0b;color:#fcd34d;' : ''}">V</button>
+                  </div>
+                </div>
+                <div class="v7-muted">Open: ${x.open} | Close: ${x.close} ${x.note ? '• ' + x.note : ''}</div>
+              </div>
+            `).join('')}</div>
+          `;
+
+          document.getElementById('clv-add').onclick = () => {
+            const team = document.getElementById('clv-team').value.trim();
+            if (!team) return;
+            const similar = logs.find(x => x.team.toLowerCase() !== team.toLowerCase() && levenshtein(x.team, team) <= 2);
+            if (similar) {
+              document.getElementById('clv-alias-warn').textContent = `⚠️ Mirip dengan entri "${similar.team}". Pastikan ejaan konsisten.`;
+            }
+            logs.unshift({
+              team,
+              open: document.getElementById('clv-open').value || '1.80',
+              close: document.getElementById('clv-close').value || '1.75',
+              note: document.getElementById('clv-note').value.trim(),
+              res: ''
+            });
+            writeJSON(STORE_CLV, logs);
+            renderTab('clv');
+          };
+          body.querySelectorAll('[data-res]').forEach(btn => {
+            btn.onclick = () => {
+              logs[Number(btn.dataset.idx)].res = btn.dataset.res;
+              writeJSON(STORE_CLV, logs);
+              renderTab('clv');
+            };
+          });
+        }
+
+        if (tab === 'session') {
+          const slip = getSlip();
+          const clv = readJSON(STORE_CLV, []);
+          const avgOdds = slip.length ? (slip.reduce((a, x) => a + Number(x.odds || 1), 0) / slip.length).toFixed(2) : '1.00';
+          const chk = readJSON(STORE_CHECKLIST, { cedera: false, rotasi: false, cuaca: false });
+          body.innerHTML = `
+            <div class="v7-box">
+              <b>Session Guard (Panduan Live Snapshot)</b>
+              <div style="margin-top:4px;">Leg di Slip: <b>${slip.length}</b> • Avg Odds: <b>${avgOdds}</b> • Log CLV: <b>${clv.length}</b></div>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <button class="v7-btn" id="v7-export-json">Export JSON Backup</button>
+                <button class="v7-btn" id="v7-import-json">Import JSON</button>
+                <input type="file" id="v7-file-in" accept=".json" style="display:none;">
+              </div>
+            </div>
+            <div class="v7-box">
+              <b>Vibe & Pundit Intel: Checklist Manual</b>
+              <div style="display:flex;gap:10px;margin-top:5px;">
+                <label><input type="checkbox" id="chk-cedera" ${chk.cedera ? 'checked' : ''}> Cek Cedera</label>
+                <label><input type="checkbox" id="chk-rotasi" ${chk.rotasi ? 'checked' : ''}> Cek Rotasi</label>
+                <label><input type="checkbox" id="chk-cuaca" ${chk.cuaca ? 'checked' : ''}> Cek Cuaca</label>
+              </div>
+              <div class="v7-muted" style="margin-top:4px;">Action Verdict: Ikuti Sharp Flow (hindari all-in / tunggu 15 menit pertama).</div>
+            </div>
+          `;
+          ['cedera', 'rotasi', 'cuaca'].forEach(k => {
+            document.getElementById('chk-' + k).onchange = (e) => {
+              chk[k] = e.target.checked;
+              writeJSON(STORE_CHECKLIST, chk);
+            };
+          });
+          document.getElementById('v7-export-json').onclick = () => {
+            const blob = new Blob([JSON.stringify({ clv, wlNotes: readJSON(STORE_WL_NOTE, {}), chk }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `bstats-v7-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+          };
+          document.getElementById('v7-import-json').onclick = () => document.getElementById('v7-file-in').click();
+          document.getElementById('v7-file-in').onchange = (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            f.text().then(t => {
+              const d = JSON.parse(t);
+              if (d.clv) writeJSON(STORE_CLV, d.clv);
+              if (d.wlNotes) writeJSON(STORE_WL_NOTE, d.wlNotes);
+              if (d.chk) writeJSON(STORE_CHECKLIST, d.chk);
+              renderTab('session');
+            });
+          };
+        }
+      }
+
+      document.getElementById('v7-tabs').onclick = (e) => {
+        if (e.target.dataset.t) renderTab(e.target.dataset.t);
+      };
+
+      function decorateCards() {
+        const matches = getMatches();
+        const cards = document.querySelectorAll('#matchesContainer article, .match-card, [data-match-id]');
+        cards.forEach((card, i) => {
+          if (card.querySelector('.v7-card-addon')) return;
+          const m = matches[i] || {};
+          const xgH = Number(m.xgH ?? m.homeXg ?? 1.5);
+          const xgA = Number(m.xgA ?? m.awayXg ?? 1.1);
+          const odds = Number(m.oddsH ?? m.homeOdds ?? m.odds ?? 1.75);
+          const corners = Number(m.cornerAvg ?? m.corners ?? 9.5);
+          const p = calcPoisson(xgH, xgA);
+          const fair = 1 / Math.max(0.05, p.pH);
+          const edge = ((odds / fair) - 1) * 100;
+          const safeTxt = edge >= 4 ? 'Aman meski xG -0.3' : `Rawan < @${(fair * 1.03).toFixed(2)}`;
+          const hotCorner = corners >= 10.5 ? '<span class="v7-chip hot">HOT: Radar Corner</span>' : '';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'v7-card-addon';
+          wrap.innerHTML = `
+            <button class="v7-btn v7-toggle-tip">Breakdown V7</button>
+            <span class="v7-chip ${edge >= 0 ? 'ok' : 'warn'}">Edge ${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%</span>
+            <span class="v7-chip">${safeTxt}</span>
+            ${hotCorner}
+            <button class="v7-btn v7-copy-skip">Copy Skip</button>
+            <div class="v7-tooltip">
+              Poisson Win: <b>${(p.pH * 100).toFixed(1)}%</b> | Fair Odds: <b>${fair.toFixed(2)}</b> | Pasar: <b>${odds.toFixed(2)}</b><br>
+              Cover Cluster: <b>${p.top3.map(s => s.s).join(', ')}</b> (${(p.clusterProb * 100).toFixed(1)}%)
+            </div>
+          `;
+          wrap.querySelector('.v7-toggle-tip').onclick = (ev) => {
+            ev.stopPropagation();
+            wrap.querySelector('.v7-tooltip').classList.toggle('show');
+          };
+          wrap.querySelector('.v7-copy-skip').onclick = (ev) => {
+            ev.stopPropagation();
+            const title = (m.home || m.h) ? `${m.home || m.h} vs ${m.away || m.a}` : (card.querySelector('h3,h4,.teams')?.textContent?.trim() || 'Match');
+            copyText(`${title} | xG ${xgH.toFixed(2)}-${xgA.toFixed(2)} | Edge ${edge.toFixed(1)}% | Status: SKIP/Pantau`, ev.target);
+          };
+          card.appendChild(wrap);
+        });
+      }
+
+      function updateStickySlip() {
+        const slip = getSlip();
+        const totalOdds = slip.reduce((a, x) => a * (Number(x.odds) || 1), 1);
+        const conflict = slip.length >= 2 && slip.filter(x => /away|btts|over/i.test(JSON.stringify(x))).length >= 2;
+        const info = document.getElementById('v7-bar-info');
+        if (info) {
+          info.innerHTML = `<b>Slip:</b> ${slip.length} Leg • Odds <b>${totalOdds.toFixed(2)}x</b> ${conflict ? '<span class="v7-nav-dot" title="Soft Conflict: pasar seragam/away/BTTS"></span>' : ''}`;
+        }
+      }
+
+      setInterval(() => {
+        decorateCards();
+        updateStickySlip();
+      }, 1500);
+
+      decorateCards();
+      updateStickySlip();
+    })();
     </script>
 
 </body>
