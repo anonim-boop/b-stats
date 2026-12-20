@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS </title>
+    <title>B.STATS</title>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,7 +390,13 @@
         <!-- TAB 4: GUIDE & PRO TIPS -->
         <section id="view-guide" class="hidden space-y-4">
             <div class="glass-card border border-slate-800 rounded-2xl p-4 space-y-3 text-xs text-slate-300 leading-relaxed">
-                <h2 class="text-base font-extrabold text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-book-open"></i> Panduan Manajemen Modal & Anti-Bentrok</h2>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h2 class="text-base font-extrabold text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-book-open"></i> Panduan Manajemen Modal & Anti-Bentrok</h2>
+                    <button id="v9SuiteLauncher" type="button" onclick="window.v9OpenSuite && window.v9OpenSuite()" class="shrink-0 bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 active:scale-95 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1.5 border border-emerald-300/60 shadow">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>semua fitur baru b.stats</span>
+                    </button>
+                </div>
                 <div class="bg-slate-950/90 border border-slate-800 p-3 rounded-xl space-y-1.5">
                     <strong class="text-amber-300 block">1. Prinsip 100% Anti-Bentrok Parlay</strong>
                     <p>Jangan pernah menggabungkan 2 pasar dari pertandingan yang sama dalam satu tiket parlay reguler. Gunakan fitur <strong>Exclusive Safe Parlay Bills</strong> di tab Parlay untuk paket otomatis dengan pertandingan terpisah.</p>
@@ -544,207 +550,57 @@
         // 1B. TEAM LOGO / CREST GENERATOR (CLEAN, NO-COLLISION, OFFLINE-SAFE SVG)
         // ==========================================
         const TEAM_COLORS = {
-            "Brighton and Hove Albion": [
-                        "#0057B8",
-                        "#FFFFFF"
-            ],
-            "Ipswich Town": [
-                        "#0044A9",
-                        "#FFFFFF"
-            ],
-            "Nottingham Forest": [
-                        "#DD0000",
-                        "#FFFFFF"
-            ],
-            "Everton": [
-                        "#003399",
-                        "#FFFFFF"
-            ],
-            "Sunderland": [
-                        "#EB172B",
-                        "#FFFFFF"
-            ],
-            "Crystal Palace": [
-                        "#1B458F",
-                        "#C4122E"
-            ],
-            "Arsenal": [
-                        "#EF0107",
-                        "#FFFFFF"
-            ],
-            "Manchester United": [
-                        "#DA291C",
-                        "#FBE122"
-            ],
-            "Freiburg": [
-                        "#111111",
-                        "#FFFFFF"
-            ],
-            "VfB Stuttgart": [
-                        "#E32219",
-                        "#FFFFFF"
-            ],
-            "Union Berlin": [
-                        "#D4011D",
-                        "#FFFFFF"
-            ],
-            "TSG 1899 Hoffenheim": [
-                        "#1961B5",
-                        "#FFFFFF"
-            ],
-            "Schalke 04": [
-                        "#004D9D",
-                        "#FFFFFF"
-            ],
-            "Borussia Monchengladbach": [
-                        "#111111",
-                        "#FFFFFF"
-            ],
-            "Rayo Vallecano": [
-                        "#FFFFFF",
-                        "#E53027"
-            ],
-            "Malaga": [
-                        "#0099FF",
-                        "#FFFFFF"
-            ],
-            "Celta": [
-                        "#8AC3EE",
-                        "#FFFFFF"
-            ],
-            "Atletico Madrid": [
-                        "#CB3524",
-                        "#FFFFFF"
-            ],
-            "Deportivo Alaves": [
-                        "#0761AF",
-                        "#FFFFFF"
-            ],
-            "Elche": [
-                        "#FFFFFF",
-                        "#00843D"
-            ],
-            "Getafe": [
-                        "#004FA3",
-                        "#FFFFFF"
-            ],
-            "Levante UD": [
-                        "#004D98",
-                        "#A50044"
-            ],
-            "Deportivo de A Coruna": [
-                        "#0055A4",
-                        "#FFFFFF"
-            ],
-            "Real Madrid": [
-                        "#FFFFFF",
-                        "#FEBE10"
-            ],
-            "Fiorentina": [
-                        "#482E92",
-                        "#FFFFFF"
-            ],
-            "Bologna 1909": [
-                        "#1A2F48",
-                        "#A21C26"
-            ],
-            "Union Venezia": [
-                        "#000000",
-                        "#FF6600"
-            ],
-            "Monza": [
-                        "#E30613",
-                        "#FFFFFF"
-            ],
-            "Torino": [
-                        "#8A1E03",
-                        "#FFFFFF"
-            ],
-            "Cagliari Calcio": [
-                        "#002350",
-                        "#9E1B32"
-            ],
-            "Genoa": [
-                        "#991E2D",
-                        "#003366"
-            ],
-            "Udinese Calcio": [
-                        "#111111",
-                        "#FFFFFF"
-            ],
-            "Atalanta": [
-                        "#1E71B8",
-                        "#111111"
-            ],
-            "Napoli": [
-                        "#0082C8",
-                        "#FFFFFF"
-            ],
-            "N.E.C.": [
-                        "#E30613",
-                        "#00843D"
-            ],
-            "ADO Den Haag": [
-                        "#00843D",
-                        "#FFD100"
-            ],
-            "Cambuur": [
-                        "#FFD100",
-                        "#003399"
-            ],
-            "Groningen": [
-                        "#00843D",
-                        "#FFFFFF"
-            ],
-            "Feyenoord": [
-                        "#ED1C24",
-                        "#FFFFFF"
-            ],
-            "Twente": [
-                        "#E30613",
-                        "#FFFFFF"
-            ],
-            "Albacete Balompie": [
-                        "#FFFFFF",
-                        "#E30613"
-            ],
-            "Mallorca": [
-                        "#E20613",
-                        "#111111"
-            ],
-            "Hannover 96": [
-                        "#00843D",
-                        "#111111"
-            ],
-            "Kaiserslautern": [
-                        "#E30613",
-                        "#FFFFFF"
-            ],
-            "Darmstadt 98": [
-                        "#004E9E",
-                        "#FFFFFF"
-            ],
-            "Greuther Furth": [
-                        "#00843D",
-                        "#FFFFFF"
-            ],
-            "Arema": [
-                        "#003399",
-                        "#FFFFFF"
-            ],
-            "Persib Bandung": [
-                        "#0047AB",
-                        "#FFFFFF"
-            ],
-            "Bhayangkara": [
-                        "#FDE100",
-                        "#111111"
-            ],
-            "Borneo": [
-                        "#F37021",
-                        "#111111"
-            ]
-};
+            "Brighton and Hove Albion": ["#0057B8", "#FFFFFF"],
+            "Ipswich Town": ["#0044A9", "#FFFFFF"],
+            "Nottingham Forest": ["#DD0000", "#FFFFFF"],
+            "Everton": ["#003399", "#FFFFFF"],
+            "Sunderland": ["#EB172B", "#FFFFFF"],
+            "Crystal Palace": ["#1B458F", "#C4122E"],
+            "Arsenal": ["#EF0107", "#FFFFFF"],
+            "Manchester United": ["#DA291C", "#FBE122"],
+            "Freiburg": ["#111111", "#FFFFFF"],
+            "VfB Stuttgart": ["#E32219", "#FFFFFF"],
+            "Union Berlin": ["#D4011D", "#FFFFFF"],
+            "TSG 1899 Hoffenheim": ["#1961B5", "#FFFFFF"],
+            "Schalke 04": ["#004D9D", "#FFFFFF"],
+            "Borussia Monchengladbach": ["#111111", "#FFFFFF"],
+            "Rayo Vallecano": ["#FFFFFF", "#E53027"],
+            "Malaga": ["#0099FF", "#FFFFFF"],
+            "Celta": ["#8AC3EE", "#FFFFFF"],
+            "Atletico Madrid": ["#CB3524", "#FFFFFF"],
+            "Deportivo Alaves": ["#0761AF", "#FFFFFF"],
+            "Elche": ["#FFFFFF", "#00843D"],
+            "Getafe": ["#004FA3", "#FFFFFF"],
+            "Levante UD": ["#004D98", "#A50044"],
+            "Deportivo de A Coruna": ["#0055A4", "#FFFFFF"],
+            "Real Madrid": ["#FFFFFF", "#FEBE10"],
+            "Fiorentina": ["#482E92", "#FFFFFF"],
+            "Bologna 1909": ["#1A2F48", "#A21C26"],
+            "Union Venezia": ["#000000", "#FF6600"],
+            "Monza": ["#E30613", "#FFFFFF"],
+            "Torino": ["#8A1E03", "#FFFFFF"],
+            "Cagliari Calcio": ["#002350", "#9E1B32"],
+            "Genoa": ["#991E2D", "#003366"],
+            "Udinese Calcio": ["#111111", "#FFFFFF"],
+            "Atalanta": ["#1E71B8", "#111111"],
+            "Napoli": ["#0082C8", "#FFFFFF"],
+            "N.E.C.": ["#E30613", "#00843D"],
+            "ADO Den Haag": ["#00843D", "#FFD100"],
+            "Cambuur": ["#FFD100", "#003399"],
+            "Groningen": ["#00843D", "#FFFFFF"],
+            "Feyenoord": ["#ED1C24", "#FFFFFF"],
+            "Twente": ["#E30613", "#FFFFFF"],
+            "Albacete Balompie": ["#FFFFFF", "#E30613"],
+            "Mallorca": ["#E20613", "#111111"],
+            "Hannover 96": ["#00843D", "#111111"],
+            "Kaiserslautern": ["#E30613", "#FFFFFF"],
+            "Darmstadt 98": ["#004E9E", "#FFFFFF"],
+            "Greuther Furth": ["#00843D", "#FFFFFF"],
+            "Arema": ["#003399", "#FFFFFF"],
+            "Persib Bandung": ["#0047AB", "#FFFFFF"],
+            "Bhayangkara": ["#FDE100", "#111111"],
+            "Borneo": ["#F37021", "#111111"]
+        };
 
         function getTeamAbbr(name) {
             const cleaned = name.replace(/^(VfL|FSV|BB|ES|SAS|AS|FC)\s+/i, '').trim();
@@ -872,31 +728,29 @@
                 }
             ];
 
-            // Rotate market categories so Banker of the Day is diverse across match IDs
             const preferredOrder = [
-                candidates[0], // Over / Total Asia
-                candidates[2], // HDP
-                candidates[1], // Total Personal
-                candidates[3], // BTTS
-                candidates[4], // Corner
-                candidates[6], // Under
-                candidates[5]  // Kartu Kuning
+                candidates[0],
+                candidates[2],
+                candidates[1],
+                candidates[3],
+                candidates[4],
+                candidates[6],
+                candidates[5]
             ];
             return preferredOrder[(m.id + slotIndex) % preferredOrder.length];
         }
 
         function renderBankerCarousel() {
             const container = document.getElementById('bankerCarousel');
-            // Pick top diverse matches across different leagues/profiles and assign varied high-probability markets
             const pools = [
-                MATCHES_DATA.find(x => x.id === 15) || MATCHES_DATA[0], // Over / Asia
-                MATCHES_DATA.find(x => x.id === 4)  || MATCHES_DATA[1], // HDP
-                MATCHES_DATA.find(x => x.id === 27) || MATCHES_DATA[2], // Total Personal
-                MATCHES_DATA.find(x => x.id === 8)  || MATCHES_DATA[3], // BTTS
-                MATCHES_DATA.find(x => x.id === 1)  || MATCHES_DATA[4], // Corner
-                MATCHES_DATA.find(x => x.id === 29) || MATCHES_DATA[5], // Under
-                MATCHES_DATA.find(x => x.id === 19) || MATCHES_DATA[6], // Kartu Kuning
-                MATCHES_DATA.find(x => x.id === 12) || MATCHES_DATA[7]  // Variasi lanjutan
+                MATCHES_DATA.find(x => x.id === 15) || MATCHES_DATA[0],
+                MATCHES_DATA.find(x => x.id === 4)  || MATCHES_DATA[1],
+                MATCHES_DATA.find(x => x.id === 27) || MATCHES_DATA[2],
+                MATCHES_DATA.find(x => x.id === 8)  || MATCHES_DATA[3],
+                MATCHES_DATA.find(x => x.id === 1)  || MATCHES_DATA[4],
+                MATCHES_DATA.find(x => x.id === 29) || MATCHES_DATA[5],
+                MATCHES_DATA.find(x => x.id === 19) || MATCHES_DATA[6],
+                MATCHES_DATA.find(x => x.id === 12) || MATCHES_DATA[7]
             ];
             const marketCycle = [0, 2, 1, 3, 4, 6, 5, 0];
 
@@ -912,7 +766,6 @@
                     6: { type: 'Under', pick: (m.xgH + m.xgA) <= 2.95 ? 'Under 3.5 Goals' : 'Under 4.0 Goal Line', odds: 1.55, prob: 95.5, ev: '+48.0%' }
                 };
                 const chosen = cycleMap[marketCycle[idx]] || base;
-                const slipKey = `${m.id}__${chosen.pick}`;
                 const inSlip = parlaySlip.some(s => s.id === m.id && s.pick === chosen.pick);
                 return `
                 <div class="shrink-0 w-[272px] sm:w-[298px] bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/50 border border-amber-400/50 rounded-2xl p-3 banker-glow flex flex-col justify-between gap-2">
@@ -933,7 +786,7 @@
                     </div>
                     <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
                         <div class="text-[10px] font-mono text-slate-300">Odds <strong class="text-amber-300">${chosen.odds.toFixed(2)}</strong> • <span class="text-emerald-400">${chosen.ev}</span></div>
-                        <button onclick="addDiverseBankerToSlip(${m.id}, '${chosen.pick.replace(/'/g, "\'")}', ${chosen.odds}, ${chosen.prob})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
+                        <button onclick="addDiverseBankerToSlip(${m.id}, '${chosen.pick.replace(/'/g, "\\'")}', ${chosen.odds}, ${chosen.prob})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
                             ${inSlip ? '✓ Di Slip' : '+ Slip'}
                         </button>
                     </div>
@@ -2030,7 +1883,6 @@
             return (Math.pow(lambda, k) * Math.exp(-lambda)) / v6Factorial(k);
         }
 
-        // Authentic Poisson calculation from xG (xgH, xgA) -> realistic probabilities (52%-75% typical)
         function v6CalcPoissonMetrics(m) {
             const lh = Math.max(0.2, Number(m.xgH) || 1.2);
             const la = Math.max(0.2, Number(m.xgA) || 1.0);
@@ -2052,7 +1904,6 @@
             const pHomeOver15 = 1 - (v6Poisson(lh, 0) + v6Poisson(lh, 1));
             const pAwayOver15 = 1 - (v6Poisson(la, 0) + v6Poisson(la, 1));
 
-            // Determine realistic probability for the match's main pick (capped honestly in 35%-82%)
             const pick = (m.pick || '').toLowerCase();
             let rawProb = Math.max(pHome, pAway);
             if (pick.includes('over 2.5')) rawProb = pOver25;
@@ -2080,7 +1931,6 @@
             const realEV = Number((((realProbPct / 100) * marketOdds - 1) * 100).toFixed(1));
             const xgDiff = Math.abs(lh - la);
 
-            // Deterministic Referee Strictness & xPts Divergence (honestly labeled as profile estimate)
             const refSeed = (m.id * 17 + m.home.length * 3) % 100;
             const refAvgCards = Number((3.2 + (refSeed / 100) * 2.4).toFixed(1));
             const refStyle = refAvgCards >= 4.7 ? 'Galak (Ketat)' : (refAvgCards >= 3.9 ? 'Moderat' : 'Longgar (Flow)');
@@ -2089,7 +1939,6 @@
                 ? `${m.home} Overperforming (+${xptsDeltaH} xPts) ⚠️`
                 : (Number(xptsDeltaH) <= -1.2 ? `${m.home} Underperforming (${xptsDeltaH} xPts) 💎` : 'Seimbang vs xPts');
 
-            // Safety Rating & SKIP / NO BET
             const isCardOrCorner = pick.includes('corner') || pick.includes('kartu');
             let safetyLabel = 'AMAN';
             let safetyClass = 'v6-badge-safe';
@@ -2164,13 +2013,11 @@
             if (typeof filterMatches === 'function') filterMatches();
         }
 
-        // Non-destructively decorate rendered match cards with V6 Safety Rating, Poisson Prob, Fair Odds, Referee & xPts
         function v6DecorateMatchCards() {
             const container = document.getElementById('matchesContainer');
             if (!container) return;
             const cards = container.querySelectorAll('article');
             cards.forEach(card => {
-                // Find match ID from existing button onclick attribute
                 const btn = card.querySelector('button[onclick*="toggleSlipMatch("]');
                 if (!btn) return;
                 const matchIdMatch = btn.getAttribute('onclick').match(/toggleSlipMatch\((\d+)\)/);
@@ -2189,7 +2036,6 @@
                     card.style.display = '';
                 }
 
-                // Avoid duplicating strip on re-runs
                 const oldStrip = card.querySelector('.v6-info-strip');
                 if (oldStrip) oldStrip.remove();
 
@@ -2217,7 +2063,6 @@
             });
         }
 
-        // Non-destructively decorate Parlay Slip Drawer with Honest Parlay Decay Calculator
         function v6DecorateSlipDrawer() {
             const probEl = document.getElementById('slipCombinedProb');
             if (!probEl) return;
@@ -2258,7 +2103,6 @@
             `;
         }
 
-        // Non-destructively decorate 22-Market Modal with Fair Odds vs Odds Bandar summary box
         function v6Decorate22MarketModal() {
             const badge = document.getElementById('uModalBadge');
             const body = document.getElementById('uModalBody');
@@ -2283,7 +2127,6 @@
             body.insertBefore(box, body.firstChild);
         }
 
-        // CLV Tracker Modal functions
         function v6OpenClvModal() {
             const sel = document.getElementById('v6ClvMatch');
             if (sel && sel.options.length === 0) {
@@ -2377,7 +2220,6 @@
             if (el) el.classList.add('hidden');
         }
 
-        // Safely wrap existing render hooks without modifying original functions
         (function initV6Enhancements() {
             const origFilterMatches = window.filterMatches;
             if (typeof origFilterMatches === 'function') {
@@ -2858,31 +2700,11 @@
     <!-- ============================================================
          B.STATS v9 ALL-IN-ONE POP-UP SUITE (NON-DESTRUCTIVE)
          - Menyatukan 14 fitur pop-up di dalam 1 pop-up modal terpadu
-         - Penempatan tombol: di sebelah kanan atas (bukan bottom nav)
-           agar tidak bertabrakan dengan bottom nav & fitur lama
+         - Penempatan tombol: di sebelah kanan Panduan (tab Guide)
+         - Label tombol: semua fitur baru b.stats
          - Tidak mengubah prediksi, background, maupun fitur lama
     ============================================================ -->
     <style id="bstats-v9-popup-style">
-      #v9SuiteLauncher {
-        position: fixed;
-        right: 12px;
-        bottom: 170px;
-        z-index: 9992;
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #059669, #0d9488);
-        color: #fff;
-        font-size: 11px;
-        font-weight: 800;
-        border: 1px solid rgba(110, 231, 183, 0.65);
-        cursor: pointer;
-        box-shadow: 0 8px 22px rgba(5, 150, 105, 0.42);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-      #v9SuiteLauncher:hover { filter: brightness(1.08); }
-
       #v9SuiteBackdrop {
         position: fixed;
         inset: 0;
@@ -2929,7 +2751,7 @@
       }
       .v9-nav::-webkit-scrollbar { display: none; }
       .v9-pill {
-        shrink: 0;
+        flex-shrink: 0;
         white-space: nowrap;
         padding: 5px 10px;
         border-radius: 999px;
@@ -3000,39 +2822,73 @@
       .v9-act:hover { background: rgba(16,185,129,0.28); }
       .v9-act.amber { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.16); color: #fcd34d; }
       .v9-act.rose { border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.16); color: #fda4af; }
-      .v9-badge { display:inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+      .v9-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 800;
+        border: 1px solid rgba(148,163,184,0.35);
+      }
+      .v9-badge.ok { background: rgba(16,185,129,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+      .v9-badge.warn { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+      .v9-badge.bad { background: rgba(244,63,94,0.22); color: #fda4af; border-color: rgba(244,63,94,0.5); }
+      .v9-mini-bar { height: 6px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 4px; }
+      .v9-mini-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b); }
+      .v9-launcher-btn {
+        background: linear-gradient(135deg, #059669, #0d9488);
+        color: #fff;
+        border: 1px solid rgba(110,231,183,0.65);
+        border-radius: 10px;
+        padding: 5px 10px;
+        font-size: 10px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .v9-launcher-btn:hover { filter: brightness(1.08); }
+      .v9-guide-inline-slot {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
     </style>
 
-    <button id="v9SuiteLauncher" type="button" title="Buka All-in-One Pop-Up Suite (14 fitur)">
-      <i class="fa-solid fa-layer-group"></i>
-      <span>All-in-One Pop-Up</span>
-    </button>
-
-    <div id="v9SuiteBackdrop" role="dialog" aria-modal="true" aria-labelledby="v9SuiteTitle">
-      <div id="v9SuiteModal">
+    <div id="v9SuiteBackdrop" onclick="window.v9CloseSuite && window.v9CloseSuite()">
+      <div id="v9SuiteModal" onclick="event.stopPropagation()">
         <div class="v9-head">
-          <div>
-            <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">B.STATS v9 • 1 Pop-Up Terpadu (Non-Destructive)</div>
-            <h3 id="v9SuiteTitle" class="text-sm sm:text-base font-extrabold text-white">Prediksi & Kontrol Super Pop-Up</h3>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span style="font-size:10px;font-weight:900;background:#10b981;color:#020617;padding:2px 7px;border-radius:6px;">V9 ALL-IN-ONE</span>
+            <strong style="font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">semua fitur baru b.stats</strong>
           </div>
-          <button id="v9CloseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Tutup ✕</button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <select id="v9MatchSelect" class="v9-sel" style="width:auto;max-width:210px;padding:4px 7px;font-size:10px;"></select>
+            <button class="v9-act rose" onclick="window.v9CloseSuite && window.v9CloseSuite()">Tutup ✕</button>
+          </div>
         </div>
+
         <div class="v9-nav" id="v9NavPills">
-          <button class="v9-pill active" data-v9="lock">1. Lock Radar</button>
-          <button class="v9-pill" data-v9="flip">2. Flip-Side</button>
-          <button class="v9-pill" data-v9="clutch">3. Clutch 75+</button>
-          <button class="v9-pill" data-v9="trap">4. Trap Buster</button>
-          <button class="v9-pill" data-v9="heatmap">5. Heat Map</button>
-          <button class="v9-pill" data-v9="duel">6. H2H Duel</button>
-          <button class="v9-pill" data-v9="roulette">7. Lucky Value</button>
-          <button class="v9-pill" data-v9="stress">8. Stress Test</button>
-          <button class="v9-pill" data-v9="split">9. Single vs Parlay</button>
-          <button class="v9-pill" data-v9="parking">10. Parking Lot</button>
-          <button class="v9-pill" data-v9="bojal">11. BoJal Sniper</button>
-          <button class="v9-pill" data-v9="streak">12. Streak & Mood</button>
-          <button class="v9-pill" data-v9="diff">13. Slate Diff & Skip</button>
-          <button class="v9-pill" data-v9="snapshot">14. 1-Tap Snapshot</button>
+          <button class="v9-pill active" data-tab="radar">1. Slate Radar</button>
+          <button class="v9-pill" data-tab="banker">2. Banker #1</button>
+          <button class="v9-pill" data-tab="goals">3. Gol 3+</button>
+          <button class="v9-pill" data-tab="cluster">4. Cover Cluster</button>
+          <button class="v9-pill" data-tab="bojal">5. BoJal Live</button>
+          <button class="v9-pill" data-tab="hedge">6. Hedge & Split</button>
+          <button class="v9-pill" data-tab="clv">7. CLV Audit</button>
+          <button class="v9-pill" data-tab="refxpts">8. Wasit & xPts</button>
+          <button class="v9-pill" data-tab="matrix">9. Odds Matrix</button>
+          <button class="v9-pill" data-tab="parlayguard">10. Parlay Guard</button>
+          <button class="v9-pill" data-tab="squad">11. Squad & Vibe</button>
+          <button class="v9-pill" data-tab="kickoff">12. Kick-Off</button>
+          <button class="v9-pill" data-tab="history">13. Riwayat</button>
+          <button class="v9-pill" data-tab="backup">14. Backup</button>
         </div>
+
         <div class="v9-body" id="v9Body"></div>
       </div>
     </div>
@@ -3041,396 +2897,488 @@
     (() => {
       'use strict';
 
-      const K_PARKING = 'bstats_v9_parking_lot';
-      const K_STREAK  = 'bstats_v9_streak_journal';
-      const K_SKIPVAL = 'bstats_v9_skip_vault';
-      const K_SLATE   = 'bstats_v9_slate_snapshot_prev';
-      const K_HEADER  = 'bstats_v9_custom_header';
+      const KEY_CLV = 'bstats_v7_clv_audit';
+      const KEY_CHK = 'bstats_v7_manual_checklist';
+      const KEY_HIST = 'bstats_v9_session_history';
+      const KEY_NOTES = 'bstats_v9_match_notes';
+      const KEY_V9_TAB = 'bstats_v9_active_tab';
 
-      const readJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-      const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      let activeTab = localStorage.getItem(KEY_V9_TAB) || 'radar';
+      let selectedMatchId = null;
 
-      const getMatches = () => (Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : []);
-      const getSlip = () => (Array.isArray(window.parlaySlip) ? window.parlaySlip : []);
+      const getMatches = () => Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : [];
+      const getSlip = () => Array.isArray(window.parlaySlip) ? window.parlaySlip : [];
+      const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+      const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const fact = n => (n <= 1 ? 1 : n * fact(n - 1));
+      const pois = (lam, k) => (Math.pow(lam, k) * Math.exp(-lam)) / fact(k);
 
-      function matchStats(m) {
-        const xgH = Number(m.xgH ?? 1.5);
+      function calcModel(m) {
+        const xgH = Number(m.xgH ?? 1.4);
         const xgA = Number(m.xgA ?? 1.1);
+        const totalXg = xgH + xgA;
         const odds = Number(m.odds ?? 1.75);
-        const prob = Number(m.modelProb ?? 85);
-        const implied = Number(m.implied ?? (100 / Math.max(1.01, odds)));
-        const evNum = parseFloat(String(m.ev ?? '0').replace('%', '')) || ((prob / 100 * odds - 1) * 100);
-        const trap = String(m.trapRisk ?? 'Medium');
-        let tier = 'warn';
-        if (evNum >= 45 && trap === 'Low') tier = 'safe';
-        else if (trap === 'High' || evNum < 15) tier = 'skip';
-        return { xgH, xgA, totalXg: xgH + xgA, odds, prob, implied, evNum, trap, tier };
+        let pH = 0, pD = 0, pA = 0, o25 = 0;
+        const scores = [];
+        for (let h = 0; h <= 6; h++) {
+          for (let a = 0; a <= 6; a++) {
+            const p = pois(Math.max(0.05, xgH), h) * pois(Math.max(0.05, xgA), a);
+            if (h > a) pH += p; else if (h === a) pD += p; else pA += p;
+            if (h + a >= 3) o25 += p;
+            scores.push({ s: `${h}-${a}`, p });
+          }
+        }
+        scores.sort((a, b) => b.p - a.p);
+        const top3 = scores.slice(0, 3);
+        const clusterProb = top3.reduce((acc, x) => acc + x.p, 0);
+        const fairWin = 1 / Math.max(0.05, Math.max(pH, pA));
+        const edge = ((odds / fairWin) - 1) * 100;
+        const seed = (Number(m.id || 1) * 17 + String(m.home || '').length * 3) % 100;
+        const refCards = Number((3.2 + (seed / 100) * 2.4).toFixed(1));
+        const refStyle = refCards >= 4.7 ? 'Galak' : (refCards >= 3.9 ? 'Moderat' : 'Longgar');
+        const xptsDelta = Number((((Number(m.id || 1) * 13) % 11) - 5) * 0.45).toFixed(1);
+        const trap = String(m.trapRisk || 'Medium');
+        let status = 'AMAN';
+        if (trap === 'High' || (edge < -3 && Math.abs(xgH - xgA) < 0.5)) status = 'SKIP';
+        else if (trap === 'Medium' || edge < 2) status = 'WASPADA';
+        return { xgH, xgA, totalXg, odds, pH, pD, pA, o25, top3, clusterProb, fairWin, edge, refCards, refStyle, xptsDelta, status };
       }
 
-      function flipSideScenario(m) {
-        const s = matchStats(m);
-        if (s.xgH >= s.xgA + 0.8) return { scenario: 'Draw / Under 2.5', why: 'Fav tertekan/buntu, lawan parkir bus.' };
-        if (s.xgA >= s.xgH + 0.8) return { scenario: 'Home DNB / BTTS No', why: 'Tamu gagal tembus blok rendah tuan rumah.' };
-        return { scenario: 'Under 2.5 / 1H Draw', why: 'Laga berimbang, potensi saling kunci di awal.' };
+      function getSelectedMatch() {
+        const ms = getMatches();
+        if (!ms.length) return null;
+        return ms.find(x => String(x.id) === String(selectedMatchId)) || ms[0];
       }
 
-      function pushToSlip(m) {
-        if (!Array.isArray(window.parlaySlip)) return;
+      function syncMatchSelector() {
+        const sel = document.getElementById('v9MatchSelect');
+        const ms = getMatches();
+        if (!sel || !ms.length) return;
+        if (!selectedMatchId) selectedMatchId = ms[0].id;
+        sel.innerHTML = ms.map(m => `<option value="${m.id}" ${String(m.id) === String(selectedMatchId) ? 'selected' : ''}>#${m.id} ${m.home} vs ${m.away}</option>`).join('');
+        sel.onchange = () => { selectedMatchId = Number(sel.value); renderV9Body(); };
+      }
+
+      function addMatchToSlipSafe(m) {
+        if (!m || !Array.isArray(window.parlaySlip)) return;
         const exists = window.parlaySlip.some(x => x.id === m.id);
         if (!exists) {
           window.parlaySlip.push({ id: m.id, home: m.home, away: m.away, pick: m.pick, odds: m.odds, modelProb: m.modelProb });
           if (typeof window.saveState === 'function') window.saveState();
-          if (typeof window.filterMatches === 'function') window.filterMatches();
           if (typeof window.renderSlipDrawer === 'function') window.renderSlipDrawer();
-          if (typeof window.showToast === 'function') window.showToast(`+ ${m.home} vs ${m.away} masuk Slip`);
+          if (typeof window.filterMatches === 'function') window.filterMatches();
+          if (typeof window.showToast === 'function') window.showToast(`+ ${m.home} vs ${m.away} masuk Slip!`);
         }
+        const hist = readJSON(KEY_HIST, []);
+        hist.unshift({ time: new Date().toLocaleTimeString('id-ID'), match: `${m.home} vs ${m.away}`, pick: m.pick, odds: m.odds });
+        writeJSON(KEY_HIST, hist.slice(0, 30));
+        renderV9Body();
       }
 
-      let activeTab = 'lock';
-      let selectedMatchId = null;
-      let rouletteId = null;
+      function renderV9Body() {
+        const body = document.getElementById('v9Body');
+        if (!body) return;
+        document.querySelectorAll('#v9NavPills .v9-pill').forEach(p => p.classList.toggle('active', p.dataset.tab === activeTab));
 
-      const backdrop = document.getElementById('v9SuiteBackdrop');
-      const bodyEl = document.getElementById('v9Body');
-      const launcher = document.getElementById('v9SuiteLauncher');
-      const closeBtn = document.getElementById('v9CloseBtn');
-
-      function openSuite(tabName, matchId) {
-        const ms = getMatches();
-        if (!selectedMatchId && ms.length) selectedMatchId = ms[0].id;
-        if (matchId) selectedMatchId = Number(matchId);
-        if (tabName) activeTab = tabName;
-        document.querySelectorAll('#v9NavPills .v9-pill').forEach(p => p.classList.toggle('active', p.dataset.v9 === activeTab));
-        renderSuite();
-        backdrop.classList.add('open');
-      }
-
-      function closeSuite() { backdrop.classList.remove('open'); }
-
-      launcher.addEventListener('click', () => openSuite(activeTab));
-      closeBtn.addEventListener('click', closeSuite);
-      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeSuite(); });
-
-      document.getElementById('v9NavPills').addEventListener('click', (e) => {
-        const btn = e.target.closest('.v9-pill');
-        if (!btn) return;
-        activeTab = btn.dataset.v9;
-        document.querySelectorAll('#v9NavPills .v9-pill').forEach(p => p.classList.toggle('active', p.dataset.v9 === activeTab));
-        renderSuite();
-      });
-
-      function matchSelectHTML(idAttr, currentId) {
-        const ms = getMatches();
-        return `<select id="${idAttr}" class="v9-sel">${ms.map(m => `<option value="${m.id}" ${Number(m.id) === Number(currentId) ? 'selected' : ''}>#${m.id} ${m.home} vs ${m.away} (${m.kickoff})</option>`).join('')}</select>`;
-      }
-
-      function renderSuite() {
-        const ms = getMatches();
+        const matches = getMatches();
+        const m = getSelectedMatch();
+        const c = m ? calcModel(m) : null;
         const slip = getSlip();
-        const m = ms.find(x => Number(x.id) === Number(selectedMatchId)) || ms[0];
-        if (!m) { bodyEl.innerHTML = '<div class="v9-card">Data pertandingan belum tersedia.</div>'; return; }
 
-        if (activeTab === 'lock') {
-          const s = matchStats(m);
-          const conflict = slip.some(x => Number(x.id) === Number(m.id));
-          bodyEl.innerHTML = `
+        if (!matches.length || !m) {
+          body.innerHTML = '<div class="v9-card">Data pertandingan belum tersedia.</div>';
+          return;
+        }
+
+        if (activeTab === 'radar') {
+          const safeCnt = matches.filter(x => calcModel(x).status === 'AMAN').length;
+          const warnCnt = matches.filter(x => calcModel(x).status === 'WASPADA').length;
+          const skipCnt = matches.filter(x => calcModel(x).status === 'SKIP').length;
+          body.innerHTML = `
             <div class="v9-card">
-              <div class="v9-grid2" style="align-items:end;margin-bottom:8px;">
-                <div><label class="text-[10px] text-slate-400">Pilih Laga</label>${matchSelectHTML('v9LockSel', m.id)}</div>
-                <div class="flex gap-2">
-                  <button class="v9-act" id="v9LockTake">+ Ambil ke Slip</button>
-                  <button class="v9-act amber" id="v9LockPark">Parkir Draft</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <strong>Slate Radar (${matches.length} Laga)</strong>
+                <div style="display:flex;gap:5px;">
+                  <span class="v9-badge ok">AMAN: ${safeCnt}</span>
+                  <span class="v9-badge warn">WASPADA: ${warnCnt}</span>
+                  <span class="v9-badge bad">SKIP: ${skipCnt}</span>
                 </div>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-2">
-                <span class="v9-badge">Verdict: ${s.tier === 'safe' ? 'LOCK LAYAK' : (s.tier === 'skip' ? 'SKIP / HATI-HATI' : 'KONTROL STAKE')}</span>
-                <span class="v9-badge">${conflict ? '⚠️ Sudah ada di Slip' : '✓ Anti-Bentrok Slip'}</span>
+              <div class="v9-muted" style="margin-top:4px;">Klik kotak laga untuk memilih pertandingan aktif di seluruh 14 tab pop-up.</div>
+              <div class="v9-heatmap" style="margin-top:8px;">
+                ${matches.map(x => {
+                  const xc = calcModel(x);
+                  const cls = xc.status === 'AMAN' ? 'v9-hm-safe' : (xc.status === 'SKIP' ? 'v9-hm-skip' : 'v9-hm-warn');
+                  return `<div class="v9-hm-cell ${cls}" data-pick-id="${x.id}">
+                    <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${x.id} ${x.home}</div>
+                    <div style="opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">vs ${x.away}</div>
+                    <div style="margin-top:3px;font-weight:800;">${xc.status} • ${xc.edge >= 0 ? '+' : ''}${xc.edge.toFixed(1)}%</div>
+                  </div>`;
+                }).join('')}
               </div>
-              <div class="font-extrabold text-white text-sm">${m.home} vs ${m.away} — <span class="text-emerald-300">${m.pick} (@${s.odds.toFixed(2)})</span></div>
-              <div class="v9-grid3 mt-2 text-[11px]">
-                <div class="v9-card" style="margin:0;"><b>Angle #1 (Aman)</b><br>${m.pick}</div>
-                <div class="v9-card" style="margin:0;"><b>Angle #2 (Gol)</b><br>xG ${s.totalXg.toFixed(2)} • HT ${m.htGoalProb}%</div>
-                <div class="v9-card" style="margin:0;"><b>Sensitivitas</b><br>${s.evNum >= 40 ? 'Tahan banting' : 'Rawan geser odds'}</div>
-              </div>
-              <div class="mt-2 flex flex-wrap gap-3 text-[11px]">
-                <label><input type="checkbox" id="v9Chk1"> Cedera OK</label>
-                <label><input type="checkbox" id="v9Chk2"> Rotasi OK</label>
-                <label><input type="checkbox" id="v9Chk3"> Cuaca OK</label>
-              </div>
-            </div>`;
-          document.getElementById('v9LockSel').onchange = (e) => { selectedMatchId = Number(e.target.value); renderSuite(); };
-          document.getElementById('v9LockTake').onclick = () => { pushToSlip(m); renderSuite(); };
-          document.getElementById('v9LockPark').onclick = () => {
-            const p = readJ(K_PARKING, []);
-            if (!p.some(x => x.id === m.id)) { p.unshift({ id: m.id, home: m.home, away: m.away, pick: m.pick, odds: m.odds }); writeJ(K_PARKING, p.slice(0, 8)); }
-            renderSuite();
-          };
-        }
-
-        else if (activeTab === 'flip') {
-          bodyEl.innerHTML = ms.slice(0, 12).map(x => {
-            const f = flipSideScenario(x);
-            return `<div class="v9-card">
-              <div class="flex justify-between gap-2"><b>${x.home} vs ${x.away}</b><span class="v9-badge">Pick: ${x.pick}</span></div>
-              <div class="text-amber-300 text-[11px] mt-1">Flip-Side: <b>${f.scenario}</b> — <span class="text-slate-300">${f.why}</span></div>
-            </div>`;
-          }).join('');
-        }
-
-        else if (activeTab === 'clutch') {
-          const clutchList = [...ms].sort((a, b) => (b.xgH + b.xgA + b.htGoalProb * 0.02) - (a.xgH + a.xgA + a.htGoalProb * 0.02)).slice(0, 8);
-          bodyEl.innerHTML = clutchList.map(x => `
-            <div class="v9-card flex items-center justify-between gap-2">
-              <div>
-                <b>${x.home} vs ${x.away}</b> <span class="v9-badge">75'–90+</span>
-                <div class="text-[11px] text-slate-300">Total xG ${(x.xgH + x.xgA).toFixed(2)} • HT ${x.htGoalProb}% • ${x.kickoff}</div>
-              </div>
-              <button class="v9-act" onclick="window.__v9Add(${x.id})">+ Slip</button>
-            </div>`).join('');
-        }
-
-        else if (activeTab === 'trap') {
-          const traps = ms.filter(x => matchStats(x).tier !== 'safe').slice(0, 10);
-          bodyEl.innerHTML = traps.map(x => {
-            const s = matchStats(x);
-            return `<div class="v9-card flex items-center justify-between gap-2">
-              <div>
-                <b>${x.home} vs ${x.away}</b> <span class="v9-badge">${s.trap} Trap</span>
-                <div class="text-[11px] text-rose-200">Why-to-skip: ${x.publicPct || 'Publik padat'} • EV ${x.ev}</div>
-              </div>
-              <button class="v9-act rose" data-skip="${x.id}">Simpan Skip</button>
-            </div>`;
-          }).join('');
-          bodyEl.querySelectorAll('[data-skip]').forEach(btn => {
-            btn.onclick = () => {
-              const obj = ms.find(z => z.id === Number(btn.dataset.skip));
-              if (!obj) return;
-              const v = readJ(K_SKIPVAL, []);
-              v.unshift({ id: obj.id, match: `${obj.home} vs ${obj.away}`, reason: `Trap ${obj.trapRisk} / ${obj.publicPct}` });
-              writeJ(K_SKIPVAL, v.slice(0, 20));
-              btn.textContent = 'Tercatat ✓';
+            </div>
+          `;
+          body.querySelectorAll('[data-pick-id]').forEach(el => {
+            el.onclick = () => {
+              selectedMatchId = Number(el.dataset.pick-id || el.getAttribute('data-pick-id'));
+              syncMatchSelector();
+              activeTab = 'matrix';
+              localStorage.setItem(KEY_V9_TAB, activeTab);
+              renderV9Body();
             };
           });
+          return;
         }
 
-        else if (activeTab === 'heatmap') {
-          bodyEl.innerHTML = `
-            <div class="flex gap-2 mb-2 text-[10px]">
-              <span class="v9-hm-cell v9-hm-safe" style="padding:3px 8px;">Hijau: +EV Aman</span>
-              <span class="v9-hm-cell v9-hm-warn" style="padding:3px 8px;">Kuning: Waspada</span>
-              <span class="v9-hm-cell v9-hm-skip" style="padding:3px 8px;">Merah: Trap/Skip</span>
-            </div>
-            <div class="v9-heatmap">${ms.map(x => {
-              const s = matchStats(x);
-              return `<div class="v9-hm-cell v9-hm-${s.tier}" data-hm="${x.id}">
-                <div class="font-extrabold truncate">${x.home}</div>
-                <div class="truncate opacity-80">vs ${x.away}</div>
-                <div class="font-mono mt-1">@${s.odds.toFixed(2)} • ${x.ev}</div>
-              </div>`;
-            }).join('')}</div>`;
-          bodyEl.querySelectorAll('[data-hm]').forEach(cell => {
-            cell.onclick = () => openSuite('lock', Number(cell.dataset.hm));
-          });
-        }
-
-        else if (activeTab === 'duel') {
-          const m2 = ms[1] || m;
-          bodyEl.innerHTML = `
-            <div class="v9-grid2 mb-2">
-              <div><label class="text-[10px] text-slate-400">Tim A</label>${matchSelectHTML('v9DuelA', m.id)}</div>
-              <div><label class="text-[10px] text-slate-400">Tim B</label>${matchSelectHTML('v9DuelB', m2.id)}</div>
-            </div>
-            <div id="v9DuelOut"></div>`;
-          const drawDuel = () => {
-            const a = ms.find(x => x.id === Number(document.getElementById('v9DuelA').value)) || m;
-            const b = ms.find(x => x.id === Number(document.getElementById('v9DuelB').value)) || m2;
-            const sa = matchStats(a), sb = matchStats(b);
-            const winner = sa.evNum >= sb.evNum ? `${a.home} vs ${a.away}` : `${b.home} vs ${b.away}`;
-            document.getElementById('v9DuelOut').innerHTML = `
-              <div class="v9-grid2">
-                <div class="v9-card"><b>${a.home} vs ${a.away}</b><br>xG: ${sa.totalXg.toFixed(2)} | Acc: ${sa.prob}% | Odds: ${sa.odds} | EV: ${a.ev}</div>
-                <div class="v9-card"><b>${b.home} vs ${b.away}</b><br>xG: ${sb.totalXg.toFixed(2)} | Acc: ${sb.prob}% | Odds: ${sb.odds} | EV: ${b.ev}</div>
-              </div>
-              <div class="v9-card text-emerald-300"><b>Final Verdict:</b> Lebih unggul <b>${winner}</b> dari sisi EV & kontrol risiko.</div>`;
-          };
-          document.getElementById('v9DuelA').onchange = drawDuel;
-          document.getElementById('v9DuelB').onchange = drawDuel;
-          drawDuel();
-        }
-
-        else if (activeTab === 'roulette') {
-          const pool = ms.filter(x => !x.banker && matchStats(x).tier !== 'skip');
-          const pick = pool.find(x => x.id === rouletteId) || pool[0] || m;
-          bodyEl.innerHTML = `
-            <div class="v9-card text-center">
-              <div class="text-[10px] font-mono text-emerald-400">UNDER-THE-RADAR LUCKY VALUE</div>
-              <div class="text-base font-extrabold text-white mt-1">${pick.home} vs ${pick.away}</div>
-              <div class="text-emerald-300 text-xs mt-0.5">${pick.pick} (@${pick.odds.toFixed(2)}) • EV ${pick.ev} • Trap ${pick.trapRisk}</div>
-              <div class="flex justify-center gap-2 mt-3">
-                <button class="v9-act amber" id="v9SpinBtn">🎲 Spin Value Baru</button>
-                <button class="v9-act" id="v9SpinAdd">+ Ambil ke Slip</button>
-              </div>
-            </div>`;
-          document.getElementById('v9SpinBtn').onclick = () => {
-            const c = pool[Math.floor(Math.random() * pool.length)] || m;
-            rouletteId = c.id;
-            renderSuite();
-          };
-          document.getElementById('v9SpinAdd').onclick = () => pushToSlip(pick);
-        }
-
-        else if (activeTab === 'stress') {
-          const baseOdds = slip.length ? slip.reduce((a, x) => a * (Number(x.odds) || 1), 1) : 4.2;
-          bodyEl.innerHTML = `
-            <div class="v9-card space-y-2">
-              <div><label class="text-[11px]">Potongan Odds (%): <b id="v9StOddsLbl">10%</b></label><input id="v9StOdds" type="range" min="0" max="30" value="10" class="w-full"></div>
-              <div><label class="text-[11px]">Potongan Modal (%): <b id="v9StStakeLbl">50%</b></label><input id="v9StStake" type="range" min="0" max="80" value="50" class="w-full"></div>
-              <div id="v9StOut" class="text-emerald-300 font-mono text-xs pt-1"></div>
-            </div>`;
-          const calc = () => {
-            const odCut = Number(document.getElementById('v9StOdds').value);
-            const stCut = Number(document.getElementById('v9StStake').value);
-            document.getElementById('v9StOddsLbl').textContent = odCut + '%';
-            document.getElementById('v9StStakeLbl').textContent = stCut + '%';
-            const adjOdds = baseOdds * (1 - odCut / 100);
-            const adjStake = 100000 * (1 - stCut / 100);
-            document.getElementById('v9StOut').innerHTML = `Odds Stres: <b>${adjOdds.toFixed(2)}x</b> • Stake: <b>Rp ${Math.round(adjStake).toLocaleString('id-ID')}</b> • Est Payout: <b>Rp ${Math.round(adjOdds * adjStake).toLocaleString('id-ID')}</b> • Jika 1 leg meleset: <b>Rp 0 (kecuali hedge)</b>`;
-          };
-          document.getElementById('v9StOdds').oninput = calc;
-          document.getElementById('v9StStake').oninput = calc;
-          calc();
-        }
-
-        else if (activeTab === 'split') {
-          const legs = slip.length ? slip : ms.slice(0, 3);
-          const totalOdds = legs.reduce((a, x) => a * (Number(x.odds) || 1), 1);
-          const stake = 120000;
-          const singleStake = stake / legs.length;
-          bodyEl.innerHTML = `
-            <div class="v9-grid2">
-              <div class="v9-card"><b>Parlay Penuh (${legs.length} Leg)</b><br>Odds: ${totalOdds.toFixed(2)}x<br>Est Payout: Rp ${Math.round(stake * totalOdds).toLocaleString('id-ID')}</div>
-              <div class="v9-card"><b>Pecah Single Rata</b><br>${legs.length} × Rp ${Math.round(singleStake).toLocaleString('id-ID')}<br>Titik impas: ~${Math.ceil(legs.length * 0.6)} leg tembus</div>
-            </div>
-            <div class="v9-card text-[11px] text-amber-200">Simulasi Hedge sisa 1 leg: kunci 35%–50% payout saat leg terakhir kick-off.</div>`;
-        }
-
-        else if (activeTab === 'parking') {
-          const park = readJ(K_PARKING, []);
-          bodyEl.innerHTML = `
-            <div class="v9-card flex gap-2">
-              ${matchSelectHTML('v9ParkSel', m.id)}
-              <button class="v9-act" id="v9ParkAdd">+ Parkir</button>
-            </div>
-            ${park.length ? park.map((p, i) => `
-              <div class="v9-card flex items-center justify-between gap-2">
-                <div><b>${p.home} vs ${p.away}</b> <span class="text-[11px] text-slate-400">${p.pick} (@${Number(p.odds).toFixed(2)})</span></div>
-                <div class="flex gap-1.5">
-                  <button class="v9-act" data-move="${i}">Ke Slip</button>
-                  <button class="v9-act rose" data-del="${i}">Hapus</button>
-                </div>
-              </div>`).join('') : '<div class="v9-card text-slate-400">Parking Lot kosong. Parkir laga ragu di sini sebelum masuk Slip.</div>'}`;
-          document.getElementById('v9ParkAdd').onclick = () => {
-            const pickM = ms.find(z => z.id === Number(document.getElementById('v9ParkSel').value)) || m;
-            if (!park.some(z => z.id === pickM.id)) { park.unshift({ id: pickM.id, home: pickM.home, away: pickM.away, pick: pickM.pick, odds: pickM.odds }); writeJ(K_PARKING, park.slice(0, 6)); }
-            renderSuite();
-          };
-          bodyEl.querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
-            const item = park[Number(b.dataset.move)];
-            if (item) { pushToSlip(item); park.splice(Number(b.dataset.move), 1); writeJ(K_PARKING, park); renderSuite(); }
-          });
-          bodyEl.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-            park.splice(Number(b.dataset.del), 1); writeJ(K_PARKING, park); renderSuite();
-          });
-        }
-
-        else if (activeTab === 'bojal') {
-          bodyEl.innerHTML = `
+        if (activeTab === 'banker') {
+          const ranked = [...matches].map(x => ({ x, c: calcModel(x) })).sort((a, b) => b.c.edge - a.c.edge);
+          const top1 = ranked[0], top2 = ranked[1];
+          body.innerHTML = `
             <div class="v9-card">
-              <div class="v9-grid3">
-                <div><label class="text-[10px]">Menit</label><input id="v9BjMin" type="number" value="27" class="v9-inp"></div>
-                <div><label class="text-[10px]">Skor Total</label><input id="v9BjSc" type="number" value="0" class="v9-inp"></div>
-                <div><label class="text-[10px]">SoT</label><input id="v9BjSot" type="number" value="5" class="v9-inp"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>Banker #1 vs Runner-Up</strong>
+                <span class="v9-badge ok">Selisih Edge ${(top1.c.edge - top2.c.edge).toFixed(1)}%</span>
               </div>
-              <div id="v9BjRes" class="mt-3 font-bold text-emerald-300"></div>
-            </div>`;
-          const run = () => {
+              <div style="margin-top:8px;font-size:13px;font-weight:800;color:#fff;">#1 ${top1.x.home} vs ${top1.x.away}</div>
+              <div class="v9-muted">${top1.x.pick} • Odds @${top1.x.odds.toFixed(2)} • Edge ${top1.c.edge.toFixed(1)}%</div>
+              <div class="v9-mini-bar"><div class="v9-mini-fill" style="width:${Math.min(100, Math.max(15, top1.c.pH * 100))}%"></div></div>
+              <div style="margin-top:8px;display:flex;gap:6px;">
+                <button class="v9-act" id="v9AddTop1">+ Masukkan Banker #1 ke Slip</button>
+              </div>
+            </div>
+            <div class="v9-card">
+              <strong>#2 Runner-Up: ${top2.x.home} vs ${top2.x.away}</strong>
+              <div class="v9-muted">${top2.x.pick} • Odds @${top2.x.odds.toFixed(2)} • Edge ${top2.c.edge.toFixed(1)}%</div>
+            </div>
+          `;
+          document.getElementById('v9AddTop1').onclick = () => addMatchToSlipSafe(top1.x);
+          return;
+        }
+
+        if (activeTab === 'goals') {
+          const topGoals = [...matches].map(x => ({ x, c: calcModel(x) })).sort((a, b) => b.c.totalXg - a.c.totalXg).slice(0, 6);
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Radar Gol 3+ (Auto-Sync xG & Poisson Over 2.5)</strong>
+              ${topGoals.map((row, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(148,163,184,0.14);gap:8px;">
+                  <div>
+                    <div style="font-weight:800;color:#fff;">${i + 1}. ${row.x.home} vs ${row.x.away}</div>
+                    <div class="v9-muted">xG ${row.c.totalXg.toFixed(2)} • Over 2.5 ${(row.c.o25 * 100).toFixed(0)}% • Skor ${row.x.exactScore}</div>
+                  </div>
+                  <button class="v9-act" data-g-id="${row.x.id}">+ Slip</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          body.querySelectorAll('[data-g-id]').forEach(btn => {
+            btn.onclick = () => {
+              const target = matches.find(x => x.id === Number(btn.dataset.gId));
+              if (target) addMatchToSlipSafe(target);
+            };
+          });
+          return;
+        }
+
+        if (activeTab === 'cluster') {
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Cover Cluster & Top 3 Angles — ${m.home} vs ${m.away}</strong>
+              <div class="v9-grid3" style="margin-top:8px;">
+                ${c.top3.map((s, idx) => `<div class="v9-card" style="margin:0;text-align:center;"><div class="v9-muted">Rank #${idx + 1}</div><div style="font-size:16px;font-weight:900;color:#6ee7b7;">${s.s}</div><div class="v9-muted">${(s.p * 100).toFixed(1)}%</div></div>`).join('')}
+              </div>
+              <div style="margin-top:8px;">Total Cluster Coverage: <strong>${(c.clusterProb * 100).toFixed(1)}%</strong></div>
+              <div class="v9-muted" style="margin-top:4px;">Angle 1: Aman (${m.home} DNB) • Angle 2: Value (Edge ${c.edge.toFixed(1)}%) • Angle 3: Over 2.5 (${(c.o25 * 100).toFixed(0)}%)</div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === 'bojal') {
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>BoJal Live Sniper — ${m.home} vs ${m.away}</strong>
+              <div class="v9-grid3" style="margin-top:8px;">
+                <div><span class="v9-muted">Menit</span><input id="v9BjMin" class="v9-inp" type="number" value="27"></div>
+                <div><span class="v9-muted">Skor Total</span><input id="v9BjSc" class="v9-inp" type="number" value="0"></div>
+                <div><span class="v9-muted">Shots on Target</span><input id="v9BjSot" class="v9-inp" type="number" value="5"></div>
+              </div>
+              <div id="v9BjOut" class="v9-card" style="margin-top:8px;"></div>
+            </div>
+          `;
+          const calcBj = () => {
             const min = Number(document.getElementById('v9BjMin').value);
             const sc = Number(document.getElementById('v9BjSc').value);
             const sot = Number(document.getElementById('v9BjSot').value);
-            const el = document.getElementById('v9BjRes');
-            if (sc > 0) el.textContent = 'Sinyal: PANTAU OVER NEXT GOAL (sudah ada gol).';
-            else if (min <= 38 && sot >= 4) el.textContent = 'Sinyal: GAS OVER 0.5 HT (tekanan tinggi).';
-            else if (sot <= 1) el.textContent = 'Sinyal: SKIP (tempo rendah).';
-            else el.textContent = 'Sinyal: TUNGGU 5–10 MENIT.';
+            const out = document.getElementById('v9BjOut');
+            if (sc > 0) out.innerHTML = `<span class="v9-badge ok">GOL TERJADI (${sc})</span> Evaluasi ulang garis Over berikutnya.`;
+            else if (min <= 38 && sot >= 4) out.innerHTML = `<span class="v9-badge ok">GAS OVER 0.5 HT</span> Tekanan tinggi di menit ${min}' (${sot} SoT).`;
+            else if (sot <= 1) out.innerHTML = `<span class="v9-badge bad">SKIP</span> Tempo rendah (${sot} SoT).`;
+            else out.innerHTML = `<span class="v9-badge warn">PANTAU</span> Tunggu 5–10 menit untuk konfirmasi SoT.`;
           };
-          ['v9BjMin', 'v9BjSc', 'v9BjSot'].forEach(id => document.getElementById(id).oninput = run);
-          run();
+          ['v9BjMin', 'v9BjSc', 'v9BjSot'].forEach(id => document.getElementById(id).oninput = calcBj);
+          calcBj();
+          return;
         }
 
-        else if (activeTab === 'streak') {
-          const logs = readJ(K_STREAK, []);
-          const wins = logs.filter(x => x.res === 'W').length;
-          bodyEl.innerHTML = `
+        if (activeTab === 'hedge') {
+          const slipOdds = slip.reduce((a, x) => a * (Number(x.odds) || 1), 1);
+          body.innerHTML = `
             <div class="v9-card">
-              <div class="flex flex-wrap gap-2 items-center">
-                <select id="v9StFold" class="v9-sel" style="width:auto;"><option>Single</option><option>2-Fold</option><option>3-Fold</option></select>
-                <select id="v9StMood" class="v9-sel" style="width:auto;"><option>Fokus</option><option>Tenang</option><option>FOMO</option></select>
-                <button class="v9-act" id="v9AddW">+ Win</button>
-                <button class="v9-act rose" id="v9AddL">+ Loss</button>
-                <span class="v9-badge">Streak Win: ${wins} • Badge: Disiplin Anti-Trap</span>
+              <strong>Hedge & Single vs Parlay Split</strong>
+              <div class="v9-grid3" style="margin-top:8px;">
+                <div><span class="v9-muted">Total Odds</span><input id="v9HdOdds" class="v9-inp" type="number" step="0.01" value="${slipOdds > 1 ? slipOdds.toFixed(2) : '4.20'}"></div>
+                <div><span class="v9-muted">Stake (Rp)</span><input id="v9HdStake" class="v9-inp" type="number" value="100000"></div>
+                <div><span class="v9-muted">Jumlah Leg</span><input id="v9HdLeg" class="v9-inp" type="number" value="${slip.length || 3}"></div>
+              </div>
+              <div id="v9HdOut" style="margin-top:8px;"></div>
+            </div>
+          `;
+          const calcHd = () => {
+            const o = Math.max(1.01, Number(document.getElementById('v9HdOdds').value));
+            const st = Math.max(1000, Number(document.getElementById('v9HdStake').value));
+            const leg = Math.max(1, Number(document.getElementById('v9HdLeg').value));
+            const pot = st * o;
+            document.getElementById('v9HdOut').innerHTML = `
+              <div class="v9-grid3">
+                <div class="v9-card" style="margin:0;"><b>Hold Full</b><br>Rp${Math.round(pot - st).toLocaleString('id-ID')}</div>
+                <div class="v9-card" style="margin:0;"><b>Hedge 35%</b><br>Rp${Math.round(pot * 0.35).toLocaleString('id-ID')}</div>
+                <div class="v9-card" style="margin:0;"><b>Single Split</b><br>${leg} × Rp${Math.round(st / leg).toLocaleString('id-ID')}</div>
+              </div>
+            `;
+          };
+          ['v9HdOdds', 'v9HdStake', 'v9HdLeg'].forEach(id => document.getElementById(id).oninput = calcHd);
+          calcHd();
+          return;
+        }
+
+        if (activeTab === 'clv') {
+          const logs = readJSON(KEY_CLV, []);
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>CLV Audit (${logs.length} Catatan)</strong>
+              <div class="v9-grid3" style="margin-top:8px;">
+                <input id="v9ClvOpen" class="v9-inp" type="number" step="0.01" value="${m.odds.toFixed(2)}" placeholder="Open Odds">
+                <input id="v9ClvClose" class="v9-inp" type="number" step="0.01" value="${(m.odds * 0.94).toFixed(2)}" placeholder="Closing Odds">
+                <button class="v9-act" id="v9ClvSave">+ Simpan CLV</button>
+              </div>
+              <div style="margin-top:8px;">
+                ${logs.slice(0, 8).map(x => `<div style="padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.14);"><strong>${x.team}</strong> • Open ${x.open} → Close ${x.close} ${x.res ? `<span class="v9-badge ok">${x.res}</span>` : ''}</div>`).join('') || '<div class="v9-muted">Belum ada catatan CLV.</div>'}
               </div>
             </div>
-            ${logs.slice(0, 8).map(l => `<div class="v9-card text-[11px]"><b>${l.res}</b> • ${l.fold} • Mood: ${l.mood} • ${l.time}</div>`).join('')}`;
-          const addLog = (res) => {
-            logs.unshift({ res, fold: document.getElementById('v9StFold').value, mood: document.getElementById('v9StMood').value, time: new Date().toLocaleTimeString('id-ID') });
-            writeJ(K_STREAK, logs.slice(0, 30));
-            renderSuite();
+          `;
+          document.getElementById('v9ClvSave').onclick = () => {
+            const op = Number(document.getElementById('v9ClvOpen').value) || m.odds;
+            const cl = Number(document.getElementById('v9ClvClose').value) || m.odds;
+            logs.unshift({ team: `${m.home} vs ${m.away}`, open: op.toFixed(2), close: cl.toFixed(2), note: 'V9 Suite', res: '' });
+            writeJSON(KEY_CLV, logs);
+            renderV9Body();
           };
-          document.getElementById('v9AddW').onclick = () => addLog('W');
-          document.getElementById('v9AddL').onclick = () => addLog('L');
+          return;
         }
 
-        else if (activeTab === 'diff') {
-          const prev = readJ(K_SLATE, []);
-          const curIds = ms.map(x => x.id);
-          const added = curIds.filter(id => !prev.includes(id)).length;
-          const skips = readJ(K_SKIPVAL, []);
-          bodyEl.innerHTML = `
-            <div class="v9-card flex items-center justify-between">
-              <div><b>Slate Diff:</b> ${ms.length} laga aktif • Baru/berubah vs arsip: <b>${added}</b></div>
-              <button class="v9-act" id="v9SaveSlate">Simpan Slate Ini</button>
+        if (activeTab === 'refxpts') {
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Wasit & xPts Divergence — ${m.home} vs ${m.away}</strong>
+              <div class="v9-grid2" style="margin-top:8px;">
+                <div class="v9-card" style="margin:0;">
+                  <div class="v9-muted">Profil Wasit</div>
+                  <div style="font-size:15px;font-weight:900;color:#fcd34d;">${c.refCards} kartu/laga (${c.refStyle})</div>
+                </div>
+                <div class="v9-card" style="margin:0;">
+                  <div class="v9-muted">xPts Divergence</div>
+                  <div style="font-size:15px;font-weight:900;color:#7dd3fc;">${c.xptsDelta >= 0 ? '+' : ''}${c.xptsDelta} xPts</div>
+                </div>
+              </div>
             </div>
-            <div class="v9-card"><b>Skip Vault (${skips.length})</b>${skips.length ? skips.map(s => `<div class="text-[11px] text-rose-200 mt-1">• ${s.match} — ${s.reason}</div>`).join('') : '<div class="text-[11px] text-slate-400 mt-1">Belum ada catatan skip.</div>'}</div>`;
-          document.getElementById('v9SaveSlate').onclick = () => { writeJ(K_SLATE, curIds); renderSuite(); };
+          `;
+          return;
         }
 
-        else if (activeTab === 'snapshot') {
-          const hdr = localStorage.getItem(K_HEADER) || 'B.STATS VIP — Catatan Pribadi';
-          const top3 = ms.slice(0, 3).map(x => `${x.home} vs ${x.away} (${x.pick})`).join(' | ');
-          const txt = `${hdr}
-Top 3: ${top3}
-Slip: ${slip.length} leg
-Disiplin: Aktif`;
-          bodyEl.innerHTML = `
-            <div class="v9-card space-y-2">
-              <label class="text-[10px] text-slate-400">Header Kecil Pribadi (Opsional)</label>
-              <input id="v9HdrInp" class="v9-inp" value="${hdr}">
-              <pre class="bg-slate-950 p-3 rounded-xl text-[11px] text-emerald-300 whitespace-pre-wrap border border-slate-800">${txt}</pre>
-              <button class="v9-act" id="v9CopySnap">Salin Snapshot 1-Tap</button>
-            </div>`;
-          document.getElementById('v9HdrInp').oninput = (e) => { localStorage.setItem(K_HEADER, e.target.value); renderSuite(); };
-          document.getElementById('v9CopySnap').onclick = () => { navigator.clipboard?.writeText(txt); if (typeof window.showToast === 'function') window.showToast('Snapshot tersalin!'); };
+        if (activeTab === 'matrix') {
+          body.innerHTML = `
+            <div class="v9-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>Odds Matrix & Fair Value — ${m.home} vs ${m.away}</strong>
+                <span class="v9-badge ${c.status === 'AMAN' ? 'ok' : (c.status === 'SKIP' ? 'bad' : 'warn')}">${c.status}</span>
+              </div>
+              <div class="v9-grid3" style="margin-top:8px;">
+                <div class="v9-card" style="margin:0;"><div class="v9-muted">Odds Pasar</div><strong>@${c.odds.toFixed(2)}</strong></div>
+                <div class="v9-card" style="margin:0;"><div class="v9-muted">Fair Win Odds</div><strong>@${c.fairWin.toFixed(2)}</strong></div>
+                <div class="v9-card" style="margin:0;"><div class="v9-muted">Est. Edge</div><strong>${c.edge >= 0 ? '+' : ''}${c.edge.toFixed(1)}%</strong></div>
+              </div>
+              <div style="margin-top:8px;">Saran Utama: <strong>${m.pick}</strong> • xG ${c.xgH} - ${c.xgA} • Skor ${m.exactScore}</div>
+              <button class="v9-act" style="margin-top:8px;" id="v9AddCur">+ Masukkan ke Slip</button>
+            </div>
+          `;
+          document.getElementById('v9AddCur').onclick = () => addMatchToSlipSafe(m);
+          return;
         }
 
-        bodyEl.querySelectorAll('[onclick*="window.__v9Add"]').forEach(b => {
-          const id = Number(b.getAttribute('onclick').match(/\d+/)[0]);
-          b.onclick = () => { const obj = ms.find(z => z.id === id); if (obj) { pushToSlip(obj); renderSuite(); } };
-        });
+        if (activeTab === 'parlayguard') {
+          const totalOdds = slip.reduce((a, x) => a * (Number(x.odds) || 1), 1);
+          const dupCount = slip.length - new Set(slip.map(x => x.id)).size;
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Parlay Anti-Bentrok Guard</strong>
+              <div style="margin-top:6px;">Leg Aktif: <strong>${slip.length}</strong> • Total Odds: <strong>${totalOdds.toFixed(2)}x</strong> • Duplikat Match: <strong>${dupCount}</strong></div>
+              <div class="v9-muted" style="margin-top:4px;">${dupCount === 0 ? 'Aman: tidak ada pertandingan bentrok di slip.' : 'Peringatan: ada pertandingan ganda di slip.'}</div>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === 'squad') {
+          const chk = readJSON(KEY_CHK, { cedera: false, rotasi: false, cuaca: false });
+          const notes = readJSON(KEY_NOTES, {});
+          const curNote = notes[m.id] || '';
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Squad Checklist & Catatan — ${m.home} vs ${m.away}</strong>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+                <label><input type="checkbox" id="v9ChkCed" ${chk.cedera ? 'checked' : ''}> Cedera</label>
+                <label><input type="checkbox" id="v9ChkRot" ${chk.rotasi ? 'checked' : ''}> Rotasi</label>
+                <label><input type="checkbox" id="v9ChkCua" ${chk.cuaca ? 'checked' : ''}> Cuaca</label>
+              </div>
+              <textarea id="v9NoteArea" class="v9-inp" rows="3" style="margin-top:8px;" placeholder="Catatan ruang ganti / wasit / line...">${curNote}</textarea>
+              <button class="v9-act" style="margin-top:6px;" id="v9SaveNote">Simpan Catatan</button>
+            </div>
+          `;
+          ['cedera', 'rotasi', 'cuaca'].forEach((k, idx) => {
+            const id = ['v9ChkCed', 'v9ChkRot', 'v9ChkCua'][idx];
+            document.getElementById(id).onchange = (e) => { chk[k] = e.target.checked; writeJSON(KEY_CHK, chk); };
+          });
+          document.getElementById('v9SaveNote').onclick = () => {
+            notes[m.id] = document.getElementById('v9NoteArea').value;
+            writeJSON(KEY_NOTES, notes);
+            if (typeof window.showToast === 'function') window.showToast('Catatan tersimpan!');
+          };
+          return;
+        }
+
+        if (activeTab === 'kickoff') {
+          const now = new Date();
+          const upcoming = matches.filter(x => {
+            const parts = String(x.kickoff || '00:00').split(':');
+            const dt = new Date();
+            dt.setHours(Number(parts[0] || 0), Number(parts[1] || 0), 0, 0);
+            const diff = (dt - now) / 60000;
+            return diff >= -30 && diff <= 180;
+          });
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Kick-Off Window (-30m s/d +180m)</strong>
+              <div class="v9-muted" style="margin-top:4px;">Ditemukan ${upcoming.length} laga dalam rentang waktu terdekat (menampilkan daftar slate jika di luar jam).</div>
+              ${(upcoming.length ? upcoming : matches.slice(0, 6)).map(x => `<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.14);"><strong>${x.kickoff} WIB</strong> • ${x.home} vs ${x.away}</div>`).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === 'history') {
+          const hist = readJSON(KEY_HIST, []);
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Riwayat Aksi Slip Sesi Ini (${hist.length})</strong>
+              ${hist.map(h => `<div style="padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.14);"><strong>${h.time}</strong> • ${h.match} (${h.pick} @${Number(h.odds || 1).toFixed(2)})</div>`).join('') || '<div class="v9-muted" style="margin-top:6px;">Belum ada riwayat aksi pada sesi ini.</div>'}
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === 'backup') {
+          body.innerHTML = `
+            <div class="v9-card">
+              <strong>Backup & Restore Data V7/V9</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button class="v9-act" id="v9ExportBtn">Export JSON</button>
+                <button class="v9-act amber" id="v9ImportBtn">Import JSON</button>
+                <input type="file" id="v9ImportFile" accept=".json" style="display:none;">
+              </div>
+            </div>
+          `;
+          document.getElementById('v9ExportBtn').onclick = () => {
+            const payload = { clv: readJSON(KEY_CLV, []), chk: readJSON(KEY_CHK, {}), notes: readJSON(KEY_NOTES, {}), hist: readJSON(KEY_HIST, []) };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `bstats-v9-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+          };
+          document.getElementById('v9ImportBtn').onclick = () => document.getElementById('v9ImportFile').click();
+          document.getElementById('v9ImportFile').onchange = (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            f.text().then(t => {
+              const d = JSON.parse(t);
+              if (d.clv) writeJSON(KEY_CLV, d.clv);
+              if (d.chk) writeJSON(KEY_CHK, d.chk);
+              if (d.notes) writeJSON(KEY_NOTES, d.notes);
+              if (d.hist) writeJSON(KEY_HIST, d.hist);
+              renderV9Body();
+            });
+          };
+        }
       }
 
-      window.__v9Add = (id) => { const obj = getMatches().find(z => z.id === id); if (obj) pushToSlip(obj); };
+      window.v9OpenSuite = function(tabName) {
+        if (tabName) { activeTab = tabName; localStorage.setItem(KEY_V9_TAB, activeTab); }
+        syncMatchSelector();
+        renderV9Body();
+        const bd = document.getElementById('v9SuiteBackdrop');
+        if (bd) bd.classList.add('open');
+      };
+
+      window.v9CloseSuite = function() {
+        const bd = document.getElementById('v9SuiteBackdrop');
+        if (bd) bd.classList.remove('open');
+      };
+
+      document.getElementById('v9NavPills').onclick = (e) => {
+        const pill = e.target.closest('.v9-pill');
+        if (!pill) return;
+        activeTab = pill.dataset.tab;
+        localStorage.setItem(KEY_V9_TAB, activeTab);
+        renderV9Body();
+      };
+
+      function placeLauncherNextToPanduan() {
+        const guideSection = document.getElementById('view-guide');
+        if (!guideSection) return;
+        const heading = guideSection.querySelector('h2');
+        if (!heading) return;
+
+        // Pastikan tombol lama yang mungkin ada di nav/header tidak menduplikasi
+        let btn = document.getElementById('v9SuiteLauncher');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.id = 'v9SuiteLauncher';
+          btn.type = 'button';
+          btn.className = 'v9-launcher-btn';
+          btn.innerHTML = '<i class="fa-solid fa-layer-group"></i><span>semua fitur baru b.stats</span>';
+          btn.onclick = () => window.v9OpenSuite();
+        } else {
+          btn.className = 'v9-launcher-btn';
+          btn.innerHTML = '<i class="fa-solid fa-layer-group"></i><span>semua fitur baru b.stats</span>';
+          btn.onclick = () => window.v9OpenSuite();
+        }
+
+        let slot = guideSection.querySelector('.v9-guide-inline-slot');
+        if (!slot) {
+          slot = document.createElement('span');
+          slot.className = 'v9-guide-inline-slot';
+          heading.insertAdjacentElement('afterend', slot);
+        }
+        if (!slot.contains(btn)) slot.appendChild(btn);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', placeLauncherNextToPanduan);
+      } else {
+        placeLauncherNextToPanduan();
+      }
+      setTimeout(placeLauncherNextToPanduan, 600);
     })();
     </script>
-
 </body>
 </html>
