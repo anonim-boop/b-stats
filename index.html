@@ -2854,5 +2854,583 @@
     })();
     </script>
 
+
+    <!-- ============================================================
+         B.STATS v9 ALL-IN-ONE POP-UP SUITE (NON-DESTRUCTIVE)
+         - Menyatukan 14 fitur pop-up di dalam 1 pop-up modal terpadu
+         - Penempatan tombol: di sebelah kanan atas (bukan bottom nav)
+           agar tidak bertabrakan dengan bottom nav & fitur lama
+         - Tidak mengubah prediksi, background, maupun fitur lama
+    ============================================================ -->
+    <style id="bstats-v9-popup-style">
+      #v9SuiteLauncher {
+        position: fixed;
+        right: 12px;
+        bottom: 170px;
+        z-index: 9992;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #059669, #0d9488);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        border: 1px solid rgba(110, 231, 183, 0.65);
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(5, 150, 105, 0.42);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #v9SuiteLauncher:hover { filter: brightness(1.08); }
+
+      #v9SuiteBackdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: rgba(2, 6, 23, 0.86);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+      #v9SuiteBackdrop.open { display: flex; }
+
+      #v9SuiteModal {
+        width: 100%;
+        max-width: 780px;
+        max-height: 88vh;
+        background: #0b1220;
+        border: 1px solid rgba(16, 185, 129, 0.5);
+        border-radius: 20px;
+        color: #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      }
+      .v9-head {
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(15, 23, 42, 0.96);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .v9-nav {
+        padding: 8px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(2, 6, 23, 0.7);
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .v9-nav::-webkit-scrollbar { display: none; }
+      .v9-pill {
+        shrink: 0;
+        white-space: nowrap;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: #0f172a;
+        color: #cbd5e1;
+        cursor: pointer;
+      }
+      .v9-pill.active {
+        background: #10b981;
+        color: #020617;
+        border-color: #6ee7b7;
+      }
+      .v9-body {
+        padding: 14px;
+        overflow-y: auto;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .v9-card {
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 14px;
+        padding: 11px;
+        margin-bottom: 10px;
+      }
+      .v9-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .v9-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      @media (max-width: 640px) {
+        .v9-grid2, .v9-grid3 { grid-template-columns: 1fr; }
+      }
+      .v9-heatmap {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+        gap: 6px;
+      }
+      .v9-hm-cell {
+        border-radius: 10px;
+        padding: 7px;
+        font-size: 10px;
+        border: 1px solid rgba(255,255,255,0.12);
+        cursor: pointer;
+      }
+      .v9-hm-safe { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.55); color: #a7f3d0; }
+      .v9-hm-warn { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.55); color: #fde68a; }
+      .v9-hm-skip { background: rgba(244,63,94,0.22); border-color: rgba(244,63,94,0.6); color: #fecdd3; }
+      .v9-inp, .v9-sel {
+        width: 100%;
+        background: #020617;
+        border: 1px solid rgba(148,163,184,0.35);
+        color: #f8fafc;
+        border-radius: 9px;
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .v9-act {
+        padding: 5px 9px;
+        border-radius: 9px;
+        font-size: 10px;
+        font-weight: 800;
+        border: 1px solid rgba(16,185,129,0.45);
+        background: rgba(16,185,129,0.16);
+        color: #6ee7b7;
+        cursor: pointer;
+      }
+      .v9-act:hover { background: rgba(16,185,129,0.28); }
+      .v9-act.amber { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.16); color: #fcd34d; }
+      .v9-act.rose { border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.16); color: #fda4af; }
+      .v9-badge { display:inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    </style>
+
+    <button id="v9SuiteLauncher" type="button" title="Buka All-in-One Pop-Up Suite (14 fitur)">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>All-in-One Pop-Up</span>
+    </button>
+
+    <div id="v9SuiteBackdrop" role="dialog" aria-modal="true" aria-labelledby="v9SuiteTitle">
+      <div id="v9SuiteModal">
+        <div class="v9-head">
+          <div>
+            <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">B.STATS v9 • 1 Pop-Up Terpadu (Non-Destructive)</div>
+            <h3 id="v9SuiteTitle" class="text-sm sm:text-base font-extrabold text-white">Prediksi & Kontrol Super Pop-Up</h3>
+          </div>
+          <button id="v9CloseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Tutup ✕</button>
+        </div>
+        <div class="v9-nav" id="v9NavPills">
+          <button class="v9-pill active" data-v9="lock">1. Lock Radar</button>
+          <button class="v9-pill" data-v9="flip">2. Flip-Side</button>
+          <button class="v9-pill" data-v9="clutch">3. Clutch 75+</button>
+          <button class="v9-pill" data-v9="trap">4. Trap Buster</button>
+          <button class="v9-pill" data-v9="heatmap">5. Heat Map</button>
+          <button class="v9-pill" data-v9="duel">6. H2H Duel</button>
+          <button class="v9-pill" data-v9="roulette">7. Lucky Value</button>
+          <button class="v9-pill" data-v9="stress">8. Stress Test</button>
+          <button class="v9-pill" data-v9="split">9. Single vs Parlay</button>
+          <button class="v9-pill" data-v9="parking">10. Parking Lot</button>
+          <button class="v9-pill" data-v9="bojal">11. BoJal Sniper</button>
+          <button class="v9-pill" data-v9="streak">12. Streak & Mood</button>
+          <button class="v9-pill" data-v9="diff">13. Slate Diff & Skip</button>
+          <button class="v9-pill" data-v9="snapshot">14. 1-Tap Snapshot</button>
+        </div>
+        <div class="v9-body" id="v9Body"></div>
+      </div>
+    </div>
+
+    <script id="bstats-v9-popup-script">
+    (() => {
+      'use strict';
+
+      const K_PARKING = 'bstats_v9_parking_lot';
+      const K_STREAK  = 'bstats_v9_streak_journal';
+      const K_SKIPVAL = 'bstats_v9_skip_vault';
+      const K_SLATE   = 'bstats_v9_slate_snapshot_prev';
+      const K_HEADER  = 'bstats_v9_custom_header';
+
+      const readJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+      const writeJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+      const getMatches = () => (Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : []);
+      const getSlip = () => (Array.isArray(window.parlaySlip) ? window.parlaySlip : []);
+
+      function matchStats(m) {
+        const xgH = Number(m.xgH ?? 1.5);
+        const xgA = Number(m.xgA ?? 1.1);
+        const odds = Number(m.odds ?? 1.75);
+        const prob = Number(m.modelProb ?? 85);
+        const implied = Number(m.implied ?? (100 / Math.max(1.01, odds)));
+        const evNum = parseFloat(String(m.ev ?? '0').replace('%', '')) || ((prob / 100 * odds - 1) * 100);
+        const trap = String(m.trapRisk ?? 'Medium');
+        let tier = 'warn';
+        if (evNum >= 45 && trap === 'Low') tier = 'safe';
+        else if (trap === 'High' || evNum < 15) tier = 'skip';
+        return { xgH, xgA, totalXg: xgH + xgA, odds, prob, implied, evNum, trap, tier };
+      }
+
+      function flipSideScenario(m) {
+        const s = matchStats(m);
+        if (s.xgH >= s.xgA + 0.8) return { scenario: 'Draw / Under 2.5', why: 'Fav tertekan/buntu, lawan parkir bus.' };
+        if (s.xgA >= s.xgH + 0.8) return { scenario: 'Home DNB / BTTS No', why: 'Tamu gagal tembus blok rendah tuan rumah.' };
+        return { scenario: 'Under 2.5 / 1H Draw', why: 'Laga berimbang, potensi saling kunci di awal.' };
+      }
+
+      function pushToSlip(m) {
+        if (!Array.isArray(window.parlaySlip)) return;
+        const exists = window.parlaySlip.some(x => x.id === m.id);
+        if (!exists) {
+          window.parlaySlip.push({ id: m.id, home: m.home, away: m.away, pick: m.pick, odds: m.odds, modelProb: m.modelProb });
+          if (typeof window.saveState === 'function') window.saveState();
+          if (typeof window.filterMatches === 'function') window.filterMatches();
+          if (typeof window.renderSlipDrawer === 'function') window.renderSlipDrawer();
+          if (typeof window.showToast === 'function') window.showToast(`+ ${m.home} vs ${m.away} masuk Slip`);
+        }
+      }
+
+      let activeTab = 'lock';
+      let selectedMatchId = null;
+      let rouletteId = null;
+
+      const backdrop = document.getElementById('v9SuiteBackdrop');
+      const bodyEl = document.getElementById('v9Body');
+      const launcher = document.getElementById('v9SuiteLauncher');
+      const closeBtn = document.getElementById('v9CloseBtn');
+
+      function openSuite(tabName, matchId) {
+        const ms = getMatches();
+        if (!selectedMatchId && ms.length) selectedMatchId = ms[0].id;
+        if (matchId) selectedMatchId = Number(matchId);
+        if (tabName) activeTab = tabName;
+        document.querySelectorAll('#v9NavPills .v9-pill').forEach(p => p.classList.toggle('active', p.dataset.v9 === activeTab));
+        renderSuite();
+        backdrop.classList.add('open');
+      }
+
+      function closeSuite() { backdrop.classList.remove('open'); }
+
+      launcher.addEventListener('click', () => openSuite(activeTab));
+      closeBtn.addEventListener('click', closeSuite);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeSuite(); });
+
+      document.getElementById('v9NavPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.v9-pill');
+        if (!btn) return;
+        activeTab = btn.dataset.v9;
+        document.querySelectorAll('#v9NavPills .v9-pill').forEach(p => p.classList.toggle('active', p.dataset.v9 === activeTab));
+        renderSuite();
+      });
+
+      function matchSelectHTML(idAttr, currentId) {
+        const ms = getMatches();
+        return `<select id="${idAttr}" class="v9-sel">${ms.map(m => `<option value="${m.id}" ${Number(m.id) === Number(currentId) ? 'selected' : ''}>#${m.id} ${m.home} vs ${m.away} (${m.kickoff})</option>`).join('')}</select>`;
+      }
+
+      function renderSuite() {
+        const ms = getMatches();
+        const slip = getSlip();
+        const m = ms.find(x => Number(x.id) === Number(selectedMatchId)) || ms[0];
+        if (!m) { bodyEl.innerHTML = '<div class="v9-card">Data pertandingan belum tersedia.</div>'; return; }
+
+        if (activeTab === 'lock') {
+          const s = matchStats(m);
+          const conflict = slip.some(x => Number(x.id) === Number(m.id));
+          bodyEl.innerHTML = `
+            <div class="v9-card">
+              <div class="v9-grid2" style="align-items:end;margin-bottom:8px;">
+                <div><label class="text-[10px] text-slate-400">Pilih Laga</label>${matchSelectHTML('v9LockSel', m.id)}</div>
+                <div class="flex gap-2">
+                  <button class="v9-act" id="v9LockTake">+ Ambil ke Slip</button>
+                  <button class="v9-act amber" id="v9LockPark">Parkir Draft</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="v9-badge">Verdict: ${s.tier === 'safe' ? 'LOCK LAYAK' : (s.tier === 'skip' ? 'SKIP / HATI-HATI' : 'KONTROL STAKE')}</span>
+                <span class="v9-badge">${conflict ? '⚠️ Sudah ada di Slip' : '✓ Anti-Bentrok Slip'}</span>
+              </div>
+              <div class="font-extrabold text-white text-sm">${m.home} vs ${m.away} — <span class="text-emerald-300">${m.pick} (@${s.odds.toFixed(2)})</span></div>
+              <div class="v9-grid3 mt-2 text-[11px]">
+                <div class="v9-card" style="margin:0;"><b>Angle #1 (Aman)</b><br>${m.pick}</div>
+                <div class="v9-card" style="margin:0;"><b>Angle #2 (Gol)</b><br>xG ${s.totalXg.toFixed(2)} • HT ${m.htGoalProb}%</div>
+                <div class="v9-card" style="margin:0;"><b>Sensitivitas</b><br>${s.evNum >= 40 ? 'Tahan banting' : 'Rawan geser odds'}</div>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-3 text-[11px]">
+                <label><input type="checkbox" id="v9Chk1"> Cedera OK</label>
+                <label><input type="checkbox" id="v9Chk2"> Rotasi OK</label>
+                <label><input type="checkbox" id="v9Chk3"> Cuaca OK</label>
+              </div>
+            </div>`;
+          document.getElementById('v9LockSel').onchange = (e) => { selectedMatchId = Number(e.target.value); renderSuite(); };
+          document.getElementById('v9LockTake').onclick = () => { pushToSlip(m); renderSuite(); };
+          document.getElementById('v9LockPark').onclick = () => {
+            const p = readJ(K_PARKING, []);
+            if (!p.some(x => x.id === m.id)) { p.unshift({ id: m.id, home: m.home, away: m.away, pick: m.pick, odds: m.odds }); writeJ(K_PARKING, p.slice(0, 8)); }
+            renderSuite();
+          };
+        }
+
+        else if (activeTab === 'flip') {
+          bodyEl.innerHTML = ms.slice(0, 12).map(x => {
+            const f = flipSideScenario(x);
+            return `<div class="v9-card">
+              <div class="flex justify-between gap-2"><b>${x.home} vs ${x.away}</b><span class="v9-badge">Pick: ${x.pick}</span></div>
+              <div class="text-amber-300 text-[11px] mt-1">Flip-Side: <b>${f.scenario}</b> — <span class="text-slate-300">${f.why}</span></div>
+            </div>`;
+          }).join('');
+        }
+
+        else if (activeTab === 'clutch') {
+          const clutchList = [...ms].sort((a, b) => (b.xgH + b.xgA + b.htGoalProb * 0.02) - (a.xgH + a.xgA + a.htGoalProb * 0.02)).slice(0, 8);
+          bodyEl.innerHTML = clutchList.map(x => `
+            <div class="v9-card flex items-center justify-between gap-2">
+              <div>
+                <b>${x.home} vs ${x.away}</b> <span class="v9-badge">75'–90+</span>
+                <div class="text-[11px] text-slate-300">Total xG ${(x.xgH + x.xgA).toFixed(2)} • HT ${x.htGoalProb}% • ${x.kickoff}</div>
+              </div>
+              <button class="v9-act" onclick="window.__v9Add(${x.id})">+ Slip</button>
+            </div>`).join('');
+        }
+
+        else if (activeTab === 'trap') {
+          const traps = ms.filter(x => matchStats(x).tier !== 'safe').slice(0, 10);
+          bodyEl.innerHTML = traps.map(x => {
+            const s = matchStats(x);
+            return `<div class="v9-card flex items-center justify-between gap-2">
+              <div>
+                <b>${x.home} vs ${x.away}</b> <span class="v9-badge">${s.trap} Trap</span>
+                <div class="text-[11px] text-rose-200">Why-to-skip: ${x.publicPct || 'Publik padat'} • EV ${x.ev}</div>
+              </div>
+              <button class="v9-act rose" data-skip="${x.id}">Simpan Skip</button>
+            </div>`;
+          }).join('');
+          bodyEl.querySelectorAll('[data-skip]').forEach(btn => {
+            btn.onclick = () => {
+              const obj = ms.find(z => z.id === Number(btn.dataset.skip));
+              if (!obj) return;
+              const v = readJ(K_SKIPVAL, []);
+              v.unshift({ id: obj.id, match: `${obj.home} vs ${obj.away}`, reason: `Trap ${obj.trapRisk} / ${obj.publicPct}` });
+              writeJ(K_SKIPVAL, v.slice(0, 20));
+              btn.textContent = 'Tercatat ✓';
+            };
+          });
+        }
+
+        else if (activeTab === 'heatmap') {
+          bodyEl.innerHTML = `
+            <div class="flex gap-2 mb-2 text-[10px]">
+              <span class="v9-hm-cell v9-hm-safe" style="padding:3px 8px;">Hijau: +EV Aman</span>
+              <span class="v9-hm-cell v9-hm-warn" style="padding:3px 8px;">Kuning: Waspada</span>
+              <span class="v9-hm-cell v9-hm-skip" style="padding:3px 8px;">Merah: Trap/Skip</span>
+            </div>
+            <div class="v9-heatmap">${ms.map(x => {
+              const s = matchStats(x);
+              return `<div class="v9-hm-cell v9-hm-${s.tier}" data-hm="${x.id}">
+                <div class="font-extrabold truncate">${x.home}</div>
+                <div class="truncate opacity-80">vs ${x.away}</div>
+                <div class="font-mono mt-1">@${s.odds.toFixed(2)} • ${x.ev}</div>
+              </div>`;
+            }).join('')}</div>`;
+          bodyEl.querySelectorAll('[data-hm]').forEach(cell => {
+            cell.onclick = () => openSuite('lock', Number(cell.dataset.hm));
+          });
+        }
+
+        else if (activeTab === 'duel') {
+          const m2 = ms[1] || m;
+          bodyEl.innerHTML = `
+            <div class="v9-grid2 mb-2">
+              <div><label class="text-[10px] text-slate-400">Tim A</label>${matchSelectHTML('v9DuelA', m.id)}</div>
+              <div><label class="text-[10px] text-slate-400">Tim B</label>${matchSelectHTML('v9DuelB', m2.id)}</div>
+            </div>
+            <div id="v9DuelOut"></div>`;
+          const drawDuel = () => {
+            const a = ms.find(x => x.id === Number(document.getElementById('v9DuelA').value)) || m;
+            const b = ms.find(x => x.id === Number(document.getElementById('v9DuelB').value)) || m2;
+            const sa = matchStats(a), sb = matchStats(b);
+            const winner = sa.evNum >= sb.evNum ? `${a.home} vs ${a.away}` : `${b.home} vs ${b.away}`;
+            document.getElementById('v9DuelOut').innerHTML = `
+              <div class="v9-grid2">
+                <div class="v9-card"><b>${a.home} vs ${a.away}</b><br>xG: ${sa.totalXg.toFixed(2)} | Acc: ${sa.prob}% | Odds: ${sa.odds} | EV: ${a.ev}</div>
+                <div class="v9-card"><b>${b.home} vs ${b.away}</b><br>xG: ${sb.totalXg.toFixed(2)} | Acc: ${sb.prob}% | Odds: ${sb.odds} | EV: ${b.ev}</div>
+              </div>
+              <div class="v9-card text-emerald-300"><b>Final Verdict:</b> Lebih unggul <b>${winner}</b> dari sisi EV & kontrol risiko.</div>`;
+          };
+          document.getElementById('v9DuelA').onchange = drawDuel;
+          document.getElementById('v9DuelB').onchange = drawDuel;
+          drawDuel();
+        }
+
+        else if (activeTab === 'roulette') {
+          const pool = ms.filter(x => !x.banker && matchStats(x).tier !== 'skip');
+          const pick = pool.find(x => x.id === rouletteId) || pool[0] || m;
+          bodyEl.innerHTML = `
+            <div class="v9-card text-center">
+              <div class="text-[10px] font-mono text-emerald-400">UNDER-THE-RADAR LUCKY VALUE</div>
+              <div class="text-base font-extrabold text-white mt-1">${pick.home} vs ${pick.away}</div>
+              <div class="text-emerald-300 text-xs mt-0.5">${pick.pick} (@${pick.odds.toFixed(2)}) • EV ${pick.ev} • Trap ${pick.trapRisk}</div>
+              <div class="flex justify-center gap-2 mt-3">
+                <button class="v9-act amber" id="v9SpinBtn">🎲 Spin Value Baru</button>
+                <button class="v9-act" id="v9SpinAdd">+ Ambil ke Slip</button>
+              </div>
+            </div>`;
+          document.getElementById('v9SpinBtn').onclick = () => {
+            const c = pool[Math.floor(Math.random() * pool.length)] || m;
+            rouletteId = c.id;
+            renderSuite();
+          };
+          document.getElementById('v9SpinAdd').onclick = () => pushToSlip(pick);
+        }
+
+        else if (activeTab === 'stress') {
+          const baseOdds = slip.length ? slip.reduce((a, x) => a * (Number(x.odds) || 1), 1) : 4.2;
+          bodyEl.innerHTML = `
+            <div class="v9-card space-y-2">
+              <div><label class="text-[11px]">Potongan Odds (%): <b id="v9StOddsLbl">10%</b></label><input id="v9StOdds" type="range" min="0" max="30" value="10" class="w-full"></div>
+              <div><label class="text-[11px]">Potongan Modal (%): <b id="v9StStakeLbl">50%</b></label><input id="v9StStake" type="range" min="0" max="80" value="50" class="w-full"></div>
+              <div id="v9StOut" class="text-emerald-300 font-mono text-xs pt-1"></div>
+            </div>`;
+          const calc = () => {
+            const odCut = Number(document.getElementById('v9StOdds').value);
+            const stCut = Number(document.getElementById('v9StStake').value);
+            document.getElementById('v9StOddsLbl').textContent = odCut + '%';
+            document.getElementById('v9StStakeLbl').textContent = stCut + '%';
+            const adjOdds = baseOdds * (1 - odCut / 100);
+            const adjStake = 100000 * (1 - stCut / 100);
+            document.getElementById('v9StOut').innerHTML = `Odds Stres: <b>${adjOdds.toFixed(2)}x</b> • Stake: <b>Rp ${Math.round(adjStake).toLocaleString('id-ID')}</b> • Est Payout: <b>Rp ${Math.round(adjOdds * adjStake).toLocaleString('id-ID')}</b> • Jika 1 leg meleset: <b>Rp 0 (kecuali hedge)</b>`;
+          };
+          document.getElementById('v9StOdds').oninput = calc;
+          document.getElementById('v9StStake').oninput = calc;
+          calc();
+        }
+
+        else if (activeTab === 'split') {
+          const legs = slip.length ? slip : ms.slice(0, 3);
+          const totalOdds = legs.reduce((a, x) => a * (Number(x.odds) || 1), 1);
+          const stake = 120000;
+          const singleStake = stake / legs.length;
+          bodyEl.innerHTML = `
+            <div class="v9-grid2">
+              <div class="v9-card"><b>Parlay Penuh (${legs.length} Leg)</b><br>Odds: ${totalOdds.toFixed(2)}x<br>Est Payout: Rp ${Math.round(stake * totalOdds).toLocaleString('id-ID')}</div>
+              <div class="v9-card"><b>Pecah Single Rata</b><br>${legs.length} × Rp ${Math.round(singleStake).toLocaleString('id-ID')}<br>Titik impas: ~${Math.ceil(legs.length * 0.6)} leg tembus</div>
+            </div>
+            <div class="v9-card text-[11px] text-amber-200">Simulasi Hedge sisa 1 leg: kunci 35%–50% payout saat leg terakhir kick-off.</div>`;
+        }
+
+        else if (activeTab === 'parking') {
+          const park = readJ(K_PARKING, []);
+          bodyEl.innerHTML = `
+            <div class="v9-card flex gap-2">
+              ${matchSelectHTML('v9ParkSel', m.id)}
+              <button class="v9-act" id="v9ParkAdd">+ Parkir</button>
+            </div>
+            ${park.length ? park.map((p, i) => `
+              <div class="v9-card flex items-center justify-between gap-2">
+                <div><b>${p.home} vs ${p.away}</b> <span class="text-[11px] text-slate-400">${p.pick} (@${Number(p.odds).toFixed(2)})</span></div>
+                <div class="flex gap-1.5">
+                  <button class="v9-act" data-move="${i}">Ke Slip</button>
+                  <button class="v9-act rose" data-del="${i}">Hapus</button>
+                </div>
+              </div>`).join('') : '<div class="v9-card text-slate-400">Parking Lot kosong. Parkir laga ragu di sini sebelum masuk Slip.</div>'}`;
+          document.getElementById('v9ParkAdd').onclick = () => {
+            const pickM = ms.find(z => z.id === Number(document.getElementById('v9ParkSel').value)) || m;
+            if (!park.some(z => z.id === pickM.id)) { park.unshift({ id: pickM.id, home: pickM.home, away: pickM.away, pick: pickM.pick, odds: pickM.odds }); writeJ(K_PARKING, park.slice(0, 6)); }
+            renderSuite();
+          };
+          bodyEl.querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
+            const item = park[Number(b.dataset.move)];
+            if (item) { pushToSlip(item); park.splice(Number(b.dataset.move), 1); writeJ(K_PARKING, park); renderSuite(); }
+          });
+          bodyEl.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+            park.splice(Number(b.dataset.del), 1); writeJ(K_PARKING, park); renderSuite();
+          });
+        }
+
+        else if (activeTab === 'bojal') {
+          bodyEl.innerHTML = `
+            <div class="v9-card">
+              <div class="v9-grid3">
+                <div><label class="text-[10px]">Menit</label><input id="v9BjMin" type="number" value="27" class="v9-inp"></div>
+                <div><label class="text-[10px]">Skor Total</label><input id="v9BjSc" type="number" value="0" class="v9-inp"></div>
+                <div><label class="text-[10px]">SoT</label><input id="v9BjSot" type="number" value="5" class="v9-inp"></div>
+              </div>
+              <div id="v9BjRes" class="mt-3 font-bold text-emerald-300"></div>
+            </div>`;
+          const run = () => {
+            const min = Number(document.getElementById('v9BjMin').value);
+            const sc = Number(document.getElementById('v9BjSc').value);
+            const sot = Number(document.getElementById('v9BjSot').value);
+            const el = document.getElementById('v9BjRes');
+            if (sc > 0) el.textContent = 'Sinyal: PANTAU OVER NEXT GOAL (sudah ada gol).';
+            else if (min <= 38 && sot >= 4) el.textContent = 'Sinyal: GAS OVER 0.5 HT (tekanan tinggi).';
+            else if (sot <= 1) el.textContent = 'Sinyal: SKIP (tempo rendah).';
+            else el.textContent = 'Sinyal: TUNGGU 5–10 MENIT.';
+          };
+          ['v9BjMin', 'v9BjSc', 'v9BjSot'].forEach(id => document.getElementById(id).oninput = run);
+          run();
+        }
+
+        else if (activeTab === 'streak') {
+          const logs = readJ(K_STREAK, []);
+          const wins = logs.filter(x => x.res === 'W').length;
+          bodyEl.innerHTML = `
+            <div class="v9-card">
+              <div class="flex flex-wrap gap-2 items-center">
+                <select id="v9StFold" class="v9-sel" style="width:auto;"><option>Single</option><option>2-Fold</option><option>3-Fold</option></select>
+                <select id="v9StMood" class="v9-sel" style="width:auto;"><option>Fokus</option><option>Tenang</option><option>FOMO</option></select>
+                <button class="v9-act" id="v9AddW">+ Win</button>
+                <button class="v9-act rose" id="v9AddL">+ Loss</button>
+                <span class="v9-badge">Streak Win: ${wins} • Badge: Disiplin Anti-Trap</span>
+              </div>
+            </div>
+            ${logs.slice(0, 8).map(l => `<div class="v9-card text-[11px]"><b>${l.res}</b> • ${l.fold} • Mood: ${l.mood} • ${l.time}</div>`).join('')}`;
+          const addLog = (res) => {
+            logs.unshift({ res, fold: document.getElementById('v9StFold').value, mood: document.getElementById('v9StMood').value, time: new Date().toLocaleTimeString('id-ID') });
+            writeJ(K_STREAK, logs.slice(0, 30));
+            renderSuite();
+          };
+          document.getElementById('v9AddW').onclick = () => addLog('W');
+          document.getElementById('v9AddL').onclick = () => addLog('L');
+        }
+
+        else if (activeTab === 'diff') {
+          const prev = readJ(K_SLATE, []);
+          const curIds = ms.map(x => x.id);
+          const added = curIds.filter(id => !prev.includes(id)).length;
+          const skips = readJ(K_SKIPVAL, []);
+          bodyEl.innerHTML = `
+            <div class="v9-card flex items-center justify-between">
+              <div><b>Slate Diff:</b> ${ms.length} laga aktif • Baru/berubah vs arsip: <b>${added}</b></div>
+              <button class="v9-act" id="v9SaveSlate">Simpan Slate Ini</button>
+            </div>
+            <div class="v9-card"><b>Skip Vault (${skips.length})</b>${skips.length ? skips.map(s => `<div class="text-[11px] text-rose-200 mt-1">• ${s.match} — ${s.reason}</div>`).join('') : '<div class="text-[11px] text-slate-400 mt-1">Belum ada catatan skip.</div>'}</div>`;
+          document.getElementById('v9SaveSlate').onclick = () => { writeJ(K_SLATE, curIds); renderSuite(); };
+        }
+
+        else if (activeTab === 'snapshot') {
+          const hdr = localStorage.getItem(K_HEADER) || 'B.STATS VIP — Catatan Pribadi';
+          const top3 = ms.slice(0, 3).map(x => `${x.home} vs ${x.away} (${x.pick})`).join(' | ');
+          const txt = `${hdr}
+Top 3: ${top3}
+Slip: ${slip.length} leg
+Disiplin: Aktif`;
+          bodyEl.innerHTML = `
+            <div class="v9-card space-y-2">
+              <label class="text-[10px] text-slate-400">Header Kecil Pribadi (Opsional)</label>
+              <input id="v9HdrInp" class="v9-inp" value="${hdr}">
+              <pre class="bg-slate-950 p-3 rounded-xl text-[11px] text-emerald-300 whitespace-pre-wrap border border-slate-800">${txt}</pre>
+              <button class="v9-act" id="v9CopySnap">Salin Snapshot 1-Tap</button>
+            </div>`;
+          document.getElementById('v9HdrInp').oninput = (e) => { localStorage.setItem(K_HEADER, e.target.value); renderSuite(); };
+          document.getElementById('v9CopySnap').onclick = () => { navigator.clipboard?.writeText(txt); if (typeof window.showToast === 'function') window.showToast('Snapshot tersalin!'); };
+        }
+
+        bodyEl.querySelectorAll('[onclick*="window.__v9Add"]').forEach(b => {
+          const id = Number(b.getAttribute('onclick').match(/\d+/)[0]);
+          b.onclick = () => { const obj = ms.find(z => z.id === id); if (obj) { pushToSlip(obj); renderSuite(); } };
+        });
+      }
+
+      window.__v9Add = (id) => { const obj = getMatches().find(z => z.id === id); if (obj) pushToSlip(obj); };
+    })();
+    </script>
+
 </body>
 </html>
