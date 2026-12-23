@@ -3443,65 +3443,159 @@
 
 
     <!-- ============================================================
-         B.STATS ARCADE / PENALTY SHOOTOUT TRAINING POP-UP
-         - Arah: Kiri/Kanan + Atas/Bawah (termasuk pojok atas/bawah & tengah)
-         - Power: Pelan / Sedang / Kuat (slider + hold-to-charge)
-         - Target xG Zone, Streak & High Score (localStorage)
-         - Non-destruktif: tidak menyentuh fitur lama
+         B.STATS ARCADE / PENALTY SHOOTOUT PRO EDITION
+         - 100% Non-Destruktif: Tidak menyentuh fitur lama di luar Arcade
+         - Semua fitur baru: Combo/Multiplier, High Score localStorage + NEW RECORD!,
+           Screen Shake & Partikel, Web Audio API Synth + Mute, Difficulty (Easy/Normal/Hard),
+           Power-Up (Shield, Slow-Mo, 2x Points), Mobile D-Pad + PC Keyboard + Pause (P/Esc),
+           Unlock Skin/Tema, Curve/Banana Kick, Panenka/Chip Shot, Top Bins Target (+250/+1 Combo),
+           Angin & Cuaca (Malam/Hujan), Dramatic Slow-Mo, Sudden Death (3 Nyawa),
+           Bonus Round Moving Target (tiap 5 gol), Shot Map, AI Kiper Adaptif & Sulit.
     ============================================================ -->
     <style id="bstats-penalty-game-style">
       #penaltyGameModal {
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: rgba(2, 6, 23, 0.9);
+        background: rgba(2, 6, 23, 0.92);
         backdrop-filter: blur(10px);
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 10px;
+        padding: 8px;
       }
       #penaltyGameModal.open { display: flex; }
       #penaltyGameCard {
         width: 100%;
-        max-width: 640px;
-        max-height: 92vh;
+        max-width: 680px;
+        max-height: 94vh;
         overflow-y: auto;
         background: #0b1220;
         border: 1px solid rgba(16, 185, 129, 0.55);
         border-radius: 22px;
         color: #e2e8f0;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+        position: relative;
       }
       .pg-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        padding: 12px 14px;
-        background: rgba(15, 23, 42, 0.95);
+        padding: 10px 14px;
+        background: rgba(15, 23, 42, 0.96);
         border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 5;
       }
-      .pg-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-      .pg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-family: "JetBrains Mono", monospace; }
-      .pg-stat { background: #020617; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 12px; padding: 7px 8px; text-align: center; }
-      .pg-stat span { display: block; font-size: 9px; color: #94a3b8; }
-      .pg-stat strong { font-size: 13px; color: #6ee7b7; }
+      .pg-head-actions { display: flex; align-items: center; gap: 6px; }
+      .pg-icon-btn {
+        padding: 5px 9px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 800;
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, .3);
+        cursor: pointer;
+      }
+      .pg-icon-btn.active {
+        background: rgba(16, 185, 129, 0.22);
+        border-color: #34d399;
+        color: #6ee7b7;
+      }
+      .pg-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+      .pg-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; font-family: "JetBrains Mono", monospace; }
+      .pg-stat { background: #020617; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 11px; padding: 6px 5px; text-align: center; }
+      .pg-stat span { display: block; font-size: 8.5px; color: #94a3b8; }
+      .pg-stat strong { font-size: 12px; color: #6ee7b7; }
+      .pg-new-record {
+        display: none;
+        text-align: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 900;
+        color: #020617;
+        background: linear-gradient(90deg, #facc15, #34d399, #facc15);
+        padding: 4px 10px;
+        border-radius: 999px;
+        animation: pgPulse 0.8s infinite alternate;
+      }
+      .pg-new-record.show { display: block; }
+      @keyframes pgPulse { from { transform: scale(0.98); filter: brightness(1); } to { transform: scale(1.02); filter: brightness(1.18); } }
+      .pg-bar-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10.5px;
+      }
+      .pg-pill-group { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+      .pg-pill {
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 800;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        color: #cbd5e1;
+        cursor: pointer;
+      }
+      .pg-pill.active {
+        background: rgba(16, 185, 129, 0.24);
+        border-color: #34d399;
+        color: #6ee7b7;
+      }
+      .pg-pill.amber.active {
+        background: rgba(245, 158, 11, 0.24);
+        border-color: #fbbf24;
+        color: #fde68a;
+      }
+      .pg-canvas-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.35); }
       #penaltyCanvas {
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 10;
         display: block;
-        border-radius: 16px;
-        border: 1px solid rgba(56, 189, 248, 0.35);
         background: #06281e;
         cursor: crosshair;
       }
-      .pg-dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pg-pause-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(4px);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        z-index: 4;
+      }
+      .pg-pause-overlay.show { display: flex; }
+      .pg-powerup-bar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 10px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .pg-pu-chip {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        background: rgba(14, 165, 233, 0.14);
+        color: #7dd3fc;
+        font-weight: 800;
+      }
+      .pg-dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
       .pg-dir-btn {
-        padding: 8px 6px;
-        border-radius: 11px;
-        font-size: 11px;
+        padding: 7px 5px;
+        border-radius: 10px;
+        font-size: 10.5px;
         font-weight: 800;
         background: #0f172a;
         border: 1px solid rgba(148, 163, 184, 0.3);
@@ -3513,20 +3607,24 @@
         background: rgba(16, 185, 129, 0.22);
         border-color: #34d399;
         color: #6ee7b7;
-        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+      }
+      .pg-controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (max-width: 560px) {
+        .pg-controls-grid { grid-template-columns: 1fr; }
+        .pg-stats { grid-template-columns: repeat(3, 1fr); }
       }
       .pg-power-box {
         background: #0f172a;
         border: 1px solid rgba(148, 163, 184, 0.22);
-        border-radius: 14px;
-        padding: 10px 12px;
+        border-radius: 13px;
+        padding: 8px 10px;
       }
-      .pg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pg-actions { display: flex; gap: 7px; flex-wrap: wrap; }
       .pg-shoot-btn {
         flex: 1;
-        min-width: 150px;
-        padding: 11px 14px;
-        border-radius: 13px;
+        min-width: 140px;
+        padding: 10px 12px;
+        border-radius: 12px;
         font-size: 12px;
         font-weight: 900;
         border: 1px solid #6ee7b7;
@@ -3535,9 +3633,9 @@
         cursor: pointer;
       }
       .pg-charge-btn {
-        padding: 11px 14px;
-        border-radius: 13px;
-        font-size: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 11px;
         font-weight: 900;
         border: 1px solid #fbbf24;
         background: rgba(245, 158, 11, 0.18);
@@ -3546,14 +3644,42 @@
         user-select: none;
       }
       .pg-reset-btn {
-        padding: 11px 12px;
-        border-radius: 13px;
-        font-size: 11px;
+        padding: 10px 10px;
+        border-radius: 12px;
+        font-size: 10.5px;
         font-weight: 800;
         border: 1px solid rgba(244, 63, 94, 0.45);
         background: rgba(244, 63, 94, 0.15);
         color: #fda4af;
         cursor: pointer;
+      }
+      .pg-skin-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        background: #020617;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+      .pg-shotmap-box {
+        background: #020617;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 14px;
+        padding: 9px 10px;
+        display: none;
+      }
+      .pg-shotmap-box.show { display: block; }
+      #pgMobilePad {
+        display: none;
+        gap: 6px;
+        justify-content: center;
+        padding-top: 2px;
+      }
+      @media (hover: none) and (pointer: coarse), (max-width: 640px) {
+        #pgMobilePad.mobile-ready { display: flex; }
       }
     </style>
 
@@ -3561,25 +3687,61 @@
       <div id="penaltyGameCard" onclick="event.stopPropagation()">
         <div class="pg-head">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <span style="font-size:10px;font-weight:900;background:#10b981;color:#020617;padding:2px 7px;border-radius:6px;">ARCADE</span>
-            <strong style="font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Penalty Shootout • Latihan Arah & Power</strong>
+            <span style="font-size:10px;font-weight:900;background:#10b981;color:#020617;padding:2px 7px;border-radius:6px;">ARCADE PRO</span>
+            <strong style="font-size:12.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Penalty Shootout • Combo, Curve & AI Kiper</strong>
           </div>
-          <button onclick="closePenaltyGameModal()" style="padding:5px 10px;border-radius:9px;font-size:11px;font-weight:800;background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);cursor:pointer;">Tutup ✕</button>
+          <div class="pg-head-actions">
+            <button type="button" id="pgMuteBtn" class="pg-icon-btn active" title="Mute / Unmute Suara">🔊 SFX</button>
+            <button type="button" id="pgPauseBtn" class="pg-icon-btn" title="Pause (P / Esc)">⏸ Pause</button>
+            <button type="button" onclick="closePenaltyGameModal()" class="pg-icon-btn">✕</button>
+          </div>
         </div>
+
         <div class="pg-body">
+          <div id="pgNewRecordBanner" class="pg-new-record">🏆 NEW RECORD! SKOR TERTINGGI BARU! 🏆</div>
+
           <div class="pg-stats">
-            <div class="pg-stat"><span>STREAK</span><strong id="pgStreak">0</strong></div>
-            <div class="pg-stat"><span>BEST</span><strong id="pgBest">0</strong></div>
+            <div class="pg-stat"><span>SKOR / HIGH</span><strong id="pgScore">0 / 0</strong></div>
+            <div class="pg-stat"><span>COMBO</span><strong id="pgCombo">x1 (0)</strong></div>
+            <div class="pg-stat"><span>STREAK / BEST</span><strong id="pgStreak">0 / 0</strong></div>
             <div class="pg-stat"><span>GOL / SHOT</span><strong id="pgRatio">0/0</strong></div>
-            <div class="pg-stat"><span>XG TARGET</span><strong id="pgXgZone">0.42</strong></div>
+            <div class="pg-stat"><span>POIN BANK</span><strong id="pgBankPoints">0</strong></div>
           </div>
 
-          <canvas id="penaltyCanvas" width="640" height="400"></canvas>
+          <div class="pg-bar-row">
+            <div class="pg-pill-group">
+              <span style="color:#94a3b8;font-weight:700;">Level:</span>
+              <button type="button" class="pg-pill" data-diff="easy">Easy</button>
+              <button type="button" class="pg-pill active" data-diff="normal">Normal</button>
+              <button type="button" class="pg-pill" data-diff="hard">Hard</button>
+            </div>
+            <div class="pg-pill-group">
+              <span style="color:#94a3b8;font-weight:700;">Mode:</span>
+              <button type="button" class="pg-pill amber active" data-mode="classic">Classic</button>
+              <button type="button" class="pg-pill amber" data-mode="sudden">Sudden Death (3♥)</button>
+            </div>
+            <div class="pg-pill-group">
+              <span id="pgLivesDisplay" style="font-family:'JetBrains Mono',monospace;color:#fda4af;font-weight:800;">∞</span>
+              <span id="pgWindBadge" style="font-family:'JetBrains Mono',monospace;color:#7dd3fc;font-weight:800;">→ 0 km/h</span>
+              <span id="pgWeatherBadge" style="font-family:'JetBrains Mono',monospace;color:#fde68a;font-weight:800;">🌙 Malam</span>
+            </div>
+          </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;">
-            <div id="pgStatusText" style="font-weight:800;color:#6ee7b7;">Klik area gawang atau pilih arah di bawah, lalu atur kekuatan tendangan.</div>
+          <div class="pg-canvas-wrap">
+            <canvas id="penaltyCanvas" width="640" height="400"></canvas>
+            <div id="pgPauseOverlay" class="pg-pause-overlay">
+              <strong style="font-size:20px;color:#fff;letter-spacing:1px;">GAME PAUSED</strong>
+              <span style="font-size:11px;color:#94a3b8;">Tekan P, Esc, atau tombol di bawah untuk lanjut</span>
+              <button type="button" id="pgResumeBtn" class="pg-shoot-btn" style="flex:0;min-width:160px;">▶ LANJUTKAN</button>
+            </div>
+          </div>
+
+          <div class="pg-bar-row">
+            <div id="pgStatusText" style="font-weight:800;color:#6ee7b7;">Pilih arah, atur Curve & Power, lalu tendang! (Keyboard: WASD/Panah + Spasi)</div>
             <span id="pgLastShot" style="font-family:'JetBrains Mono',monospace;color:#fcd34d;">Siap menendang</span>
           </div>
+
+          <div id="pgPowerUpBar" class="pg-powerup-bar"></div>
 
           <div class="pg-dir-grid" id="pgDirGrid">
             <button type="button" class="pg-dir-btn" data-dir="top-left">↖ Kiri Atas</button>
@@ -3593,18 +3755,52 @@
             <button type="button" class="pg-dir-btn" data-dir="bot-right">↘ Kanan Bawah</button>
           </div>
 
-          <div class="pg-power-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
-              <strong style="color:#fde68a;">Kekuatan Tendangan (Power): <span id="pgPowerLabel">Sedang (55%)</span></strong>
-              <span style="font-family:'JetBrains Mono',monospace;color:#94a3b8;">Pelan = akurat • Kuat = keras (rawan melambung/lebar)</span>
+          <div id="pgMobilePad" class="mobile-ready">
+            <button type="button" class="pg-pill" id="pgMobLeft">◀ Kiri</button>
+            <button type="button" class="pg-pill" id="pgMobUp">▲ Atas</button>
+            <button type="button" class="pg-pill" id="pgMobDown">▼ Bawah</button>
+            <button type="button" class="pg-pill" id="pgMobRight">Kanan ▶</button>
+            <button type="button" class="pg-pill amber" id="pgMobShoot">⚽ Shoot</button>
+          </div>
+
+          <div class="pg-controls-grid">
+            <div class="pg-power-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:5px;">
+                <strong style="color:#fde68a;">Power: <span id="pgPowerLabel">Sedang (55%)</span></strong>
+                <span style="font-size:9px;color:#94a3b8;">Power rendah tengah = Panenka</span>
+              </div>
+              <input id="pgPowerSlider" type="range" min="15" max="100" value="55" style="width:100%;accent-color:#10b981;">
             </div>
-            <input id="pgPowerSlider" type="range" min="15" max="100" value="55" style="width:100%;accent-color:#10b981;">
+            <div class="pg-power-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:5px;">
+                <strong style="color:#7dd3fc;">Curve (Lengkung): <span id="pgCurveLabel">0%</span></strong>
+                <span style="font-size:9px;color:#94a3b8;">Banana kick kiri / kanan</span>
+              </div>
+              <input id="pgCurveSlider" type="range" min="-100" max="100" value="0" style="width:100%;accent-color:#38bdf8;">
+            </div>
           </div>
 
           <div class="pg-actions">
-            <button type="button" class="pg-charge-btn" id="pgChargeBtn">⚡ Tahan Charge Power</button>
+            <button type="button" class="pg-charge-btn" id="pgChargeBtn">⚡ Tahan Charge</button>
             <button type="button" class="pg-shoot-btn" id="pgShootBtn">⚽ TENDANG SEKARANG</button>
-            <button type="button" class="pg-reset-btn" id="pgResetBtn">Reset Skor</button>
+            <button type="button" class="pg-reset-btn" id="pgShotMapToggle">Shot Map</button>
+            <button type="button" class="pg-reset-btn" id="pgResetBtn">Reset</button>
+          </div>
+
+          <div class="pg-skin-row" id="pgSkinRow">
+            <strong style="color:#e2e8f0;">Skin Bola & Jejak:</strong>
+            <button type="button" class="pg-pill active" data-skin="classic">Classic</button>
+            <button type="button" class="pg-pill" data-skin="gold">Gold (500pt)</button>
+            <button type="button" class="pg-pill" data-skin="neon">Neon Cyan (1200pt)</button>
+            <button type="button" class="pg-pill" data-skin="fire">Fireball (2500pt)</button>
+          </div>
+
+          <div id="pgShotMapBox" class="pg-shotmap-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;">
+              <strong style="color:#6ee7b7;">📊 Peta Sebaran Tembakan (Shot Map)</strong>
+              <span style="font-size:10px;color:#94a3b8;">🟢 Gol &nbsp; 🔴 Gagal/Ditepis</span>
+            </div>
+            <canvas id="pgShotMapCanvas" width="320" height="140" style="width:100%;height:auto;border-radius:10px;background:#0f172a;border:1px solid rgba(148,163,184,0.25);"></canvas>
           </div>
         </div>
       </div>
@@ -3614,29 +3810,60 @@
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'bstats_penalty_arcade_v1';
+      const STORAGE_KEY = 'bstats_penalty_arcade_pro_v3';
       const DIRS = {
-        'top-left':   { label: 'Kiri Atas',    tx: 0.22, ty: 0.24, xg: 0.46, curve: -0.14 },
-        'top-center': { label: 'Atas Tengah',  tx: 0.50, ty: 0.23, xg: 0.34, curve:  0.00 },
-        'top-right':  { label: 'Kanan Atas',   tx: 0.78, ty: 0.24, xg: 0.46, curve:  0.14 },
-        'mid-left':   { label: 'Kiri',         tx: 0.20, ty: 0.52, xg: 0.39, curve: -0.11 },
+        'top-left':   { label: 'Kiri Atas',    tx: 0.19, ty: 0.22, xg: 0.48, curve: -0.14 },
+        'top-center': { label: 'Atas Tengah',  tx: 0.50, ty: 0.20, xg: 0.34, curve:  0.00 },
+        'top-right':  { label: 'Kanan Atas',   tx: 0.81, ty: 0.22, xg: 0.48, curve:  0.14 },
+        'mid-left':   { label: 'Kiri',         tx: 0.18, ty: 0.52, xg: 0.40, curve: -0.11 },
         'center':     { label: 'Tengah',       tx: 0.50, ty: 0.54, xg: 0.24, curve:  0.00 },
-        'mid-right':  { label: 'Kanan',        tx: 0.80, ty: 0.52, xg: 0.39, curve:  0.11 },
-        'bot-left':   { label: 'Kiri Bawah',   tx: 0.22, ty: 0.78, xg: 0.41, curve: -0.09 },
-        'bot-center': { label: 'Bawah Tengah', tx: 0.50, ty: 0.77, xg: 0.29, curve:  0.00 },
-        'bot-right':  { label: 'Kanan Bawah',  tx: 0.78, ty: 0.78, xg: 0.41, curve:  0.09 }
+        'mid-right':  { label: 'Kanan',        tx: 0.82, ty: 0.52, xg: 0.40, curve:  0.11 },
+        'bot-left':   { label: 'Kiri Bawah',   tx: 0.19, ty: 0.80, xg: 0.42, curve: -0.09 },
+        'bot-center': { label: 'Bawah Tengah', tx: 0.50, ty: 0.79, xg: 0.28, curve:  0.00 },
+        'bot-right':  { label: 'Kanan Bawah',  tx: 0.81, ty: 0.80, xg: 0.42, curve:  0.09 }
+      };
+
+      const SKINS = {
+        classic: { cost: 0,    name: 'Classic',   ballA: '#ffffff', ballB: '#cbd5e1', trail: '255,255,255' },
+        gold:    { cost: 500,  name: 'Gold',      ballA: '#fef08a', ballB: '#ca8a04', trail: '250,204,21'  },
+        neon:    { cost: 1200, name: 'Neon Cyan', ballA: '#a5f3fc', ballB: '#0284c7', trail: '56,189,248'  },
+        fire:    { cost: 2500, name: 'Fireball',  ballA: '#fdba74', ballB: '#dc2626', trail: '249,115,22'  }
+      };
+
+      const DIFF_CFG = {
+        easy:   { label: 'Easy',   aiRead: 0.42, saveRad: 44, speedMul: 0.90, scoreMul: 0.85 },
+        normal: { label: 'Normal', aiRead: 0.68, saveRad: 56, speedMul: 1.00, scoreMul: 1.00 },
+        hard:   { label: 'Hard',   aiRead: 0.84, saveRad: 66, speedMul: 1.16, scoreMul: 1.35 }
       };
 
       let state = (() => {
         try {
-          return Object.assign({ streak: 0, best: 0, goals: 0, shots: 0 }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+          return Object.assign({
+            score: 0, highScore: 0, bankPoints: 0,
+            streak: 0, best: 0, combo: 0,
+            goals: 0, shots: 0,
+            unlockedSkins: ['classic'], activeSkin: 'classic',
+            shotHistory: []
+          }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
         } catch {
-          return { streak: 0, best: 0, goals: 0, shots: 0 };
+          return {
+            score: 0, highScore: 0, bankPoints: 0,
+            streak: 0, best: 0, combo: 0,
+            goals: 0, shots: 0,
+            unlockedSkins: ['classic'], activeSkin: 'classic',
+            shotHistory: []
+          };
         }
       })();
 
       let selectedDir = 'center';
       let power = 55;
+      let userCurve = 0; // -100..100
+      let difficulty = 'normal';
+      let gameMode = 'classic'; // classic | sudden
+      let lives = 3;
+      let muted = false;
+      let paused = false;
       let charging = false;
       let chargeDir = 1;
       let animId = null;
@@ -3647,7 +3874,7 @@
       let shotCtrl = null;
       let keeperPos = { x: 0.5, y: 0.62 };
       let keeperTarget = { x: 0.5, y: 0.62 };
-      let keeperDiveSide = 0; // -1 kiri, 0 tengah, 1 kanan
+      let keeperDiveSide = 0;
       let keeperDiving = false;
       let keeperAngle = 0;
       let keeperReach = 0;
@@ -3660,20 +3887,138 @@
       let ripplePoint = null;
       let idleClock = 0;
       let particles = [];
+      let shakeTime = 0;
+      let shakeMag = 0;
+      let windSpeed = 0; // -18..18 km/h
+      let weather = 'night'; // night | rain
+      let rainDrops = [];
+      let topBinsSide = 'left'; // left | right
+      let activePowerUp = null; // 'shield' | 'slowmo' | 'double' | null
+      let powerUpTimer = 0;
+      let bonusRound = false;
+      let movingTargetX = 0.5;
+      let movingTargetDir = 1;
+      let audioCtx = null;
+      let lastIsNewRecord = false;
 
       const modal = () => document.getElementById('penaltyGameModal');
       const canvas = () => document.getElementById('penaltyCanvas');
 
+      // ---- WEB AUDIO API SYNTH ----
+      function ensureAudio() {
+        if (muted) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur = 0.1, type = 'sine', vol = 0.12, endFreq = null) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      }
+
+      function sfxKick() { playTone(160, 0.09, 'triangle', 0.18, 60); }
+      function sfxGoal() {
+        playTone(523, 0.11, 'square', 0.08);
+        setTimeout(() => playTone(659, 0.12, 'square', 0.08), 80);
+        setTimeout(() => playTone(784, 0.22, 'square', 0.1), 160);
+      }
+      function sfxSave() { playTone(210, 0.18, 'sawtooth', 0.12, 95); }
+      function sfxPowerUp() {
+        playTone(440, 0.08, 'sine', 0.1, 880);
+        setTimeout(() => playTone(660, 0.12, 'sine', 0.1, 1320), 70);
+      }
+      function sfxGameOver() {
+        playTone(300, 0.18, 'sawtooth', 0.1, 180);
+        setTimeout(() => playTone(180, 0.28, 'sawtooth', 0.12, 90), 170);
+      }
+
+      function getComboMultiplier(combo) {
+        if (combo >= 6) return 5;
+        if (combo >= 4) return 3;
+        if (combo >= 2) return 2;
+        return 1;
+      }
+
+      function randomizeConditions() {
+        windSpeed = Math.round((Math.random() - 0.5) * 32); // -16..+16 km/h
+        weather = Math.random() < 0.35 ? 'rain' : 'night';
+        topBinsSide = Math.random() < 0.5 ? 'left' : 'right';
+        const windEl = document.getElementById('pgWindBadge');
+        if (windEl) {
+          const arrow = windSpeed > 0 ? '→' : (windSpeed < 0 ? '←' : '•');
+          windEl.textContent = `${arrow} ${Math.abs(windSpeed)} km/h`;
+        }
+        const weatherEl = document.getElementById('pgWeatherBadge');
+        if (weatherEl) {
+          weatherEl.textContent = weather === 'rain' ? '🌧 Hujan' : '🌙 Malam';
+        }
+      }
+
+      function maybeGrantPowerUp() {
+        if (activePowerUp || Math.random() > 0.28) return;
+        const pool = ['shield', 'slowmo', 'double'];
+        activePowerUp = pool[Math.floor(Math.random() * pool.length)];
+        powerUpTimer = 1;
+        sfxPowerUp();
+        renderPowerUpBar();
+      }
+
+      function renderPowerUpBar() {
+        const bar = document.getElementById('pgPowerUpBar');
+        if (!bar) return;
+        const parts = [];
+        if (bonusRound) {
+          parts.push('<span class="pg-pu-chip" style="border-color:#fbbf24;color:#fde68a;">🎯 BONUS ROUND: Moving Target (+400)</span>');
+        }
+        if (activePowerUp === 'shield') parts.push('<span class="pg-pu-chip">🛡 Power-Up: Shield (Auto-Bypass Kiper 1x)</span>');
+        if (activePowerUp === 'slowmo') parts.push('<span class="pg-pu-chip">⏱ Power-Up: Slow-Mo Shot Aktif</span>');
+        if (activePowerUp === 'double') parts.push('<span class="pg-pu-chip">✨ Power-Up: 2x Points Aktif</span>');
+        bar.innerHTML = parts.join('');
+      }
+
       function saveStats() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        const elScore = document.getElementById('pgScore');
+        const elCombo = document.getElementById('pgCombo');
         const elStreak = document.getElementById('pgStreak');
-        const elBest = document.getElementById('pgBest');
         const elRatio = document.getElementById('pgRatio');
-        const elXg = document.getElementById('pgXgZone');
-        if (elStreak) elStreak.textContent = String(state.streak);
-        if (elBest) elBest.textContent = String(state.best);
+        const elBank = document.getElementById('pgBankPoints');
+        const elLives = document.getElementById('pgLivesDisplay');
+        const elNewRec = document.getElementById('pgNewRecordBanner');
+        if (elScore) elScore.textContent = `${state.score} / ${state.highScore}`;
+        if (elCombo) elCombo.textContent = `x${getComboMultiplier(state.combo)} (${state.combo})`;
+        if (elStreak) elStreak.textContent = `${state.streak} / ${state.best}`;
         if (elRatio) elRatio.textContent = `${state.goals}/${state.shots}`;
-        if (elXg && DIRS[selectedDir]) elXg.textContent = DIRS[selectedDir].xg.toFixed(2);
+        if (elBank) elBank.textContent = String(state.bankPoints);
+        if (elLives) elLives.textContent = gameMode === 'sudden' ? '❤️'.repeat(Math.max(0, lives)) : '∞';
+        if (elNewRec) elNewRec.classList.toggle('show', lastIsNewRecord);
+        renderSkinButtons();
+        drawShotMap();
+      }
+
+      function renderSkinButtons() {
+        document.querySelectorAll('#pgSkinRow [data-skin]').forEach(btn => {
+          const key = btn.dataset.skin;
+          const sk = SKINS[key];
+          const unlocked = state.unlockedSkins.includes(key);
+          btn.classList.toggle('active', state.activeSkin === key);
+          btn.textContent = unlocked ? sk.name : `${sk.name} (${sk.cost}pt)`;
+        });
       }
 
       function setStatus(html) {
@@ -3688,7 +4033,16 @@
 
       function updatePowerLabel() {
         const el = document.getElementById('pgPowerLabel');
-        if (el) el.textContent = `${Math.round(power)}%`;
+        if (!el) return;
+        const txt = power < 40 ? 'Pelan' : (power > 75 ? 'Kuat' : 'Sedang');
+        el.textContent = `${txt} (${Math.round(power)}%)`;
+      }
+
+      function updateCurveLabel() {
+        const el = document.getElementById('pgCurveLabel');
+        if (!el) return;
+        const dir = userCurve > 0 ? '→ ' : (userCurve < 0 ? '← ' : '');
+        el.textContent = `${dir}${Math.abs(userCurve)}%`;
       }
 
       function spawnParticles(x, y, color, count = 24) {
@@ -3707,15 +4061,13 @@
         }
       }
 
+      function triggerShake(mag = 6, dur = 0.25) {
+        shakeMag = mag;
+        shakeTime = dur;
+      }
+
       function getGoalRect(w, h) {
-        return {
-          x: w * 0.19,
-          y: h * 0.19,
-          w: w * 0.62,
-          h: h * 0.41,
-          depthX: w * 0.044,
-          depthY: h * 0.052
-        };
+        return { x: w * 0.19, y: h * 0.19, w: w * 0.62, h: h * 0.41, depthX: w * 0.044, depthY: h * 0.052 };
       }
 
       function setDirection(dirKey) {
@@ -3724,76 +4076,55 @@
         document.querySelectorAll('#pgDirGrid .pg-dir-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.dir === dirKey);
         });
-        saveStats();
         drawScene();
       }
 
       function drawStadium(ctx, w, h, g) {
-        // Langit malam stadion
         const sky = ctx.createLinearGradient(0, 0, 0, g.y + g.h);
-        sky.addColorStop(0, '#020617');
-        sky.addColorStop(0.55, '#0b192c');
-        sky.addColorStop(1, '#10283d');
+        if (weather === 'rain') {
+          sky.addColorStop(0, '#020617');
+          sky.addColorStop(0.6, '#0f172a');
+          sky.addColorStop(1, '#1e293b');
+        } else {
+          sky.addColorStop(0, '#020617');
+          sky.addColorStop(0.55, '#0b192c');
+          sky.addColorStop(1, '#10283d');
+        }
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, g.y + g.h);
 
-        // Bokeh lampu tribun penonton
         ctx.fillStyle = 'rgba(148,163,184,0.16)';
-        for (let i = 0; i < 70; i++) {
-          const px = (i * 37) % w;
-          const py = 20 + ((i * 19) % 140);
-          ctx.fillRect(px, py, 2.2, 2.2);
+        for (let i = 0; i < 64; i++) {
+          ctx.fillRect((i * 37) % w, 20 + ((i * 19) % 135), 2.2, 2.2);
         }
 
-        // Lampu sorot stadion kiri & kanan
-        const glowL = ctx.createRadialGradient(w * 0.11, 8, 6, w * 0.11, 8, w * 0.36);
-        glowL.addColorStop(0, 'rgba(224,242,254,0.22)');
-        glowL.addColorStop(1, 'rgba(224,242,254,0)');
-        ctx.fillStyle = glowL;
-        ctx.fillRect(0, 0, w * 0.5, g.y + g.h);
-
-        const glowR = ctx.createRadialGradient(w * 0.89, 8, 6, w * 0.89, 8, w * 0.36);
-        glowR.addColorStop(0, 'rgba(224,242,254,0.22)');
-        glowR.addColorStop(1, 'rgba(224,242,254,0)');
-        ctx.fillStyle = glowR;
-        ctx.fillRect(w * 0.5, 0, w * 0.5, g.y + g.h);
-
-        // Papan iklan LED stadion
         const boardY = g.y + g.h - 22;
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, boardY, w, 22);
-        ctx.fillStyle = '#10b981';
+        ctx.fillStyle = bonusRound ? '#fbbf24' : '#10b981';
         ctx.font = 'bold 10px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('B.STATS ARCADE   •   PENALTY SHOOTOUT   •   CURVE & NET PHYSICS   •   B.STATS ARCADE', w / 2, boardY + 14);
+        ctx.fillText(bonusRound ? 'BONUS ROUND  •  MOVING TARGET  •  +400 POIN  •  BONUS ROUND' : 'B.STATS ARCADE PRO  •  COMBO & CURVE  •  ADAPTIVE AI KEEPER', w / 2, boardY + 14);
 
-        // Lapangan rumput bergaris (perspektif)
         const fieldY = g.y + g.h;
         const fieldGrad = ctx.createLinearGradient(0, fieldY, 0, h);
-        fieldGrad.addColorStop(0, '#0f5132');
-        fieldGrad.addColorStop(0.5, '#146c43');
+        fieldGrad.addColorStop(0, weather === 'rain' ? '#0c4a38' : '#0f5132');
+        fieldGrad.addColorStop(0.5, weather === 'rain' ? '#115e45' : '#146c43');
         fieldGrad.addColorStop(1, '#0d472c');
         ctx.fillStyle = fieldGrad;
         ctx.fillRect(0, fieldY, w, h - fieldY);
 
         ctx.fillStyle = 'rgba(255,255,255,0.035)';
-        for (let i = 0; i < 6; i++) {
-          ctx.fillRect(0, fieldY + i * 28, w, 14);
-        }
+        for (let i = 0; i < 6; i++) ctx.fillRect(0, fieldY + i * 28, w, 14);
 
-        // Garis gawang & kotak penalti
         ctx.strokeStyle = 'rgba(255,255,255,0.78)';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(0, fieldY);
-        ctx.lineTo(w, fieldY);
-        ctx.moveTo(w * 0.14, fieldY);
-        ctx.lineTo(w * 0.05, h);
-        ctx.moveTo(w * 0.86, fieldY);
-        ctx.lineTo(w * 0.95, h);
+        ctx.moveTo(0, fieldY); ctx.lineTo(w, fieldY);
+        ctx.moveTo(w * 0.14, fieldY); ctx.lineTo(w * 0.05, h);
+        ctx.moveTo(w * 0.86, fieldY); ctx.lineTo(w * 0.95, h);
         ctx.stroke();
 
-        // Titik putih penalti
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
         ctx.beginPath();
         ctx.ellipse(w * 0.5, h * 0.91, 10, 3.5, 0, 0, Math.PI * 2);
@@ -3802,32 +4133,14 @@
 
       function drawGoal(ctx, g) {
         const { x, y, w, h, depthX, depthY } = g;
-        const bx = x + depthX;
-        const by = y + depthY;
-        const bw = w - depthX * 2;
-        const bh = h - depthY;
+        const bx = x + depthX, by = y + depthY, bw = w - depthX * 2, bh = h - depthY;
 
-        // Bayangan gawang di rumput
-        ctx.fillStyle = 'rgba(0,0,0,0.28)';
-        ctx.beginPath();
-        ctx.moveTo(x - 6, y + h);
-        ctx.lineTo(x + w + 6, y + h);
-        ctx.lineTo(x + w + 18, y + h + 12);
-        ctx.lineTo(x - 18, y + h + 12);
-        ctx.closePath();
-        ctx.fill();
-
-        // Area dalam gawang lebih gelap
         ctx.fillStyle = 'rgba(2,6,23,0.34)';
         ctx.fillRect(bx, by, bw, bh);
 
-        // Jaring belakang dengan efek ripple (getar saat gol)
         ctx.save();
         ctx.strokeStyle = 'rgba(226,232,240,0.34)';
         ctx.lineWidth = 1;
-        const cols = 16;
-        const rows = 8;
-
         function netOffset(px, py) {
           if (rippleTime <= 0.01 || !ripplePoint) return { dx: 0, dy: 0 };
           const dist = Math.hypot(px - ripplePoint.x, py - ripplePoint.y);
@@ -3835,81 +4148,78 @@
           const wave = Math.sin((1 - rippleTime) * 28 - dist * 0.09) * 14 * rippleTime * falloff;
           return { dx: wave * 0.7, dy: wave };
         }
-
-        for (let i = 0; i <= cols; i++) {
+        for (let i = 0; i <= 16; i++) {
           ctx.beginPath();
-          for (let j = 0; j <= rows; j++) {
-            const px = bx + (bw / cols) * i;
-            const py = by + (bh / rows) * j;
+          for (let j = 0; j <= 8; j++) {
+            const px = bx + (bw / 16) * i, py = by + (bh / 8) * j;
             const off = netOffset(px, py);
             if (j === 0) ctx.moveTo(px + off.dx, py + off.dy);
             else ctx.lineTo(px + off.dx, py + off.dy);
           }
           ctx.stroke();
         }
-        for (let j = 0; j <= rows; j++) {
+        for (let j = 0; j <= 8; j++) {
           ctx.beginPath();
-          for (let i = 0; i <= cols; i++) {
-            const px = bx + (bw / cols) * i;
-            const py = by + (bh / rows) * j;
+          for (let i = 0; i <= 16; i++) {
+            const px = bx + (bw / 16) * i, py = by + (bh / 8) * j;
             const off = netOffset(px, py);
             if (i === 0) ctx.moveTo(px + off.dx, py + off.dy);
             else ctx.lineTo(px + off.dx, py + off.dy);
           }
           ctx.stroke();
         }
-
-        // Jaring samping & atap
-        ctx.strokeStyle = 'rgba(226,232,240,0.24)';
-        for (let i = 0; i <= 5; i++) {
-          const t = i / 5;
-          ctx.beginPath();
-          ctx.moveTo(x, y + h * t);
-          ctx.lineTo(bx, by + bh * t);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(x + w, y + h * t);
-          ctx.lineTo(bx + bw, by + bh * t);
-          ctx.stroke();
-        }
-        for (let i = 1; i < 8; i++) {
-          const t = i / 8;
-          ctx.beginPath();
-          ctx.moveTo(x + w * t, y);
-          ctx.lineTo(bx + bw * t, by);
-          ctx.stroke();
-        }
         ctx.restore();
 
-        // Tiang belakang
-        ctx.strokeStyle = 'rgba(203,213,225,0.45)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, bw, bh);
+        // Top Bins Bonus Target
+        const tx = g.x + g.w * (topBinsSide === 'left' ? 0.14 : 0.86);
+        const ty = g.y + g.h * 0.22;
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(tx, ty, 19, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(251,191,36,0.22)';
+        ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 9px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('+250', tx, ty + 3);
+        ctx.restore();
 
-        // Tiang depan 3D metalik
+        // Moving target pada Bonus Round
+        if (bonusRound) {
+          const mx = g.x + g.w * movingTargetX;
+          const my = g.y + g.h * 0.56;
+          ctx.save();
+          ctx.fillStyle = 'rgba(244,63,94,0.25)';
+          ctx.strokeStyle = '#fb7185';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(mx, my, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('TARGET', mx, my + 3);
+          ctx.restore();
+        }
+
+        // Tiang gawang 3D
         const postGrad = ctx.createLinearGradient(x, y, x, y + 10);
         postGrad.addColorStop(0, '#f8fafc');
-        postGrad.addColorStop(0.5, '#cbd5e1');
         postGrad.addColorStop(1, '#94a3b8');
         ctx.strokeStyle = postGrad;
         ctx.lineWidth = 7;
         ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(x, y + h);
-        ctx.lineTo(x, y);
-        ctx.lineTo(x + w, y);
-        ctx.lineTo(x + w, y + h);
+        ctx.moveTo(x, y + h); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h);
         ctx.stroke();
       }
 
       function drawKeeper(ctx, g) {
+        if (bonusRound) return; // bonus round tanpa kiper
         const kx = g.x + g.w * keeperPos.x;
         const ky = g.y + g.h * keeperPos.y + 18;
-        const bounceY = keeperDiving ? 0 : Math.sin(idleClock * 2.2) * 3.5;
+        const bounceY = keeperDiving ? 0 : Math.sin(idleClock * 2.5) * 3.5;
 
         ctx.save();
-        // Bayangan kiper di rumput
         ctx.fillStyle = 'rgba(0,0,0,0.34)';
         ctx.beginPath();
         ctx.ellipse(kx, g.y + g.h + 2, 22 + Math.abs(keeperAngle) * 14, 6, 0, 0, Math.PI * 2);
@@ -3918,70 +4228,43 @@
         ctx.translate(kx, ky + bounceY);
         ctx.rotate(keeperAngle);
 
-        // Kaki & celana
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 9;
         ctx.lineCap = 'round';
         const spread = keeperDiving ? 14 : 9;
         ctx.beginPath();
-        ctx.moveTo(-spread, 4);
-        ctx.lineTo(-spread - (keeperDiving ? 6 : 2), 28);
-        ctx.moveTo(spread, 4);
-        ctx.lineTo(spread + (keeperDiving ? 6 : 2), 28);
+        ctx.moveTo(-spread, 4); ctx.lineTo(-spread - (keeperDiving ? 6 : 2), 28);
+        ctx.moveTo(spread, 4); ctx.lineTo(spread + (keeperDiving ? 6 : 2), 28);
         ctx.stroke();
 
-        // Sepatu
-        ctx.fillStyle = '#10b981';
-        ctx.beginPath();
-        ctx.ellipse(-spread - (keeperDiving ? 7 : 2), 30, 5.5, 3, 0, 0, Math.PI * 2);
-        ctx.ellipse(spread + (keeperDiving ? 7 : 2), 30, 5.5, 3, 0, 0, Math.PI * 2);
-        ctx.fill();
+        const jGrad = ctx.createLinearGradient(0, -34, 0, 8);
+        jGrad.addColorStop(0, difficulty === 'hard' ? '#ef4444' : '#0ea5e9');
+        jGrad.addColorStop(1, difficulty === 'hard' ? '#991b1b' : '#0369a1');
+        ctx.fillStyle = jGrad;
+        ctx.beginPath(); ctx.roundRect(-16, -34, 32, 40, 8); ctx.fill();
 
-        // Jersey kiper (Biru-Cyan Neon)
-        const jerseyGrad = ctx.createLinearGradient(0, -34, 0, 8);
-        jerseyGrad.addColorStop(0, '#0ea5e9');
-        jerseyGrad.addColorStop(1, '#0369a1');
-        ctx.fillStyle = jerseyGrad;
-        ctx.beginPath();
-        ctx.roundRect(-16, -34, 32, 40, 8);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.fillStyle = '#fff';
         ctx.font = 'bold 12px monospace';
         ctx.textAlign = 'center';
         ctx.fillText('1', 0, -10);
 
-        // Lengan & Sarung Tangan
-        const armReach = 22 + keeperReach * 18;
+        const armReach = 22 + keeperReach * 20;
         const armUp = keeperDiving ? -44 : -28;
-        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeStyle = difficulty === 'hard' ? '#f87171' : '#38bdf8';
         ctx.lineWidth = 7;
         ctx.beginPath();
-        ctx.moveTo(-14, -26);
-        ctx.lineTo(-armReach, armUp);
-        ctx.moveTo(14, -26);
-        ctx.lineTo(armReach, armUp);
+        ctx.moveTo(-14, -26); ctx.lineTo(-armReach, armUp);
+        ctx.moveTo(14, -26); ctx.lineTo(armReach, armUp);
         ctx.stroke();
 
         ctx.fillStyle = '#fde047';
-        ctx.strokeStyle = '#020617';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(-armReach, armUp, 6.5, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(armReach, armUp, 6.5, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-armReach, armUp, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(armReach, armUp, 7, 0, Math.PI * 2); ctx.fill();
 
-        // Kepala & rambut
         ctx.fillStyle = '#f1c27d';
-        ctx.beginPath();
-        ctx.arc(0, -45, 11, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -45, 11, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.arc(0, -48, 11, Math.PI, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -48, 11, Math.PI, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
@@ -3993,11 +4276,9 @@
         const pulse = 1 + Math.sin(idleClock * 3.5) * 0.14;
         ctx.save();
         ctx.translate(tx, ty);
-        ctx.strokeStyle = 'rgba(250,204,21,0.88)';
+        ctx.strokeStyle = 'rgba(250,204,21,0.9)';
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 14 * pulse, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 14 * pulse, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(-19, 0); ctx.lineTo(-7, 0);
         ctx.moveTo(7, 0); ctx.lineTo(19, 0);
@@ -4008,80 +4289,82 @@
       }
 
       function drawBall(ctx, w, h, bx, by, scale) {
-        // Motion trail
+        const skin = SKINS[state.activeSkin] || SKINS.classic;
         if (ballTrail.length > 1) {
           ctx.save();
           for (let i = 0; i < ballTrail.length; i++) {
             const pt = ballTrail[i];
-            const alpha = ((i + 1) / ballTrail.length) * 0.34;
-            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            const alpha = ((i + 1) / ballTrail.length) * 0.4;
+            ctx.fillStyle = `rgba(${skin.trail},${alpha})`;
             ctx.beginPath();
             ctx.arc(pt.x, pt.y, pt.r * ((i + 1) / ballTrail.length), 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
         }
-
-        // Bayangan bola di rumput
-        const shadowY = Math.min(h * 0.93, Math.max(h * 0.61, by + 12 + (h * 0.90 - by) * 0.18));
-        ctx.fillStyle = 'rgba(0,0,0,0.32)';
-        ctx.beginPath();
-        ctx.ellipse(bx, shadowY, 12 * scale, 4 * scale, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Bola 3D berputar
         ctx.save();
         ctx.translate(bx, by);
         ctx.rotate(ballSpin);
         const r = 13 * scale;
         const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.15, 0, 0, r);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.75, '#e2e8f0');
-        grad.addColorStop(1, '#94a3b8');
+        grad.addColorStop(0, skin.ballA);
+        grad.addColorStop(1, skin.ballB);
         ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        for (let i = 0; i < 5; i++) {
-          const a = (i * Math.PI * 2) / 5;
-          const px = Math.cos(a) * r * 0.38;
-          const py = Math.sin(a) * r * 0.38;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = Math.max(0.8, r * 0.08);
-        for (let i = 0; i < 5; i++) {
-          const a = (i * Math.PI * 2) / 5;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38);
-          ctx.lineTo(Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.92);
-          ctx.stroke();
-        }
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
+      }
+
+      function drawRain(ctx, w, h) {
+        if (weather !== 'rain') return;
+        if (rainDrops.length === 0) {
+          for (let i = 0; i < 65; i++) rainDrops.push({ x: Math.random() * w, y: Math.random() * h, l: 10 + Math.random() * 10 });
+        }
+        ctx.strokeStyle = 'rgba(186,230,253,0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (const r of rainDrops) {
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x + windSpeed * 0.25, r.y + r.l);
+          r.x += windSpeed * 0.25;
+          r.y += 9;
+          if (r.y > h) { r.y = -12; r.x = Math.random() * w; }
+          if (r.x > w) r.x = 0;
+          if (r.x < 0) r.x = w;
+        }
+        ctx.stroke();
       }
 
       function drawParticles(ctx) {
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.12;
-          p.life -= p.decay;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= p.decay;
           if (p.life <= 0) { particles.splice(i, 1); continue; }
           ctx.save();
           ctx.globalAlpha = p.life;
           ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
+        }
+      }
+
+      function drawShotMap() {
+        const c = document.getElementById('pgShotMapCanvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = 'rgba(226,232,240,0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 16, c.width - 36, c.height - 32);
+        const list = state.shotHistory.slice(-40);
+        for (const s of list) {
+          const px = 18 + s.rx * (c.width - 36);
+          const py = 16 + s.ry * (c.height - 32);
+          ctx.fillStyle = s.goal ? '#34d399' : '#f43f5e';
+          ctx.beginPath();
+          ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
@@ -4089,18 +4372,19 @@
         const c = canvas();
         if (!c) return;
         const ctx = c.getContext('2d');
-        const w = c.width;
-        const h = c.height;
+        const w = c.width, h = c.height;
         const g = getGoalRect(w, h);
 
+        ctx.save();
+        if (shakeTime > 0) {
+          ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
+        }
         drawStadium(ctx, w, h, g);
         drawGoal(ctx, g);
         drawKeeper(ctx, g);
         drawTargetReticle(ctx, g);
 
-        let bx = w * 0.5;
-        let by = h * 0.89;
-        let scale = 1;
+        let bx = w * 0.5, by = h * 0.89, scale = 1;
         if (shooting && shotStart && shotEnd && shotCtrl) {
           const t = Math.min(1, shotProg);
           const ease = 1 - Math.pow(1 - t, 2.2);
@@ -4111,11 +4395,12 @@
         }
         drawBall(ctx, w, h, bx, by, scale);
         drawParticles(ctx);
+        drawRain(ctx, w, h);
 
         if (shotBanner && bannerAlpha > 0.02) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, bannerAlpha * 1.4);
-          ctx.font = '900 34px system-ui, sans-serif';
+          ctx.font = '900 32px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = '#020617';
           ctx.fillText(shotBanner, w / 2 + 2, h * 0.34 + 2);
@@ -4123,79 +4408,104 @@
           ctx.fillText(shotBanner, w / 2, h * 0.34);
           ctx.restore();
         }
+        ctx.restore();
       }
 
       function startIdleLoop() {
         if (animId) cancelAnimationFrame(animId);
         const loop = () => {
-          idleClock += 0.035;
-          if (rippleTime > 0) rippleTime = Math.max(0, rippleTime - 0.025);
-          if (bannerAlpha > 0 && !shooting) bannerAlpha = Math.max(0, bannerAlpha - 0.015);
-          if (!shooting) {
-            keeperPos.x += (0.5 - keeperPos.x) * 0.1;
-            keeperPos.y += (0.62 - keeperPos.y) * 0.1;
-            keeperAngle *= 0.85;
-            keeperReach *= 0.85;
+          if (!paused) {
+            idleClock += 0.035;
+            if (rippleTime > 0) rippleTime = Math.max(0, rippleTime - 0.025);
+            if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - 0.016);
+            if (bannerAlpha > 0 && !shooting) bannerAlpha = Math.max(0, bannerAlpha - 0.014);
+            if (bonusRound) {
+              movingTargetX += movingTargetDir * 0.014;
+              if (movingTargetX > 0.84 || movingTargetX < 0.16) movingTargetDir *= -1;
+            }
+            if (!shooting) {
+              keeperPos.x += (0.5 - keeperPos.x) * 0.1;
+              keeperPos.y += (0.62 - keeperPos.y) * 0.1;
+              keeperAngle *= 0.85;
+              keeperReach *= 0.85;
+            }
           }
           drawScene();
-          if (modal()?.classList.contains('open')) {
-            animId = requestAnimationFrame(loop);
-          }
+          if (modal()?.classList.contains('open')) animId = requestAnimationFrame(loop);
         };
         animId = requestAnimationFrame(loop);
       }
 
       function shootBall() {
-        if (shooting) return;
+        if (shooting || paused) return;
         const c = canvas();
         if (!c) return;
-        const w = c.width;
-        const h = c.height;
-        const g = getGoalRect(w, h);
+        const w = c.width, h = c.height, g = getGoalRect(w, h);
         const d = DIRS[selectedDir] || DIRS.center;
+        const cfg = DIFF_CFG[difficulty] || DIFF_CFG.normal;
+        const isPanenka = (selectedDir === 'center' || selectedDir === 'top-center') && power <= 36;
 
         shooting = true;
         shotProg = 0;
         ballTrail = [];
         shotBanner = '';
         bannerAlpha = 0;
+        lastIsNewRecord = false;
+        sfxKick();
 
-        // Sedikit deviasi berdasarkan power
-        const spread = power > 85 ? 0.04 : 0.018;
-        const endX = g.x + g.w * (d.tx + (Math.random() - 0.5) * spread);
-        const endY = g.y + g.h * (d.ty + (Math.random() - 0.5) * spread);
+        const windShift = (windSpeed / 100) * 0.35;
+        const curveShift = (userCurve / 100) * 0.24;
+        const spread = power > 85 ? 0.05 : 0.02;
+        const targetRelX = Math.max(0.06, Math.min(0.94, d.tx + windShift + (Math.random() - 0.5) * spread));
+        const targetRelY = Math.max(0.08, Math.min(0.92, d.ty + (Math.random() - 0.5) * spread));
+
+        const endX = g.x + g.w * targetRelX;
+        const endY = g.y + g.h * targetRelY;
         shotStart = { x: w * 0.5, y: h * 0.89 };
         shotEnd = { x: endX, y: endY };
         shotCtrl = {
-          x: (shotStart.x + shotEnd.x) / 2 + g.w * d.curve * 1.15,
-          y: Math.min(shotStart.y, shotEnd.y) - 46
+          x: (shotStart.x + shotEnd.x) / 2 + g.w * (d.curve * 0.8 + curveShift * 1.4),
+          y: isPanenka ? Math.min(shotStart.y, shotEnd.y) - 96 : Math.min(shotStart.y, shotEnd.y) - 48
         };
 
-        // Keputusan AI Kiper
-        const choices = [
-          { x: 0.22, y: 0.58, side: -1 },
-          { x: 0.50, y: 0.56, side: 0 },
-          { x: 0.78, y: 0.58, side: 1 }
-        ];
-        const pick = choices[Math.floor(Math.random() * choices.length)];
-        keeperTarget = { x: pick.x, y: pick.y };
-        keeperDiveSide = pick.side;
+        // Adaptive AI Kiper (makin tinggi streak & difficulty makin jago)
+        const adaptiveRead = Math.min(0.92, cfg.aiRead + Math.min(0.14, state.streak * 0.02));
+        const guessesCorrect = Math.random() < adaptiveRead;
+        let kTargetX = 0.5, kTargetY = 0.58;
+        if (guessesCorrect) {
+          kTargetX = targetRelX;
+          kTargetY = targetRelY;
+        } else {
+          const opts = [0.20, 0.50, 0.80];
+          kTargetX = opts[Math.floor(Math.random() * opts.length)];
+        }
+        // Panenka bisa mengecoh kiper yang terlanjur dive
+        if (isPanenka && !guessesCorrect) kTargetX = Math.random() < 0.5 ? 0.20 : 0.80;
+
+        keeperTarget = { x: kTargetX, y: kTargetY };
+        keeperDiveSide = kTargetX < 0.42 ? -1 : (kTargetX > 0.58 ? 1 : 0);
         keeperDiving = true;
 
-        const speed = 0.022 + (power / 100) * 0.024;
+        const baseSpeed = (isPanenka ? 0.015 : (0.022 + (power / 100) * 0.022)) * (activePowerUp === 'slowmo' ? 0.55 : 1);
+
         const step = () => {
-          shotProg = Math.min(1, shotProg + speed);
+          if (paused) { requestAnimationFrame(step); return; }
+          // Dramatic slow-mo dekat garis gawang
+          const slowMoFactor = (shotProg > 0.78 && shotProg < 0.96) ? 0.35 : 1;
+          shotProg = Math.min(1, shotProg + baseSpeed * slowMoFactor);
+
           const ease = 1 - Math.pow(1 - shotProg, 2.2);
           const inv = 1 - ease;
           const bx = inv * inv * shotStart.x + 2 * inv * ease * shotCtrl.x + ease * ease * shotEnd.x;
           const by = inv * inv * shotStart.y + 2 * inv * ease * shotCtrl.y + ease * ease * shotEnd.y;
-          ballSpin += (d.curve >= 0 ? 0.36 : -0.36);
+          ballSpin += (userCurve >= 0 ? 0.35 : -0.35);
           ballTrail.push({ x: bx, y: by, r: 13 * (1 - ease * 0.42) });
-          if (ballTrail.length > 10) ballTrail.shift();
+          if (ballTrail.length > 12) ballTrail.shift();
 
-          keeperPos.x += (keeperTarget.x - keeperPos.x) * 0.14;
-          keeperPos.y += (keeperTarget.y - keeperPos.y) * 0.14;
-          keeperAngle = keeperDiveSide * ease * 1.12;
+          const keeperSpd = (weather === 'rain' ? 0.11 : 0.145) * cfg.speedMul;
+          keeperPos.x += (keeperTarget.x - keeperPos.x) * keeperSpd;
+          keeperPos.y += (keeperTarget.y - keeperPos.y) * keeperSpd;
+          keeperAngle = keeperDiveSide * ease * 1.15;
           keeperReach = Math.min(1, ease * 1.25);
 
           drawScene();
@@ -4204,44 +4514,111 @@
             requestAnimationFrame(step);
           } else {
             state.shots++;
-            const kx = g.x + g.w * keeperPos.x;
-            const ky = g.y + g.h * keeperPos.y;
-            const dist = Math.hypot(bx - kx, by - ky);
-            const saveThreshold = 54 - (power / 100) * 14;
-            const isSaved = dist < saveThreshold;
+            let isGoal = false;
+            let extraNote = '';
 
-            if (isSaved) {
-              shotOutcome = 'saved';
-              shotBanner = 'DITEPIS!';
-              bannerAlpha = 1;
-              state.streak = 0;
-              spawnParticles(bx, by, '#fde047', 18);
-              setStatus('<span style="color:#fcd34d;">🧤 Kiper berhasil menepis tendanganmu! Coba sudut atas.</span>');
-              setLastShot(`SAVED • ${d.label} (${Math.round(power)}%)`);
+            if (bonusRound) {
+              const mx = g.x + g.w * movingTargetX;
+              const my = g.y + g.h * 0.56;
+              isGoal = Math.hypot(bx - mx, by - my) < 42;
+              extraNote = isGoal ? ' • HIT TARGET +400!' : ' • Miss Target!';
+              bonusRound = false;
             } else {
+              const kx = g.x + g.w * keeperPos.x;
+              const ky = g.y + g.h * keeperPos.y;
+              const dist = Math.hypot(bx - kx, by - ky);
+              const shieldUsed = activePowerUp === 'shield';
+              const saveThreshold = cfg.saveRad - (power / 100) * 10 + (weather === 'rain' ? -4 : 0);
+              const isSaved = !shieldUsed && dist < saveThreshold;
+              isGoal = !isSaved;
+              if (shieldUsed) { activePowerUp = null; extraNote = ' • Shield Bypass!'; }
+            }
+
+            state.shotHistory.push({ rx: targetRelX, ry: targetRelY, goal: isGoal });
+            if (state.shotHistory.length > 60) state.shotHistory.shift();
+
+            if (isGoal) {
               shotOutcome = 'goal';
-              shotBanner = 'GOOOOL!';
+              shotBanner = isPanenka ? 'PANENKA!' : 'GOOOOL!';
               bannerAlpha = 1;
               state.goals++;
               state.streak++;
+              state.combo++;
               if (state.streak > state.best) state.best = state.streak;
+
+              // Cek Top Bins Bonus
+              const tx = g.x + g.w * (topBinsSide === 'left' ? 0.14 : 0.86);
+              const ty = g.y + g.h * 0.22;
+              let bonusPts = 0;
+              if (Math.hypot(bx - tx, by - ty) < 34) {
+                bonusPts += 250;
+                state.combo++;
+                extraNote += ' • TOP BINS +250!';
+              }
+              if (extraNote.includes('HIT TARGET')) bonusPts += 400;
+
+              const mult = getComboMultiplier(state.combo) * (activePowerUp === 'double' ? 2 : 1);
+              if (activePowerUp === 'double') activePowerUp = null;
+              const earned = Math.round((100 * mult * cfg.scoreMul) + bonusPts);
+              state.score += earned;
+              state.bankPoints += earned;
+              if (state.score > state.highScore) {
+                state.highScore = state.score;
+                lastIsNewRecord = true;
+              }
+              if (state.goals > 0 && state.goals % 5 === 0) bonusRound = true;
+
+              sfxGoal();
+              triggerShake(6, 0.22);
               rippleTime = 1;
               ripplePoint = { x: bx, y: by };
               spawnParticles(bx, by, '#10b981', 28);
-              spawnParticles(bx, by, '#ffffff', 12);
-              setStatus('<span style="color:#6ee7b7;">⚽ GOL INDAH! Lengkung bola menembus jaring!</span>');
-              setLastShot(`GOAL! • ${d.label} (${Math.round(power)}%)`);
+              spawnParticles(bx, by, '#fde047', 14);
+              setStatus(`<span style="color:#6ee7b7;">⚽ GOL! +${earned} poin (x${mult})${extraNote}</span>`);
+              setLastShot(`GOAL +${earned} • ${d.label}`);
+              maybeGrantPowerUp();
+            } else {
+              shotOutcome = 'saved';
+              shotBanner = bonusRound ? 'MISS!' : 'DITEPIS!';
+              bannerAlpha = 1;
+              state.streak = 0;
+              state.combo = 0;
+              triggerShake(9, 0.28);
+              spawnParticles(bx, by, '#f43f5e', 18);
+              if (gameMode === 'sudden') {
+                lives--;
+                if (lives <= 0) {
+                  sfxGameOver();
+                  setStatus('<span style="color:#fda4af;">💀 GAME OVER (Sudden Death)! Skor di-reset untuk ronde baru.</span>');
+                  setLastShot(`GAME OVER • Score ${state.score}`);
+                  document.getElementById('pgShotMapBox')?.classList.add('show');
+                  state.score = 0;
+                  lives = 3;
+                } else {
+                  sfxSave();
+                  setStatus(`<span style="color:#fcd34d;">🧤 Ditepis kiper! Sisa nyawa: ${lives}</span>`);
+                }
+              } else {
+                sfxSave();
+                setStatus(`<span style="color:#fcd34d;">🧤 Kiper menepis! Combo reset.${extraNote}</span>`);
+              }
+              setLastShot(`SAVED • ${d.label}`);
             }
 
+            if (activePowerUp === 'slowmo') activePowerUp = null;
+            randomizeConditions();
+            renderPowerUpBar();
             saveStats();
-            setTimeout(() => {
-              shooting = false;
-              keeperDiving = false;
-              ballTrail = [];
-            }, 950);
+            setTimeout(() => { shooting = false; keeperDiving = false; ballTrail = []; }, 820);
           }
         };
         requestAnimationFrame(step);
+      }
+
+      function togglePause() {
+        paused = !paused;
+        document.getElementById('pgPauseOverlay')?.classList.toggle('show', paused);
+        document.getElementById('pgPauseBtn')?.classList.toggle('active', paused);
       }
 
       function bindControls() {
@@ -4249,81 +4626,147 @@
           btn.onclick = () => setDirection(btn.dataset.dir);
         });
 
-        const slider = document.getElementById('pgPowerSlider');
-        if (slider) {
-          slider.oninput = () => {
-            power = Number(slider.value);
-            updatePowerLabel();
-            drawScene();
+        document.querySelectorAll('[data-diff]').forEach(btn => {
+          btn.onclick = () => {
+            difficulty = btn.dataset.diff;
+            document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('active', b === btn));
+            setStatus(`Level diubah ke <b>${DIFF_CFG[difficulty].label}</b>.`);
           };
-        }
+        });
 
-        const shootBtn = document.getElementById('pgShootBtn');
-        if (shootBtn) shootBtn.onclick = shootBall;
-
-        const chargeBtn = document.getElementById('pgChargeBtn');
-        if (chargeBtn) {
-          let timer = null;
-          const startCharge = () => {
-            if (shooting) return;
-            charging = true;
-            clearInterval(timer);
-            timer = setInterval(() => {
-              if (!charging) { clearInterval(timer); return; }
-              power += chargeDir * 4;
-              if (power >= 100) { power = 100; chargeDir = -1; }
-              if (power <= 15) { power = 15; chargeDir = 1; }
-              if (slider) slider.value = String(power);
-              updatePowerLabel();
-              drawScene();
-            }, 40);
-          };
-          const stopCharge = () => {
-            if (!charging) return;
-            charging = false;
-            clearInterval(timer);
-            shootBall();
-          };
-          chargeBtn.onmousedown = startCharge;
-          chargeBtn.onmouseup = stopCharge;
-          chargeBtn.onmouseleave = () => { charging = false; clearInterval(timer); };
-          chargeBtn.ontouchstart = (e) => { e.preventDefault(); startCharge(); };
-          chargeBtn.ontouchend = (e) => { e.preventDefault(); stopCharge(); };
-        }
-
-        const resetBtn = document.getElementById('pgResetBtn');
-        if (resetBtn) {
-          resetBtn.onclick = () => {
-            state = { streak: 0, best: 0, goals: 0, shots: 0 };
-            shotBanner = '';
-            bannerAlpha = 0;
-            rippleTime = 0;
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => {
+            gameMode = btn.dataset.mode;
+            lives = 3;
+            document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
             saveStats();
-            drawScene();
           };
-        }
+        });
+
+        document.querySelectorAll('#pgSkinRow [data-skin]').forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.skin;
+            const sk = SKINS[key];
+            if (state.unlockedSkins.includes(key)) {
+              state.activeSkin = key;
+            } else if (state.bankPoints >= sk.cost) {
+              state.bankPoints -= sk.cost;
+              state.unlockedSkins.push(key);
+              state.activeSkin = key;
+              sfxPowerUp();
+              setStatus(`🎉 Skin <b>${sk.name}</b> berhasil dibuka!`);
+            } else {
+              setStatus(`<span style="color:#fda4af;">Poin belum cukup untuk ${sk.name} (butuh ${sk.cost} pt).</span>`);
+            }
+            saveStats();
+          };
+        });
+
+        const pSlider = document.getElementById('pgPowerSlider');
+        if (pSlider) pSlider.oninput = () => { power = Number(pSlider.value); updatePowerLabel(); drawScene(); };
+        const cSlider = document.getElementById('pgCurveSlider');
+        if (cSlider) cSlider.oninput = () => { userCurve = Number(cSlider.value); updateCurveLabel(); drawScene(); };
+
+        document.getElementById('pgShootBtn').onclick = shootBall;
+        document.getElementById('pgMuteBtn').onclick = (e) => {
+          muted = !muted;
+          e.currentTarget.textContent = muted ? '🔇 OFF' : '🔊 SFX';
+          e.currentTarget.classList.toggle('active', !muted);
+        };
+        document.getElementById('pgPauseBtn').onclick = togglePause;
+        document.getElementById('pgResumeBtn').onclick = togglePause;
+        document.getElementById('pgShotMapToggle').onclick = () => {
+          document.getElementById('pgShotMapBox')?.classList.toggle('show');
+          drawShotMap();
+        };
+
+        // Mobile D-Pad
+        const shiftDir = (dx, dy) => {
+          const cols = ['left', 'center', 'right'];
+          const rows = ['top', 'mid', 'bot'];
+          const cur = selectedDir === 'center' ? ['mid', 'center'] : selectedDir.split('-');
+          let r = Math.max(0, Math.min(2, rows.indexOf(cur[0]) + dy));
+          let c = Math.max(0, Math.min(2, cols.indexOf(cur[1]) + dx));
+          setDirection((r === 1 && c === 1) ? 'center' : `${rows[r]}-${cols[c]}`);
+        };
+        document.getElementById('pgMobLeft').onclick = () => shiftDir(-1, 0);
+        document.getElementById('pgMobRight').onclick = () => shiftDir(1, 0);
+        document.getElementById('pgMobUp').onclick = () => shiftDir(0, -1);
+        document.getElementById('pgMobDown').onclick = () => shiftDir(0, 1);
+        document.getElementById('pgMobShoot').onclick = shootBall;
+
+        // Hold to charge
+        const chargeBtn = document.getElementById('pgChargeBtn');
+        let timer = null;
+        const startCharge = () => {
+          if (shooting || paused) return;
+          charging = true;
+          clearInterval(timer);
+          timer = setInterval(() => {
+            if (!charging) { clearInterval(timer); return; }
+            power += chargeDir * 4;
+            if (power >= 100) { power = 100; chargeDir = -1; }
+            if (power <= 15) { power = 15; chargeDir = 1; }
+            if (pSlider) pSlider.value = String(power);
+            updatePowerLabel();
+          }, 40);
+        };
+        const stopCharge = () => {
+          if (!charging) return;
+          charging = false;
+          clearInterval(timer);
+          shootBall();
+        };
+        chargeBtn.onmousedown = startCharge;
+        chargeBtn.onmouseup = stopCharge;
+        chargeBtn.onmouseleave = () => { charging = false; clearInterval(timer); };
+        chargeBtn.ontouchstart = (e) => { e.preventDefault(); startCharge(); };
+        chargeBtn.ontouchend = (e) => { e.preventDefault(); stopCharge(); };
+
+        document.getElementById('pgResetBtn').onclick = () => {
+          state.score = 0; state.streak = 0; state.combo = 0; state.goals = 0; state.shots = 0;
+          state.shotHistory = []; lives = 3; lastIsNewRecord = false; bonusRound = false; activePowerUp = null;
+          shotBanner = ''; bannerAlpha = 0; rippleTime = 0;
+          renderPowerUpBar();
+          saveStats();
+          drawScene();
+        };
 
         const c = canvas();
-        if (c) {
-          c.onclick = (ev) => {
-            if (shooting) return;
-            const rect = c.getBoundingClientRect();
-            const rx = (ev.clientX - rect.left) / rect.width;
-            const ry = (ev.clientY - rect.top) / rect.height;
-            const col = rx < 0.38 ? 'left' : (rx > 0.62 ? 'right' : 'center');
-            const row = ry < 0.34 ? 'top' : (ry > 0.52 ? 'bot' : 'mid');
-            const key = (row === 'mid' && col === 'center') ? 'center' : `${row}-${col}`;
-            setDirection(key);
-          };
-        }
+        c.onclick = (ev) => {
+          if (shooting || paused) return;
+          const rect = c.getBoundingClientRect();
+          const rx = (ev.clientX - rect.left) / rect.width;
+          const ry = (ev.clientY - rect.top) / rect.height;
+          const col = rx < 0.38 ? 'left' : (rx > 0.62 ? 'right' : 'center');
+          const row = ry < 0.34 ? 'top' : (ry > 0.52 ? 'bot' : 'mid');
+          setDirection((row === 'mid' && col === 'center') ? 'center' : `${row}-${col}`);
+        };
       }
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal()?.classList.contains('open')) return;
+        const k = e.key.toLowerCase();
+        if (k === 'p' || k === 'escape') { e.preventDefault(); togglePause(); return; }
+        if (paused) return;
+        if (k === ' ') { e.preventDefault(); shootBall(); return; }
+        if (k === 'arrowleft' || k === 'a') document.getElementById('pgMobLeft').click();
+        if (k === 'arrowright' || k === 'd') document.getElementById('pgMobRight').click();
+        if (k === 'arrowup' || k === 'w') document.getElementById('pgMobUp').click();
+        if (k === 'arrowdown' || k === 's') document.getElementById('pgMobDown').click();
+      });
 
       window.openPenaltyGameModal = function() {
         const m = modal();
         if (!m) return;
         m.classList.add('open');
+        paused = false;
+        document.getElementById('pgPauseOverlay')?.classList.remove('show');
         bindControls();
+        randomizeConditions();
         updatePowerLabel();
+        updateCurveLabel();
+        renderPowerUpBar();
         saveStats();
         startIdleLoop();
       };
