@@ -1,0 +1,12 @@
+{
+  "background_color": "#020617",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "B.STATS VIP",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "B.STATS VIP",
+  "start_url": "./",
+  "theme_color": "#020617",
+  "lang": "id"
+}
