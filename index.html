@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS </title>
+    <title>B.STATS</title>
     <meta name="theme-color" content="#020617">
     <link rel="manifest" href="./manifest.json">
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -3616,15 +3616,15 @@
 
       const STORAGE_KEY = 'bstats_penalty_arcade_v1';
       const DIRS = {
-        'top-left':   { label: 'Kiri Atas',    tx: 0.22, ty: 0.26, xg: 0.46 },
-        'top-center': { label: 'Atas Tengah',  tx: 0.50, ty: 0.25, xg: 0.34 },
-        'top-right':  { label: 'Kanan Atas',   tx: 0.78, ty: 0.26, xg: 0.46 },
-        'mid-left':   { label: 'Kiri',         tx: 0.21, ty: 0.52, xg: 0.39 },
+        'top-left':   { label: 'Kiri Atas',    tx: 0.22, ty: 0.24, xg: 0.46 },
+        'top-center': { label: 'Atas Tengah',  tx: 0.50, ty: 0.23, xg: 0.34 },
+        'top-right':  { label: 'Kanan Atas',   tx: 0.78, ty: 0.24, xg: 0.46 },
+        'mid-left':   { label: 'Kiri',         tx: 0.20, ty: 0.52, xg: 0.39 },
         'center':     { label: 'Tengah',       tx: 0.50, ty: 0.54, xg: 0.24 },
-        'mid-right':  { label: 'Kanan',        tx: 0.79, ty: 0.52, xg: 0.39 },
-        'bot-left':   { label: 'Kiri Bawah',   tx: 0.23, ty: 0.76, xg: 0.41 },
-        'bot-center': { label: 'Bawah Tengah', tx: 0.50, ty: 0.75, xg: 0.29 },
-        'bot-right':  { label: 'Kanan Bawah',  tx: 0.77, ty: 0.76, xg: 0.41 }
+        'mid-right':  { label: 'Kanan',        tx: 0.80, ty: 0.52, xg: 0.39 },
+        'bot-left':   { label: 'Kiri Bawah',   tx: 0.22, ty: 0.78, xg: 0.41 },
+        'bot-center': { label: 'Bawah Tengah', tx: 0.50, ty: 0.77, xg: 0.29 },
+        'bot-right':  { label: 'Kanan Bawah',  tx: 0.78, ty: 0.78, xg: 0.41 }
       };
 
       let state = (() => {
@@ -3644,10 +3644,17 @@
       let shotProg = 0;
       let shotStart = null;
       let shotEnd = null;
-      let keeperPos = { x: 0.5, y: 0.56 };
-      let keeperTarget = { x: 0.5, y: 0.56 };
+      let keeperPos = { x: 0.5, y: 0.62 };
+      let keeperTarget = { x: 0.5, y: 0.62 };
+      let keeperDiveSide = 0; // -1 kiri, 0 tengah, 1 kanan
+      let keeperDiving = false;
       let shotOutcome = '';
       let shotBanner = '';
+      let ballTrail = [];
+      let ballSpin = 0;
+      let rippleTime = 0;
+      let ripplePoint = null;
+      let idleClock = 0;
 
       const modal = () => document.getElementById('penaltyGameModal');
       const canvas = () => document.getElementById('penaltyCanvas');
@@ -3682,11 +3689,217 @@
       }
 
       function goalRect(w, h) {
-        const gx = w * 0.16;
-        const gy = h * 0.16;
-        const gw = w * 0.68;
-        const gh = h * 0.46;
+        const gx = w * 0.15;
+        const gy = h * 0.14;
+        const gw = w * 0.70;
+        const gh = h * 0.48;
         return { gx, gy, gw, gh };
+      }
+
+      function drawArticulatedKeeper(ctx, gx, gy, gw, gh, groundY) {
+        const kx = gx + gw * keeperPos.x;
+        const ky = gy + gh * keeperPos.y;
+        const dx = keeperTarget.x - 0.5;
+        const diveProgress = keeperDiving ? Math.min(1, Math.abs(keeperPos.x - 0.5) * 3.4 + (shotProg * 0.45)) : 0;
+        const sideSign = keeperDiveSide !== 0 ? keeperDiveSide : (Math.abs(dx) > 0.04 ? Math.sign(dx) : 0);
+
+        const breath = keeperDiving ? 0 : Math.sin(idleClock * 3.4) * 2.6;
+        const kneeBend = keeperDiving ? 0 : Math.sin(idleClock * 3.4) * 3.0;
+        const rot = keeperDiving ? sideSign * (0.48 + diveProgress * 0.52) : Math.sin(idleClock * 1.7) * 0.04;
+        const yOffset = keeperDiving ? (keeperTarget.y < 0.4 ? -12 : 4) * diveProgress : breath;
+
+        // Shadow di rumput / garis gawang
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(kx, groundY + 6, keeperDiving ? 52 : 30, keeperDiving ? 11 : 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(kx, ky + yOffset);
+        ctx.rotate(rot);
+
+        const armReach = keeperDiving ? 34 : (18 + Math.sin(idleClock * 3.4) * 2.2);
+        const armLift = keeperDiving ? -20 : -11;
+
+        // Kaki & celana kiper (articulated)
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Kaki kiri
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(-8, 12);
+        ctx.lineTo(-14 - (keeperDiving ? 12 : 0), 27 + kneeBend * 0.4);
+        ctx.lineTo(-18 - (keeperDiving ? 16 : 0), 42);
+        ctx.stroke();
+
+        // Kaki kanan
+        ctx.beginPath();
+        ctx.moveTo(8, 12);
+        ctx.lineTo(14 + (keeperDiving ? 12 : 0), 27 + kneeBend * 0.4);
+        ctx.lineTo(18 + (keeperDiving ? 16 : 0), 42);
+        ctx.stroke();
+
+        // Sepatu bola
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.ellipse(-21 - (keeperDiving ? 15 : 0), 43, 8, 4.5, -0.15, 0, Math.PI * 2);
+        ctx.ellipse(21 + (keeperDiving ? 15 : 0), 43, 8, 4.5, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Celana pendek kiper
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(-17, 4, 34, 15, 6);
+        ctx.fill();
+
+        // Lengan kiri & kanan + sarung tangan
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 8.5;
+        ctx.beginPath();
+        ctx.moveTo(-15, -8);
+        ctx.quadraticCurveTo(-26, armLift - 4, -14 - armReach, armLift - (keeperDiving ? 14 : 4));
+        ctx.moveTo(15, -8);
+        ctx.quadraticCurveTo(26, armLift - 4, 14 + armReach, armLift - (keeperDiving ? 14 : 4));
+        ctx.stroke();
+
+        // Sarung tangan kiper
+        const glx = -14 - armReach;
+        const gly = armLift - (keeperDiving ? 14 : 4);
+        const grx = 14 + armReach;
+        const gry = armLift - (keeperDiving ? 14 : 4);
+        ctx.fillStyle = '#22c55e';
+        ctx.strokeStyle = '#dcfce7';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(glx, gly, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(grx, gry, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Jersey kiper (gradasi + strip dada)
+        const jerseyGrad = ctx.createLinearGradient(0, -20, 0, 14);
+        jerseyGrad.addColorStop(0, '#fbbf24');
+        jerseyGrad.addColorStop(1, '#b45309');
+        ctx.fillStyle = jerseyGrad;
+        ctx.beginPath();
+        ctx.roundRect(-18, -19, 36, 31, 9);
+        ctx.fill();
+        ctx.strokeStyle = '#fef3c7';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Detail V-neck / nomor punggung
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('1', 0, -2);
+
+        // Kepala & leher
+        ctx.fillStyle = '#e2a97e';
+        ctx.fillRect(-4.5, -24, 9, 6);
+        ctx.fillStyle = '#fed7aa';
+        ctx.beginPath();
+        ctx.arc(0, -32, 11.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rambut / topi kiper tipis
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(0, -35, 11.2, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawStyledBall(ctx, x, y, r, spin, trail, groundY, elevation) {
+        // Drop shadow di rumput yang mengecil saat bola melambung
+        const shadowScale = Math.max(0.28, 1 - elevation * 0.65);
+        ctx.save();
+        ctx.fillStyle = `rgba(0, 0, 0, ${0.38 * shadowScale})`;
+        ctx.beginPath();
+        ctx.ellipse(x, Math.min(groundY + 18, y + r + 14 + elevation * 18), r * 1.15 * shadowScale, r * 0.36 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Motion trail
+        for (let i = 0; i < trail.length; i++) {
+          const p = trail[i];
+          const ratio = (i + 1) / (trail.length + 1);
+          ctx.fillStyle = `rgba(110, 231, 183, ${ratio * 0.14})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * (0.42 + ratio * 0.52), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Bola 3D-ish + pola panel + spin + highlight kilau
+        ctx.save();
+        ctx.translate(x, y);
+
+        const grad = ctx.createRadialGradient(-r * 0.34, -r * 0.36, r * 0.15, 0, 0, r);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.62, '#e2e8f0');
+        grad.addColorStop(1, '#64748b');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 0.6, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.rotate(spin);
+        // Pentagon tengah
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5 - Math.PI / 2;
+          const px = Math.cos(a) * r * 0.36;
+          const py = Math.sin(a) * r * 0.36;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Panel tepi & jahitan
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.lineWidth = 1.4;
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5 - Math.PI / 2;
+          const px = Math.cos(a) * r * 0.88;
+          const py = Math.sin(a) * r * 0.88;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r * 0.34, Math.sin(a) * r * 0.34);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(px, py, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Highlight kilau specularity
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(-r * 0.33, -r * 0.36, r * 0.28, r * 0.16, -0.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       }
 
       function drawScene() {
@@ -3695,33 +3908,60 @@
         const ctx = c.getContext('2d');
         const w = c.width, h = c.height;
         const { gx, gy, gw, gh } = goalRect(w, h);
+        const groundY = gy + gh;
 
         ctx.clearRect(0, 0, w, h);
 
         // Sky & stadium backdrop
-        const sky = ctx.createLinearGradient(0, 0, 0, gy + gh);
+        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
         sky.addColorStop(0, '#071326');
         sky.addColorStop(1, '#0f293a');
         ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, gy + gh);
+        ctx.fillRect(0, 0, w, groundY);
 
         // Pitch
-        const pitch = ctx.createLinearGradient(0, gy + gh, 0, h);
-        pitch.addColorStop(0, '#14532d');
+        const pitch = ctx.createLinearGradient(0, groundY, 0, h);
+        pitch.addColorStop(0, '#166534');
         pitch.addColorStop(1, '#052e16');
         ctx.fillStyle = pitch;
-        ctx.fillRect(0, gy + gh, w, h - (gy + gh));
+        ctx.fillRect(0, groundY, w, h - groundY);
 
-        // Goal net
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        // Penalty spot & arc
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(gx - 24, groundY);
+        ctx.lineTo(gx + gw + 24, groundY);
+        ctx.stroke();
+
+        // Goal net + ripple tipis saat gol
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
         ctx.fillRect(gx, gy, gw, gh);
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.18)';
         ctx.lineWidth = 1;
         for (let x = gx + 18; x < gx + gw; x += 18) {
-          ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x, gy);
+          if (ripplePoint && rippleTime > 0) {
+            const dist = Math.abs(x - ripplePoint.x);
+            const pull = Math.max(0, 1 - dist / 95) * Math.sin(rippleTime * 18) * 7 * rippleTime;
+            ctx.quadraticCurveTo(x + pull, ripplePoint.y, x, gy + gh);
+          } else {
+            ctx.lineTo(x, gy + gh);
+          }
+          ctx.stroke();
         }
         for (let y = gy + 18; y < gy + gh; y += 18) {
-          ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(gx, y);
+          if (ripplePoint && rippleTime > 0) {
+            const dist = Math.abs(y - ripplePoint.y);
+            const pull = Math.max(0, 1 - dist / 75) * Math.sin(rippleTime * 18) * 6 * rippleTime;
+            ctx.quadraticCurveTo(ripplePoint.x, y + pull, gx + gw, y);
+          } else {
+            ctx.lineTo(gx + gw, y);
+          }
+          ctx.stroke();
         }
 
         // Goalposts
@@ -3734,72 +3974,80 @@
         const tx = gx + gw * d.tx;
         const ty = gy + gh * d.ty;
         ctx.beginPath();
-        ctx.arc(tx, ty, 13, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.arc(tx, ty, 14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.24)';
         ctx.fill();
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.4;
         ctx.strokeStyle = '#34d399';
         ctx.stroke();
 
-        // Goalkeeper
-        const kx = gx + gw * keeperPos.x;
-        const ky = gy + gh * keeperPos.y;
-        ctx.fillStyle = '#f59e0b';
-        ctx.beginPath();
-        ctx.roundRect(kx - 16, ky - 22, 32, 44, 8);
-        ctx.fill();
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath();
-        ctx.arc(kx, ky - 30, 10, 0, Math.PI * 2);
-        ctx.fill();
+        // Kiper beranimasi
+        drawArticulatedKeeper(ctx, gx, gy, gw, gh, groundY);
 
-        // Ball position
+        // Bola beranimasi (lebih proporsional)
         const spotX = w * 0.5;
-        const spotY = h * 0.88;
-        let bx = spotX, by = spotY, br = 12;
+        const spotY = h * 0.87;
+        let bx = spotX, by = spotY, br = 19, elevation = 0.08;
         if (shooting && shotStart && shotEnd) {
-          const ease = 1 - Math.pow(1 - shotProg, 2.2);
+          const ease = 1 - Math.pow(1 - shotProg, 2.15);
+          const arcLift = Math.sin(shotProg * Math.PI) * (24 + (power / 100) * 28);
           bx = shotStart.x + (shotEnd.x - shotStart.x) * ease;
-          by = shotStart.y + (shotEnd.y - shotStart.y) * ease;
-          br = 12 - ease * 3.5;
+          by = shotStart.y + (shotEnd.y - shotStart.y) * ease - arcLift * 0.35;
+          br = 19 - ease * 6.5;
+          elevation = Math.min(1, shotProg * 0.85 + arcLift / 90);
         }
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(bx, by, br, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        drawStyledBall(ctx, bx, by, br, ballSpin, ballTrail, groundY, elevation);
 
         // Power bar inside canvas
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.75)';
-        ctx.fillRect(14, h - 24, 150, 12);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+        ctx.fillRect(14, h - 24, 154, 12);
         ctx.fillStyle = power < 36 ? '#38bdf8' : (power < 74 ? '#10b981' : '#f59e0b');
-        ctx.fillRect(14, h - 24, 150 * (power / 100), 12);
+        ctx.fillRect(14, h - 24, 154 * (power / 100), 12);
         ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-        ctx.strokeRect(14, h - 24, 150, 12);
+        ctx.strokeRect(14, h - 24, 154, 12);
 
         if (shotBanner) {
-          ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
-          ctx.fillRect(w * 0.5 - 140, 14, 280, 32);
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+          ctx.fillRect(w * 0.5 - 150, 12, 300, 32);
           ctx.fillStyle = shotOutcome === 'GOAL' ? '#6ee7b7' : '#fda4af';
-          ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+          ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(shotBanner, w * 0.5, 35);
+          ctx.fillText(shotBanner, w * 0.5, 33);
         }
+      }
+
+      function startIdleLoop() {
+        if (animId) cancelAnimationFrame(animId);
+        const tick = () => {
+          idleClock += 0.04;
+          if (rippleTime > 0) rippleTime = Math.max(0, rippleTime - 0.035);
+          if (!shooting) {
+            keeperPos.x += (0.5 - keeperPos.x) * 0.14;
+            keeperPos.y += (0.62 - keeperPos.y) * 0.14;
+            keeperDiving = false;
+            keeperDiveSide = 0;
+          }
+          drawScene();
+          animId = requestAnimationFrame(tick);
+        };
+        animId = requestAnimationFrame(tick);
       }
 
       function shootBall() {
         if (shooting) return;
         shooting = true;
+        keeperDiving = true;
         shotProg = 0;
         shotBanner = '';
+        ballTrail = [];
+        ripplePoint = null;
+        rippleTime = 0;
+
         const c = canvas();
         const w = c.width, h = c.height;
         const { gx, gy, gw, gh } = goalRect(w, h);
         const d = DIRS[selectedDir];
 
-        // Power affects spread: very high power can miss off-target
         const powerFactor = power / 100;
         const missChance = Math.max(0, (powerFactor - 0.72) * 0.85);
         const spreadX = (Math.random() - 0.5) * (0.04 + powerFactor * 0.14);
@@ -3807,22 +4055,34 @@
 
         const isOffTarget = Math.random() < missChance;
         const endX = isOffTarget
-          ? (d.tx < 0.5 ? gx - 28 : gx + gw + 28)
-          : Math.max(gx + 10, Math.min(gx + gw - 10, gx + gw * (d.tx + spreadX)));
+          ? (d.tx < 0.5 ? gx - 30 : gx + gw + 30)
+          : Math.max(gx + 14, Math.min(gx + gw - 14, gx + gw * (d.tx + spreadX)));
         const endY = isOffTarget
           ? gy - 26
-          : Math.max(gy + 12, Math.min(gy + gh - 12, gy + gh * (d.ty + spreadY)));
+          : Math.max(gy + 16, Math.min(gy + gh - 16, gy + gh * (d.ty + spreadY)));
 
-        shotStart = { x: w * 0.5, y: h * 0.88 };
+        shotStart = { x: w * 0.5, y: h * 0.87 };
         shotEnd = { x: endX, y: endY };
 
         const keeperKeys = Object.keys(DIRS);
         const kChoice = keeperKeys[Math.floor(Math.random() * keeperKeys.length)];
-        keeperTarget = { x: DIRS[kChoice].tx, y: DIRS[kChoice].ty };
+        keeperTarget = { x: DIRS[kChoice].tx, y: Math.max(0.32, DIRS[kChoice].ty) };
+        keeperDiveSide = keeperTarget.x < 0.44 ? -1 : (keeperTarget.x > 0.56 ? 1 : 0);
 
-        const speed = 0.045 + powerFactor * 0.045;
+        if (animId) cancelAnimationFrame(animId);
+        const speed = 0.042 + powerFactor * 0.042;
+
         const step = () => {
+          idleClock += 0.04;
           shotProg = Math.min(1, shotProg + speed);
+          ballSpin += 0.24 + powerFactor * 0.28;
+
+          const ease = 1 - Math.pow(1 - shotProg, 2.15);
+          const bx = shotStart.x + (shotEnd.x - shotStart.x) * ease;
+          const by = shotStart.y + (shotEnd.y - shotStart.y) * ease;
+          ballTrail.push({ x: bx, y: by });
+          if (ballTrail.length > 8) ballTrail.shift();
+
           keeperPos.x += (keeperTarget.x - keeperPos.x) * 0.22;
           keeperPos.y += (keeperTarget.y - keeperPos.y) * 0.22;
           drawScene();
@@ -3834,7 +4094,7 @@
             const normX = (endX - gx) / gw;
             const normY = (endY - gy) / gh;
             const distKeeper = Math.hypot(normX - keeperTarget.x, normY - keeperTarget.y);
-            const saveRadius = 0.15 + (1 - powerFactor) * 0.08;
+            const saveRadius = 0.16 + (1 - powerFactor) * 0.08;
 
             if (isOffTarget) {
               shotOutcome = 'MISS';
@@ -3847,6 +4107,8 @@
             } else {
               shotOutcome = 'GOAL';
               shotBanner = `GOL! (${Math.round(power)}% Power)`;
+              ripplePoint = { x: endX, y: endY };
+              rippleTime = 1.0;
               state.goals += 1;
               state.streak += 1;
               if (state.streak > state.best) state.best = state.streak;
@@ -3855,13 +4117,12 @@
             const lastEl = document.getElementById('pgLastShot');
             if (lastEl) lastEl.textContent = `${shotOutcome} • ${d.label} (${Math.round(power)}%)`;
             saveStats();
-            drawScene();
 
             setTimeout(() => {
               shooting = false;
               shotProg = 0;
-              keeperPos = { x: 0.5, y: 0.56 };
-              drawScene();
+              ballTrail = [];
+              startIdleLoop();
             }, 950);
           }
         };
@@ -3918,6 +4179,7 @@
           resetBtn.onclick = () => {
             state = { streak: 0, best: 0, goals: 0, shots: 0 };
             shotBanner = '';
+            rippleTime = 0;
             saveStats();
             drawScene();
           };
@@ -3945,7 +4207,7 @@
         bindControls();
         updatePowerLabel();
         saveStats();
-        drawScene();
+        startIdleLoop();
       };
 
       window.closePenaltyGameModal = function() {
@@ -3953,9 +4215,10 @@
         if (m) m.classList.remove('open');
         if (animId) cancelAnimationFrame(animId);
         shooting = false;
+        ballTrail = [];
       };
     })();
-    </script>
+    </script>    </script>
 
 </body>
 </html>
