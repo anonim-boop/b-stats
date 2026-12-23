@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>B.STATS v62.0 VIP TERMINAL - Barca Edition + Full 22-Module Engine</title>
+    <title>B.STATS </title>
     <meta name="theme-color" content="#020617">
     <link rel="manifest" href="./manifest.json">
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -125,7 +125,12 @@
                 <button onclick="openStrongOverGoalsModal()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-black px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-amber-200/80">
                     <i class="fa-solid fa-fire-flame-curved"></i> <span>Saran Gol 3+</span>
                 </button>
-                <button onclick="openBoJalModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-indigo-400/60">
+                <button onclick="openPenaltyGameModal()" class="bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-400/60 p-3.5 rounded-2xl flex flex-col gap-1.5 transition active:scale-95">
+                        <i class="fa-solid fa-futbol text-emerald-300 text-lg"></i>
+                        <strong class="text-xs text-white">Arcade / Game</strong>
+                        <span class="text-[10px] text-emerald-200">Latihan Penalti • Arah & Power</span>
+                    </button>
+                    <button onclick="openBoJalModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl transition shadow flex items-center gap-1.5 border border-indigo-400/60">
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>BoJal</span>
                 </button>
                 <button onclick="openSlipDrawer()" class="bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1.5 border border-amber-400/50">
@@ -2350,6 +2355,7 @@
         <div id="v7-bar-info"><b>Slip:</b> 0 Leg • Odds 1.00x</div>
         <div style="display:flex;gap:5px;">
           <button class="v7-btn" id="v7-filter-ko" title="Filter kickoff 1-2 jam ke depan">Siap Kick-Off</button>
+          <button class="v7-btn" id="v7-open-game-quick" onclick="openPenaltyGameModal()" style="border-color:rgba(16,185,129,.65);color:#6ee7b7;">⚽ Game</button>
           <button class="v7-btn" id="v7-open-drawer-quick">Upgrade Lab</button>
         </div>
       `;
@@ -3432,6 +3438,522 @@
 
       navEl.addEventListener('click', () => setTimeout(ensureContent, 30));
       document.getElementById('v9SuiteLauncher')?.addEventListener('click', () => setTimeout(ensureContent, 50));
+    })();
+    </script>
+
+
+    <!-- ============================================================
+         B.STATS ARCADE / PENALTY SHOOTOUT TRAINING POP-UP
+         - Arah: Kiri/Kanan + Atas/Bawah (termasuk pojok atas/bawah & tengah)
+         - Power: Pelan / Sedang / Kuat (slider + hold-to-charge)
+         - Target xG Zone, Streak & High Score (localStorage)
+         - Non-destruktif: tidak menyentuh fitur lama
+    ============================================================ -->
+    <style id="bstats-penalty-game-style">
+      #penaltyGameModal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(2, 6, 23, 0.9);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+      #penaltyGameModal.open { display: flex; }
+      #penaltyGameCard {
+        width: 100%;
+        max-width: 640px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: #0b1220;
+        border: 1px solid rgba(16, 185, 129, 0.55);
+        border-radius: 22px;
+        color: #e2e8f0;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      }
+      .pg-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 14px;
+        background: rgba(15, 23, 42, 0.95);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      }
+      .pg-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+      .pg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-family: "JetBrains Mono", monospace; }
+      .pg-stat { background: #020617; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 12px; padding: 7px 8px; text-align: center; }
+      .pg-stat span { display: block; font-size: 9px; color: #94a3b8; }
+      .pg-stat strong { font-size: 13px; color: #6ee7b7; }
+      #penaltyCanvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        display: block;
+        border-radius: 16px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: #06281e;
+        cursor: crosshair;
+      }
+      .pg-dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pg-dir-btn {
+        padding: 8px 6px;
+        border-radius: 11px;
+        font-size: 11px;
+        font-weight: 800;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: #e2e8f0;
+        cursor: pointer;
+        transition: all .15s ease;
+      }
+      .pg-dir-btn.active {
+        background: rgba(16, 185, 129, 0.22);
+        border-color: #34d399;
+        color: #6ee7b7;
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+      }
+      .pg-power-box {
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .pg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pg-shoot-btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 11px 14px;
+        border-radius: 13px;
+        font-size: 12px;
+        font-weight: 900;
+        border: 1px solid #6ee7b7;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: #020617;
+        cursor: pointer;
+      }
+      .pg-charge-btn {
+        padding: 11px 14px;
+        border-radius: 13px;
+        font-size: 12px;
+        font-weight: 900;
+        border: 1px solid #fbbf24;
+        background: rgba(245, 158, 11, 0.18);
+        color: #fde68a;
+        cursor: pointer;
+        user-select: none;
+      }
+      .pg-reset-btn {
+        padding: 11px 12px;
+        border-radius: 13px;
+        font-size: 11px;
+        font-weight: 800;
+        border: 1px solid rgba(244, 63, 94, 0.45);
+        background: rgba(244, 63, 94, 0.15);
+        color: #fda4af;
+        cursor: pointer;
+      }
+    </style>
+
+    <div id="penaltyGameModal" onclick="closePenaltyGameModal()">
+      <div id="penaltyGameCard" onclick="event.stopPropagation()">
+        <div class="pg-head">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span style="font-size:10px;font-weight:900;background:#10b981;color:#020617;padding:2px 7px;border-radius:6px;">ARCADE</span>
+            <strong style="font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Penalty Shootout • Latihan Arah & Power</strong>
+          </div>
+          <button onclick="closePenaltyGameModal()" style="padding:5px 10px;border-radius:9px;font-size:11px;font-weight:800;background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);cursor:pointer;">Tutup ✕</button>
+        </div>
+        <div class="pg-body">
+          <div class="pg-stats">
+            <div class="pg-stat"><span>STREAK</span><strong id="pgStreak">0</strong></div>
+            <div class="pg-stat"><span>BEST</span><strong id="pgBest">0</strong></div>
+            <div class="pg-stat"><span>GOL / SHOT</span><strong id="pgRatio">0/0</strong></div>
+            <div class="pg-stat"><span>XG TARGET</span><strong id="pgXgZone">0.42</strong></div>
+          </div>
+
+          <canvas id="penaltyCanvas" width="640" height="400"></canvas>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;">
+            <div id="pgStatusText" style="font-weight:800;color:#6ee7b7;">Klik area gawang atau pilih arah di bawah, lalu atur kekuatan tendangan.</div>
+            <span id="pgLastShot" style="font-family:'JetBrains Mono',monospace;color:#fcd34d;">Siap menendang</span>
+          </div>
+
+          <div class="pg-dir-grid" id="pgDirGrid">
+            <button type="button" class="pg-dir-btn" data-dir="top-left">↖ Kiri Atas</button>
+            <button type="button" class="pg-dir-btn" data-dir="top-center">↑ Atas Tengah</button>
+            <button type="button" class="pg-dir-btn" data-dir="top-right">↗ Kanan Atas</button>
+            <button type="button" class="pg-dir-btn" data-dir="mid-left">← Kiri</button>
+            <button type="button" class="pg-dir-btn active" data-dir="center">• Tengah</button>
+            <button type="button" class="pg-dir-btn" data-dir="mid-right">→ Kanan</button>
+            <button type="button" class="pg-dir-btn" data-dir="bot-left">↙ Kiri Bawah</button>
+            <button type="button" class="pg-dir-btn" data-dir="bot-center">↓ Bawah Tengah</button>
+            <button type="button" class="pg-dir-btn" data-dir="bot-right">↘ Kanan Bawah</button>
+          </div>
+
+          <div class="pg-power-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
+              <strong style="color:#fde68a;">Kekuatan Tendangan (Power): <span id="pgPowerLabel">Sedang (55%)</span></strong>
+              <span style="font-family:'JetBrains Mono',monospace;color:#94a3b8;">Pelan = akurat • Kuat = keras (rawan melambung/lebar)</span>
+            </div>
+            <input id="pgPowerSlider" type="range" min="15" max="100" value="55" style="width:100%;accent-color:#10b981;">
+          </div>
+
+          <div class="pg-actions">
+            <button type="button" class="pg-charge-btn" id="pgChargeBtn">⚡ Tahan Charge Power</button>
+            <button type="button" class="pg-shoot-btn" id="pgShootBtn">⚽ TENDANG SEKARANG</button>
+            <button type="button" class="pg-reset-btn" id="pgResetBtn">Reset Skor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script id="bstats-penalty-game-script">
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'bstats_penalty_arcade_v1';
+      const DIRS = {
+        'top-left':   { label: 'Kiri Atas',    tx: 0.22, ty: 0.26, xg: 0.46 },
+        'top-center': { label: 'Atas Tengah',  tx: 0.50, ty: 0.25, xg: 0.34 },
+        'top-right':  { label: 'Kanan Atas',   tx: 0.78, ty: 0.26, xg: 0.46 },
+        'mid-left':   { label: 'Kiri',         tx: 0.21, ty: 0.52, xg: 0.39 },
+        'center':     { label: 'Tengah',       tx: 0.50, ty: 0.54, xg: 0.24 },
+        'mid-right':  { label: 'Kanan',        tx: 0.79, ty: 0.52, xg: 0.39 },
+        'bot-left':   { label: 'Kiri Bawah',   tx: 0.23, ty: 0.76, xg: 0.41 },
+        'bot-center': { label: 'Bawah Tengah', tx: 0.50, ty: 0.75, xg: 0.29 },
+        'bot-right':  { label: 'Kanan Bawah',  tx: 0.77, ty: 0.76, xg: 0.41 }
+      };
+
+      let state = (() => {
+        try {
+          return Object.assign({ streak: 0, best: 0, goals: 0, shots: 0 }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+        } catch {
+          return { streak: 0, best: 0, goals: 0, shots: 0 };
+        }
+      })();
+
+      let selectedDir = 'center';
+      let power = 55;
+      let charging = false;
+      let chargeDir = 1;
+      let animId = null;
+      let shooting = false;
+      let shotProg = 0;
+      let shotStart = null;
+      let shotEnd = null;
+      let keeperPos = { x: 0.5, y: 0.56 };
+      let keeperTarget = { x: 0.5, y: 0.56 };
+      let shotOutcome = '';
+      let shotBanner = '';
+
+      const modal = () => document.getElementById('penaltyGameModal');
+      const canvas = () => document.getElementById('penaltyCanvas');
+
+      function saveStats() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        const elStreak = document.getElementById('pgStreak');
+        const elBest = document.getElementById('pgBest');
+        const elRatio = document.getElementById('pgRatio');
+        const elXg = document.getElementById('pgXgZone');
+        if (elStreak) elStreak.textContent = String(state.streak);
+        if (elBest) elBest.textContent = String(state.best);
+        if (elRatio) elRatio.textContent = `${state.goals}/${state.shots}`;
+        if (elXg) elXg.textContent = (DIRS[selectedDir]?.xg ?? 0.35).toFixed(2);
+      }
+
+      function updatePowerLabel() {
+        const lbl = document.getElementById('pgPowerLabel');
+        if (!lbl) return;
+        const mode = power < 36 ? 'Pelan' : (power < 74 ? 'Sedang' : 'Kuat');
+        lbl.textContent = `${mode} (${Math.round(power)}%)`;
+      }
+
+      function setDirection(dirKey) {
+        if (!DIRS[dirKey]) return;
+        selectedDir = dirKey;
+        document.querySelectorAll('#pgDirGrid .pg-dir-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.dir === dirKey);
+        });
+        saveStats();
+        drawScene();
+      }
+
+      function goalRect(w, h) {
+        const gx = w * 0.16;
+        const gy = h * 0.16;
+        const gw = w * 0.68;
+        const gh = h * 0.46;
+        return { gx, gy, gw, gh };
+      }
+
+      function drawScene() {
+        const c = canvas();
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const { gx, gy, gw, gh } = goalRect(w, h);
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Sky & stadium backdrop
+        const sky = ctx.createLinearGradient(0, 0, 0, gy + gh);
+        sky.addColorStop(0, '#071326');
+        sky.addColorStop(1, '#0f293a');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, gy + gh);
+
+        // Pitch
+        const pitch = ctx.createLinearGradient(0, gy + gh, 0, h);
+        pitch.addColorStop(0, '#14532d');
+        pitch.addColorStop(1, '#052e16');
+        ctx.fillStyle = pitch;
+        ctx.fillRect(0, gy + gh, w, h - (gy + gh));
+
+        // Goal net
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.18)';
+        ctx.lineWidth = 1;
+        for (let x = gx + 18; x < gx + gw; x += 18) {
+          ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke();
+        }
+        for (let y = gy + 18; y < gy + gh; y += 18) {
+          ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+        }
+
+        // Goalposts
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(gx, gy, gw, gh);
+
+        // Target xG zone marker
+        const d = DIRS[selectedDir];
+        const tx = gx + gw * d.tx;
+        const ty = gy + gh * d.ty;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#34d399';
+        ctx.stroke();
+
+        // Goalkeeper
+        const kx = gx + gw * keeperPos.x;
+        const ky = gy + gh * keeperPos.y;
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.roundRect(kx - 16, ky - 22, 32, 44, 8);
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(kx, ky - 30, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ball position
+        const spotX = w * 0.5;
+        const spotY = h * 0.88;
+        let bx = spotX, by = spotY, br = 12;
+        if (shooting && shotStart && shotEnd) {
+          const ease = 1 - Math.pow(1 - shotProg, 2.2);
+          bx = shotStart.x + (shotEnd.x - shotStart.x) * ease;
+          by = shotStart.y + (shotEnd.y - shotStart.y) * ease;
+          br = 12 - ease * 3.5;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Power bar inside canvas
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.75)';
+        ctx.fillRect(14, h - 24, 150, 12);
+        ctx.fillStyle = power < 36 ? '#38bdf8' : (power < 74 ? '#10b981' : '#f59e0b');
+        ctx.fillRect(14, h - 24, 150 * (power / 100), 12);
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.strokeRect(14, h - 24, 150, 12);
+
+        if (shotBanner) {
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+          ctx.fillRect(w * 0.5 - 140, 14, 280, 32);
+          ctx.fillStyle = shotOutcome === 'GOAL' ? '#6ee7b7' : '#fda4af';
+          ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(shotBanner, w * 0.5, 35);
+        }
+      }
+
+      function shootBall() {
+        if (shooting) return;
+        shooting = true;
+        shotProg = 0;
+        shotBanner = '';
+        const c = canvas();
+        const w = c.width, h = c.height;
+        const { gx, gy, gw, gh } = goalRect(w, h);
+        const d = DIRS[selectedDir];
+
+        // Power affects spread: very high power can miss off-target
+        const powerFactor = power / 100;
+        const missChance = Math.max(0, (powerFactor - 0.72) * 0.85);
+        const spreadX = (Math.random() - 0.5) * (0.04 + powerFactor * 0.14);
+        const spreadY = (Math.random() - 0.5) * (0.04 + powerFactor * 0.12);
+
+        const isOffTarget = Math.random() < missChance;
+        const endX = isOffTarget
+          ? (d.tx < 0.5 ? gx - 28 : gx + gw + 28)
+          : Math.max(gx + 10, Math.min(gx + gw - 10, gx + gw * (d.tx + spreadX)));
+        const endY = isOffTarget
+          ? gy - 26
+          : Math.max(gy + 12, Math.min(gy + gh - 12, gy + gh * (d.ty + spreadY)));
+
+        shotStart = { x: w * 0.5, y: h * 0.88 };
+        shotEnd = { x: endX, y: endY };
+
+        const keeperKeys = Object.keys(DIRS);
+        const kChoice = keeperKeys[Math.floor(Math.random() * keeperKeys.length)];
+        keeperTarget = { x: DIRS[kChoice].tx, y: DIRS[kChoice].ty };
+
+        const speed = 0.045 + powerFactor * 0.045;
+        const step = () => {
+          shotProg = Math.min(1, shotProg + speed);
+          keeperPos.x += (keeperTarget.x - keeperPos.x) * 0.22;
+          keeperPos.y += (keeperTarget.y - keeperPos.y) * 0.22;
+          drawScene();
+
+          if (shotProg < 1) {
+            animId = requestAnimationFrame(step);
+          } else {
+            state.shots += 1;
+            const normX = (endX - gx) / gw;
+            const normY = (endY - gy) / gh;
+            const distKeeper = Math.hypot(normX - keeperTarget.x, normY - keeperTarget.y);
+            const saveRadius = 0.15 + (1 - powerFactor) * 0.08;
+
+            if (isOffTarget) {
+              shotOutcome = 'MISS';
+              shotBanner = 'MELENCENG! Terlalu kuat';
+              state.streak = 0;
+            } else if (distKeeper < saveRadius) {
+              shotOutcome = 'SAVE';
+              shotBanner = 'DITEPIS KIPER!';
+              state.streak = 0;
+            } else {
+              shotOutcome = 'GOAL';
+              shotBanner = `GOL! (${Math.round(power)}% Power)`;
+              state.goals += 1;
+              state.streak += 1;
+              if (state.streak > state.best) state.best = state.streak;
+            }
+
+            const lastEl = document.getElementById('pgLastShot');
+            if (lastEl) lastEl.textContent = `${shotOutcome} • ${d.label} (${Math.round(power)}%)`;
+            saveStats();
+            drawScene();
+
+            setTimeout(() => {
+              shooting = false;
+              shotProg = 0;
+              keeperPos = { x: 0.5, y: 0.56 };
+              drawScene();
+            }, 950);
+          }
+        };
+        animId = requestAnimationFrame(step);
+      }
+
+      function bindControls() {
+        document.querySelectorAll('#pgDirGrid .pg-dir-btn').forEach(btn => {
+          btn.onclick = () => setDirection(btn.dataset.dir);
+        });
+        const slider = document.getElementById('pgPowerSlider');
+        if (slider) {
+          slider.oninput = () => {
+            power = Number(slider.value) || 55;
+            updatePowerLabel();
+            drawScene();
+          };
+        }
+        const shootBtn = document.getElementById('pgShootBtn');
+        if (shootBtn) shootBtn.onclick = shootBall;
+
+        const chargeBtn = document.getElementById('pgChargeBtn');
+        if (chargeBtn) {
+          let timer = null;
+          const startCharge = () => {
+            if (shooting) return;
+            charging = true;
+            clearInterval(timer);
+            timer = setInterval(() => {
+              if (!charging) { clearInterval(timer); return; }
+              power += chargeDir * 4;
+              if (power >= 100) { power = 100; chargeDir = -1; }
+              if (power <= 15) { power = 15; chargeDir = 1; }
+              if (slider) slider.value = String(power);
+              updatePowerLabel();
+              drawScene();
+            }, 40);
+          };
+          const stopCharge = () => {
+            if (!charging) return;
+            charging = false;
+            clearInterval(timer);
+            shootBall();
+          };
+          chargeBtn.onmousedown = startCharge;
+          chargeBtn.onmouseup = stopCharge;
+          chargeBtn.onmouseleave = () => { charging = false; clearInterval(timer); };
+          chargeBtn.ontouchstart = (e) => { e.preventDefault(); startCharge(); };
+          chargeBtn.ontouchend = (e) => { e.preventDefault(); stopCharge(); };
+        }
+
+        const resetBtn = document.getElementById('pgResetBtn');
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            state = { streak: 0, best: 0, goals: 0, shots: 0 };
+            shotBanner = '';
+            saveStats();
+            drawScene();
+          };
+        }
+
+        const c = canvas();
+        if (c) {
+          c.onclick = (ev) => {
+            if (shooting) return;
+            const rect = c.getBoundingClientRect();
+            const rx = (ev.clientX - rect.left) / rect.width;
+            const ry = (ev.clientY - rect.top) / rect.height;
+            const col = rx < 0.38 ? 'left' : (rx > 0.62 ? 'right' : 'center');
+            const row = ry < 0.34 ? 'top' : (ry > 0.52 ? 'bot' : 'mid');
+            const key = (row === 'mid' && col === 'center') ? 'center' : `${row}-${col}`;
+            setDirection(key);
+          };
+        }
+      }
+
+      window.openPenaltyGameModal = function() {
+        const m = modal();
+        if (!m) return;
+        m.classList.add('open');
+        bindControls();
+        updatePowerLabel();
+        saveStats();
+        drawScene();
+      };
+
+      window.closePenaltyGameModal = function() {
+        const m = modal();
+        if (m) m.classList.remove('open');
+        if (animId) cancelAnimationFrame(animId);
+        shooting = false;
+      };
     })();
     </script>
 
