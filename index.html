@@ -3371,10 +3371,10 @@
         }
       }
 
+      // Interval diperingan agar tidak bikin lag saat scroll
       setInterval(() => {
-        decorateCards();
         updateStickySlip();
-      }, 1500);
+      }, 3000);
 
       decorateCards();
       updateStickySlip();
@@ -3705,7 +3705,7 @@
           `;
           body.querySelectorAll('[data-pick-id]').forEach(el => {
             el.onclick = () => {
-              selectedMatchId = Number(el.dataset.pick-id || el.getAttribute('data-pick-id'));
+              selectedMatchId = Number(el.dataset.pickId || el.getAttribute('data-pick-id'));
               syncMatchSelector();
               activeTab = 'matrix';
               localStorage.setItem(KEY_V9_TAB, activeTab);
@@ -5639,6 +5639,54 @@
     injectSafe6Chip();
     window.renderBankerCarousel();
   }, 400);
+})();
+</script>
+
+
+<!-- FIX PATCH: ANTI-LAG & FIX MATCH HILANG -->
+<style id="bstats-fix-anti-lag-style">
+  /* 1. Pastikan kartu match SELALU kelihatan (anti stuck opacity: 0) */
+  .stagger-card {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  /* 2. Ringankan GPU di HP agar scroll semua match mulus */
+  .glass-card {
+    backdrop-filter: none !important;
+    background: rgba(15, 23, 42, 0.90) !important;
+  }
+  /* 3. Cegah container match terpotong */
+  #matchesContainer {
+    display: block !important;
+    min-height: 200px;
+  }
+</style>
+
+<script id="bstats-fix-anti-lag-script">
+(() => {
+  // 1. Sambungkan const MATCHES_DATA & parlaySlip ke window agar V7, V9 & Safe6 bisa baca
+  if (typeof MATCHES_DATA !== 'undefined') window.MATCHES_DATA = MATCHES_DATA;
+  if (typeof parlaySlip !== 'undefined') window.parlaySlip = parlaySlip;
+  if (typeof getTeamLogoHTML === 'function') window.getTeamLogoHTML = getTeamLogoHTML;
+
+  // 2. Pastikan filter default selalu menampilkan semua match saat dibuka
+  function forceRenderMatchesSafe() {
+    try {
+      if (typeof currentRegionFilter !== 'undefined') currentRegionFilter = 'semua';
+      if (typeof currentMarketFilter !== 'undefined') currentMarketFilter = 'all';
+      if (typeof filterMatches === 'function') filterMatches();
+      if (typeof renderBankerCarousel === 'function') renderBankerCarousel();
+    } catch (err) {
+      console.error('Render match fallback:', err);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', forceRenderMatchesSafe);
+  } else {
+    forceRenderMatchesSafe();
+  }
 })();
 </script>
 
