@@ -5549,22 +5549,41 @@
   const SAFE_6_IDS = [8, 17, 1, 3, 5, 6];
   const BUNKER_ID = 8;
 
+  function getSourceMatches() {
+    if (Array.isArray(window.MATCHES_DATA) && window.MATCHES_DATA.length) {
+      return window.MATCHES_DATA;
+    }
+    if (typeof MATCHES_DATA !== 'undefined' && Array.isArray(MATCHES_DATA)) {
+      window.MATCHES_DATA = MATCHES_DATA;
+      return MATCHES_DATA;
+    }
+    return [];
+  }
+
   function getStrictSafe6() {
-    const byId = new Map((window.MATCHES_DATA || []).map(m => [m.id, m]));
+    const all = getSourceMatches();
+    const byId = new Map(all.map(m => [m.id, m]));
     const list = SAFE_6_IDS.map(id => byId.get(id)).filter(Boolean);
-    return list.slice(0, 6);
+    return list.length ? list.slice(0, 6) : all.slice(0, 6);
   }
 
   window.renderBankerCarousel = function() {
     const container = document.getElementById('bankerCarousel');
     if (!container) return;
+
     const safe6 = getStrictSafe6();
+    if (!safe6.length) {
+      container.innerHTML = '<div class="text-xs text-slate-400 p-3">Data match belum siap dimuat.</div>';
+      return;
+    }
+
     const bunker = safe6.find(m => m.id === BUNKER_ID) || safe6[0];
     const ordered = [bunker, ...safe6.filter(m => m.id !== bunker.id)].slice(0, 6);
+    const slip = Array.isArray(window.parlaySlip) ? window.parlaySlip : (typeof parlaySlip !== 'undefined' ? parlaySlip : []);
 
     container.innerHTML = ordered.map((m, idx) => {
       const isBunker = idx === 0;
-      const inSlip = (window.parlaySlip || []).some(s => s.id === m.id && s.pick === m.pick);
+      const inSlip = slip.some(s => s.id === m.id && s.pick === m.pick);
       const logoH = typeof window.getTeamLogoHTML === 'function' ? window.getTeamLogoHTML(m.home, 18) : '';
       const logoA = typeof window.getTeamLogoHTML === 'function' ? window.getTeamLogoHTML(m.away, 18) : '';
       return `
@@ -5589,7 +5608,7 @@
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
           <div class="text-[10px] font-mono text-slate-300">Odds <strong class="text-amber-300">${Number(m.odds).toFixed(2)}</strong> • <span class="text-emerald-400">${m.ev}</span></div>
-          <button onclick="addDiverseBankerToSlip(${m.id}, '${String(m.pick).replace(/'/g, "\\'")}', ${m.odds}, ${m.modelProb})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
+          <button onclick="addDiverseBankerToSlip(${m.id}, '${String(m.pick).replace(/'/g, "\'")}', ${m.odds}, ${m.modelProb})" class="${inSlip ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'} text-[10px] font-extrabold px-2.5 py-1 rounded-lg transition active:scale-95">
             ${inSlip ? '✓ Di Slip' : '+ Slip'}
           </button>
         </div>
@@ -5598,8 +5617,7 @@
   };
 
   window.getExclusiveParlayPool = function() {
-    const safe6 = getStrictSafe6();
-    return safe6.length >= 6 ? safe6 : (window.MATCHES_DATA || []).slice(0, 6);
+    return getStrictSafe6();
   };
 
   const injectSafe6Chip = () => {
@@ -5619,26 +5637,27 @@
       cards.forEach(card => {
         const slipBtn = card.querySelector('button[onclick*="toggleSlipMatch("]');
         const matchId = slipBtn ? Number((slipBtn.getAttribute('onclick').match(/toggleSlipMatch\((\d+)\)/) || [])[1]) : 0;
-        if (!active) {
-          card.style.display = '';
-        } else {
-          card.style.display = SAFE_6_IDS.includes(matchId) ? '' : 'none';
-        }
+        card.style.display = (!active || SAFE_6_IDS.includes(matchId)) ? '' : 'none';
       });
+      const total = getSourceMatches().length;
       const counter = document.getElementById('visibleMatchCounter');
-      if (counter) counter.textContent = active ? 'Menampilkan 6 Saran Aman Tersaring' : `Menampilkan ${(window.MATCHES_DATA || []).length} dari ${(window.MATCHES_DATA || []).length} Pertandingan`;
+      if (counter) {
+        counter.textContent = active
+          ? 'Menampilkan 6 Saran Aman Tersaring'
+          : `Menampilkan ${total} dari ${total} Pertandingan`;
+      }
     };
     bar.appendChild(btn);
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
+  const initSafe6 = () => {
+    getSourceMatches();
     injectSafe6Chip();
     window.renderBankerCarousel();
-  });
-  setTimeout(() => {
-    injectSafe6Chip();
-    window.renderBankerCarousel();
-  }, 400);
+  };
+
+  document.addEventListener('DOMContentLoaded', initSafe6);
+  setTimeout(initSafe6, 400);
 })();
 </script>
 
