@@ -7835,5 +7835,115 @@ const SAFE_6_IDS = [5, 9, 27, 20, 42, 35];
 })();
 </script>
 
+
+<script id="bstats-fix-sync-diverse-safe-v1">
+(() => {
+  'use strict';
+
+  const list = Array.isArray(window.MATCHES_DATA) ? window.MATCHES_DATA : [];
+  const m28 = list.find(x => x.id === 28);
+  if (m28 && !m28.exactScore) {
+    Object.assign(m28, {
+      exactScore: '1-1',
+      htGoalProb: 71,
+      cornerAvg: 9.8,
+      cardAvg: 3.7,
+      style: 'Balanced Clash',
+      trapRisk: 'Medium',
+      publicPct: '39.5% Hornchurch',
+      sharpMoney: 'Sharp Flow on Hornchurch',
+      note: 'Odds 2.4/3.35/2.65 • xG 1.44-1.34 • EV +5.6%'
+    });
+  }
+
+  function buildDiversePick(m) {
+    const xgH = Number(m.xgH || 1.2);
+    const xgA = Number(m.xgA || 1.2);
+    const totalXg = xgH + xgA;
+    const diff = xgH - xgA;
+    const absDiff = Math.abs(diff);
+    const fav = diff >= 0 ? m.home : m.away;
+    const dc = diff >= 0 ? 'Double Chance 1X' : 'Double Chance X2';
+
+    const slot = m.id % 6;
+
+    if (absDiff >= 1.25 && slot === 0) {
+      return { pick: `${fav} -1.0 AH`, marketCat: 'asian', odds: 1.62, trapRisk: 'Low' };
+    }
+    if (xgH >= 1.25 && xgA >= 1.25 && totalXg >= 2.85 && slot === 1) {
+      return { pick: 'BTTS Yes & Over 2.5', marketCat: 'goals', odds: 1.95, trapRisk: 'Medium' };
+    }
+    if (totalXg <= 2.35 && slot === 2) {
+      return { pick: 'Under 2.5 Goals', marketCat: 'goals', odds: 1.78, trapRisk: 'Low' };
+    }
+    if (Number(m.cornerAvg || 0) >= 10.2 && slot === 3) {
+      return { pick: `Over ${(Number(m.cornerAvg) - 1.5).toFixed(1)} Corners`, marketCat: 'cards', odds: 1.82, trapRisk: 'Low' };
+    }
+    if (Number(m.cardAvg || 0) >= 4.1 && slot === 4) {
+      return { pick: `Over ${(Number(m.cardAvg) - 0.5).toFixed(1)} Cards`, marketCat: 'cards', odds: 1.85, trapRisk: 'Medium' };
+    }
+    if (absDiff >= 0.65) {
+      return { pick: `${fav} DNB (0)`, marketCat: 'asian', odds: 1.52, trapRisk: 'Low' };
+    }
+    return { pick: dc, marketCat: 'asian', odds: 1.32, trapRisk: 'Low' };
+  }
+
+  list.forEach(m => {
+    const xgH = Number(m.xgH || 1.2);
+    const xgA = Number(m.xgA || 1.2);
+    const hGoal = Math.max(0, Math.min(4, Math.round(xgH)));
+    const aGoal = Math.max(0, Math.min(4, Math.round(xgA)));
+    m.exactScore = `${hGoal}-${aGoal}`;
+
+    const d = buildDiversePick(m);
+    m.pick = d.pick;
+    m.marketCat = d.marketCat;
+    m.odds = d.odds;
+    m.trapRisk = d.trapRisk;
+    m.implied = Number((100 / m.odds).toFixed(1));
+    const evNum = ((m.modelProb / 100) * m.odds - 1) * 100;
+    m.ev = `${evNum >= 0 ? '+' : ''}${evNum.toFixed(1)}%`;
+    m.note = `Sync xG ${xgH.toFixed(2)}-${xgA.toFixed(2)} • Skor ${m.exactScore} • EV ${m.ev} • Trap ${m.trapRisk}`;
+  });
+
+  const origDecorate = window.v6DecorateMatchCards;
+  if (typeof origDecorate === 'function') {
+    window.v6DecorateMatchCards = function() {
+      origDecorate.apply(this, arguments);
+      if (!window.v6TopValueOnly) return;
+
+      const container = document.getElementById('matchesContainer');
+      if (!container) return;
+      const seenMarkets = new Map();
+      const cards = [...container.querySelectorAll('article')];
+
+      cards.forEach(card => {
+        const btn = card.querySelector('button[onclick*="toggleSlipMatch("]');
+        if (!btn) return;
+        const matchId = Number((btn.getAttribute('onclick').match(/toggleSlipMatch\((\d+)\)/) || [])[1]);
+        const m = list.find(x => x.id === matchId);
+        if (!m) return;
+
+        const mt = typeof window.v6CalcPoissonMetrics === 'function' ? window.v6CalcPoissonMetrics(m) : null;
+        const evVal = parseFloat(m.ev) || 0;
+        const marketKey = m.pick.split(' ')[0];
+        const countSame = seenMarkets.get(marketKey) || 0;
+
+        const eligible = m.trapRisk !== 'High' && evVal >= 1.5 && (!mt || !mt.isSkip) && countSame < 2;
+        if (eligible) {
+          card.style.display = '';
+          seenMarkets.set(marketKey, countSame + 1);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    };
+  }
+
+  if (typeof window.renderBankerCarousel === 'function') window.renderBankerCarousel();
+  if (typeof window.filterMatches === 'function') window.filterMatches();
+})();
+</script>
+
 </body>
 </html>
