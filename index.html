@@ -6163,46 +6163,108 @@ const SAFE_6_IDS = [5, 9, 27, 20, 42, 35];
     });
   }
 
-  function buildDiversePick(m) {
-    const xgH = Number(m.xgH || 1.2);
-    const xgA = Number(m.xgA || 1.2);
+  // Data-driven directional market engine: mengikuti arah kuat pasar/data (tanpa main aman DNB / HDP 0)
+  function buildDataDrivenDirection(m) {
+    const xgH = Number(m.xgH ?? 1.2);
+    const xgA = Number(m.xgA ?? 1.2);
     const totalXg = xgH + xgA;
     const diff = xgH - xgA;
     const absDiff = Math.abs(diff);
     const fav = diff >= 0 ? m.home : m.away;
-    const dc = diff >= 0 ? 'Double Chance 1X' : 'Double Chance X2';
+    const favSide = diff >= 0 ? 'HOME' : 'AWAY';
+    const cornerAvg = Number(m.cornerAvg || 0);
+    const cardAvg = Number(m.cardAvg || 0);
+    const htProb = Number(m.htGoalProb || 0);
 
-    const slot = m.id % 6;
+    if (absDiff >= 1.65) {
+      const hdpLine = totalXg >= 3.05 ? '-1.5' : '-1.25';
+      return {
+        pick: `${fav} ${hdpLine} HDP (Kuat ${favSide})`,
+        marketCat: 'win',
+        odds: Number(Math.max(1.58, Math.min(2.15, (Number(m.odds) || 1.75) * 1.12)).toFixed(2)),
+        trapRisk: 'Low',
+        bias: `CONDONG KUAT ${favSide} (ΔxG ${diff >= 0 ? '+' : ''}${diff.toFixed(2)})`
+      };
+    }
 
-    if (absDiff >= 1.25 && slot === 0) {
-      return { pick: `${fav} -1.0 AH`, marketCat: 'asian', odds: 1.62, trapRisk: 'Low' };
+    if (absDiff >= 1.15) {
+      return {
+        pick: `${fav} -1.0 HDP (Arah ${favSide})`,
+        marketCat: 'win',
+        odds: Number(Math.max(1.55, Math.min(2.05, (Number(m.odds) || 1.72) * 1.06)).toFixed(2)),
+        trapRisk: 'Low',
+        bias: `CONDONG KUAT ${favSide} (ΔxG ${diff >= 0 ? '+' : ''}${diff.toFixed(2)})`
+      };
     }
-    if (xgH >= 1.25 && xgA >= 1.25 && totalXg >= 2.85 && slot === 1) {
-      return { pick: 'BTTS Yes & Over 2.5', marketCat: 'goals', odds: 1.95, trapRisk: 'Medium' };
+
+    if (xgH >= 1.45 && xgA >= 1.25 && totalXg >= 3.05) {
+      return {
+        pick: 'Over 2.5 & BTTS Yes (Tempo Tinggi)',
+        marketCat: 'goals',
+        odds: Number(Math.max(1.72, Math.min(2.25, Number(m.odds) || 1.88)).toFixed(2)),
+        trapRisk: 'Medium',
+        bias: `CONDONG OVER/BTTS (Total xG ${totalXg.toFixed(2)})`
+      };
     }
-    if (totalXg <= 2.35 && slot === 2) {
-      return { pick: 'Under 2.5 Goals', marketCat: 'goals', odds: 1.78, trapRisk: 'Low' };
-    }
-    if (Number(m.cornerAvg || 0) >= 10.2 && slot === 3) {
-      return { pick: `Over ${(Number(m.cornerAvg) - 1.5).toFixed(1)} Corners`, marketCat: 'cards', odds: 1.82, trapRisk: 'Low' };
-    }
-    if (Number(m.cardAvg || 0) >= 4.1 && slot === 4) {
-      return { pick: `Over ${(Number(m.cardAvg) - 0.5).toFixed(1)} Cards`, marketCat: 'cards', odds: 1.85, trapRisk: 'Medium' };
-    }
+
     if (absDiff >= 0.65) {
-      return { pick: `${fav} DNB (0)`, marketCat: 'asian', odds: 1.52, trapRisk: 'Low' };
+      const line = totalXg >= 2.85 ? '-0.75' : 'Win (1X2)';
+      return {
+        pick: line === 'Win (1X2)' ? `${fav} ML / Menang` : `${fav} ${line} (Condong ${favSide})`,
+        marketCat: 'win',
+        odds: Number(Math.max(1.62, Math.min(2.30, Number(m.odds) || 1.78)).toFixed(2)),
+        trapRisk: 'Low',
+        bias: `CONDONG ${favSide} (ΔxG ${diff >= 0 ? '+' : ''}${diff.toFixed(2)})`
+      };
     }
-    return { pick: dc, marketCat: 'asian', odds: 1.32, trapRisk: 'Low' };
+
+    if (cornerAvg >= 10.4 && totalXg >= 2.8) {
+      return {
+        pick: `Over ${(cornerAvg - 1.0).toFixed(1)} Corners (Tekanan Sayap)`,
+        marketCat: 'cards',
+        odds: 1.85,
+        trapRisk: 'Low',
+        bias: `CONDONG CORNER (${cornerAvg.toFixed(1)} avg)`
+      };
+    }
+
+    if (cardAvg >= 4.1) {
+      return {
+        pick: `Over ${(cardAvg - 0.3).toFixed(1)} Cards (Duel Keras)`,
+        marketCat: 'cards',
+        odds: 1.88,
+        trapRisk: 'Medium',
+        bias: `CONDONG KARTU (${cardAvg.toFixed(1)} avg)`
+      };
+    }
+
+    if (totalXg >= 2.9 || htProb >= 74) {
+      return {
+        pick: 'Over 2.5 Goals (Arah Gol)',
+        marketCat: 'goals',
+        odds: 1.82,
+        trapRisk: 'Low',
+        bias: `CONDONG OVER (xG ${totalXg.toFixed(2)})`
+      };
+    }
+
+    return {
+      pick: totalXg <= 2.55 ? 'Under 2.5 Goals (Ketat)' : `${fav} -0.5 (Arah ${favSide})`,
+      marketCat: totalXg <= 2.55 ? 'goals' : 'win',
+      odds: totalXg <= 2.55 ? 1.86 : 1.92,
+      trapRisk: 'Medium',
+      bias: totalXg <= 2.55 ? `CONDONG UNDER (xG ${totalXg.toFixed(2)})` : `CONDONG ${favSide}`
+    };
   }
 
   list.forEach(m => {
-    const xgH = Number(m.xgH || 1.2);
-    const xgA = Number(m.xgA || 1.2);
+    const xgH = Number(m.xgH ?? 1.2);
+    const xgA = Number(m.xgA ?? 1.2);
     const hGoal = Math.max(0, Math.min(4, Math.round(xgH)));
     const aGoal = Math.max(0, Math.min(4, Math.round(xgA)));
     m.exactScore = `${hGoal}-${aGoal}`;
 
-    const d = buildDiversePick(m);
+    const d = buildDataDrivenDirection(m);
     m.pick = d.pick;
     m.marketCat = d.marketCat;
     m.odds = d.odds;
@@ -6210,7 +6272,7 @@ const SAFE_6_IDS = [5, 9, 27, 20, 42, 35];
     m.implied = Number((100 / m.odds).toFixed(1));
     const evNum = ((m.modelProb / 100) * m.odds - 1) * 100;
     m.ev = `${evNum >= 0 ? '+' : ''}${evNum.toFixed(1)}%`;
-    m.note = `Sync xG ${xgH.toFixed(2)}-${xgA.toFixed(2)} • Skor ${m.exactScore} • EV ${m.ev} • Trap ${m.trapRisk}`;
+    m.note = `${d.bias} • xG ${xgH.toFixed(2)}-${xgA.toFixed(2)} • Skor ${m.exactScore} • EV ${m.ev}`;
   });
 
   const origDecorate = window.v6DecorateMatchCards;
@@ -6249,8 +6311,7 @@ const SAFE_6_IDS = [5, 9, 27, 20, 42, 35];
 
   if (typeof window.renderBankerCarousel === 'function') window.renderBankerCarousel();
   if (typeof window.filterMatches === 'function') window.filterMatches();
-})();
-</script>
+})();</script>
 
 </body>
 </html>
