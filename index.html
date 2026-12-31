@@ -610,8 +610,8 @@
     "kickoff": "03:15",
     "home": "Ipswich Town",
     "away": "Chelsea",
-    "pick": "Chelsea Win (2)",
-    "marketCat": "1x2",
+    "pick": "Over 1.5 Goals",
+    "marketCat": "goals",
     "odds": 1.71,
     "implied": 58.5,
     "modelProb": 61.3,
@@ -6326,6 +6326,29 @@ const SAFE_6_IDS = [5, 9, 27, 20, 42, 35];
     document.addEventListener('DOMContentLoaded', bootV3Safe);
   } else {
     bootV3Safe();
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  const origRender = window.renderMatches || window.renderCards;
+  if (typeof origRender === 'function') {
+    const wrapped = function(...args){
+      if (Array.isArray(window.MATCHES)) {
+        window.MATCHES.forEach(item => {
+          const name = ((item.home||'') + ' ' + (item.away||'')).toLowerCase();
+          if ((name.includes('ipswich') && name.includes('chelsea')) || (item.xgH + item.xgA >= 3.0 && /under\s*3\.5/i.test(item.pick || ''))) {
+            item.pick = 'Over 1.5 Goals';
+            item.marketCat = 'goals';
+          }
+        });
+      }
+      return origRender.apply(this, args);
+    };
+    if (window.renderMatches) window.renderMatches = wrapped;
+    if (window.renderCards) window.renderCards = wrapped;
   }
 })();
 </script>
